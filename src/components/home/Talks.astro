@@ -1,0 +1,130 @@
+---
+/**
+ * Seção 6 · Palestras — sobre o que você fala?
+ * Markdown: ## título; ### temas atuais (**Título** + descrição na linha de baixo);
+ * ### histórico (lista "- **Evento**: palestra"); parágrafo final com link opcional.
+ */
+import { renderInline, renderMarkdown, splitTitle } from "../../lib/markdown";
+
+interface Props {
+  markdown: string;
+}
+
+const { title, id = "palestras", body } = splitTitle(Astro.props.markdown);
+const [, topicsMd = "", historyMd = ""] = body.split(/^###\s+/m);
+
+const blocks = (md: string) => md.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+
+// Temas atuais
+const [topicsHeading = "", ...topicsRest] = topicsMd.trim().split("\n");
+const TOPIC = /^\*\*(.+?)\*\*\s*\n([\s\S]+)$/;
+const topics = await Promise.all(
+  blocks(topicsRest.join("\n"))
+    .map((p) => p.match(TOPIC))
+    .filter((m): m is RegExpMatchArray => m !== null)
+    .map(async ([, name, description]) => ({
+      name: await renderInline(name),
+      description: await renderInline(description.trim()),
+    })),
+);
+
+// Histórico + chamada final
+const [historyHeading = "", ...historyRest] = historyMd.trim().split("\n");
+const historyBlocks = blocks(historyRest.join("\n"));
+const list = historyBlocks.filter((b) => b.startsWith("- ")).join("\n");
+const after = historyBlocks.filter((b) => !b.startsWith("- "));
+const historyHtml = await renderMarkdown(list);
+const cta = await Promise.all(after.map(renderInline));
+---
+
+<section class="home-section talks wrap" aria-labelledby={id}>
+  <h2 id={id} set:html={await renderInline(title)} />
+  <div class="talks-body">
+    {topicsHeading && <h3 class="sub" set:html={await renderInline(topicsHeading)} />}
+    <ul class="topics" role="list">
+      {
+        topics.map((t) => (
+          <li class="topic">
+            <p class="topic-name" set:html={t.name} />
+            <p class="topic-description" set:html={t.description} />
+          </li>
+        ))
+      }
+    </ul>
+
+    {historyHeading && <h3 class="sub history-heading" set:html={await renderInline(historyHeading)} />}
+    <div class="history" set:html={historyHtml} />
+
+    {cta.map((c) => <p class="talks-cta" set:html={c} />)}
+  </div>
+</section>
+
+<style>
+  .talks-body {
+    max-width: 48rem;
+  }
+
+  .sub {
+    margin: 0 0 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .topics {
+    display: grid;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .topic-name {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .topic-name :global(strong) {
+    font-weight: inherit;
+  }
+
+  .topic-description {
+    margin: 0.5rem 0 0;
+    color: var(--ink-muted);
+  }
+
+  .history-heading {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .history :global(ul) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .history :global(li) {
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-muted);
+    font-size: 1rem;
+  }
+
+  .history :global(li strong) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .talks-cta {
+    margin: 2rem 0 0;
+  }
+
+  .talks-cta :global(a) {
+    color: var(--accent);
+    font-weight: 500;
+  }
+</style>
