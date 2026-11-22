@@ -1,0 +1,102 @@
+---
+/**
+ * Seção 7 · Depoimentos — o que dizem de você?
+ * Markdown: ## título; por depoimento, uma citação (> "...") seguida da linha
+ * "**Nome** · Cargo @ Empresa".
+ */
+import { renderInline, splitTitle } from "../../lib/markdown";
+
+interface Props {
+  markdown: string;
+}
+
+const { title, id = "depoimentos", body } = splitTitle(Astro.props.markdown);
+const blocks = body.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+
+const items: { quote: string; name: string; role: string }[] = [];
+for (let i = 0; i < blocks.length; i++) {
+  if (!blocks[i].startsWith(">")) continue;
+  const quoteMd = blocks[i].replace(/^>\s?/gm, "").trim();
+  const attribution = blocks[i + 1]?.startsWith(">") ? "" : (blocks[i + 1] ?? "");
+  const [, name = attribution, role = ""] = attribution.match(/^\*\*(.+?)\*\*\s*·?\s*(.*)$/) ?? [];
+  items.push({
+    // As aspas do Markdown viram aspas tipográficas
+    quote: await renderInline(quoteMd.replace(/^"/, "“").replace(/"$/, "”")),
+    name: await renderInline(name),
+    role: await renderInline(role),
+  });
+}
+---
+
+<section class="home-section testimonials wrap" aria-labelledby={id}>
+  <h2 id={id} set:html={await renderInline(title)} />
+  <ul class="quotes" role="list">
+    {
+      items.map((t) => (
+        <li>
+          <figure class="quote">
+            <blockquote set:html={t.quote} />
+            <figcaption>
+              <span class="quote-name" set:html={t.name} />
+              {t.role && <span class="quote-role" set:html={t.role} />}
+            </figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .quotes {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 3.5rem) 3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 64rem) {
+    .quotes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .quote {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .quote blockquote {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.125rem, 1.7vw, 1.3125rem);
+    line-height: 1.4;
+    text-wrap: pretty;
+    hanging-punctuation: first;
+  }
+
+  .quote figcaption {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+    padding-top: 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .quote-name {
+    font-weight: 600;
+  }
+
+  .quote-name :global(strong) {
+    font-weight: inherit;
+  }
+
+  .quote-role {
+    color: var(--ink-muted);
+  }
+</style>
