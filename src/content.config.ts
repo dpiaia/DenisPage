@@ -18,4 +18,17 @@ const ui = defineCollection({
   schema: z.record(z.string()),
 });
 
-export const collections = { pages, ui };
+/** Textos: content/<lang>/writing/<slug>.md (id = "<lang>/writing/<slug>"). */
+const writing = defineCollection({
+  loader: glob({ base: "./content", pattern: "*/writing/*.md" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.coerce.date(),
+    /** Post original no LinkedIn, quando houver. */
+    linkedin: z.string().url().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { pages, ui, writing };

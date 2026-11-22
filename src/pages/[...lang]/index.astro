@@ -8,6 +8,7 @@ import Experience from "../../components/home/Experience.astro";
 import Community from "../../components/home/Community.astro";
 import Talks from "../../components/home/Talks.astro";
 import Testimonials from "../../components/home/Testimonials.astro";
+import Writing from "../../components/home/Writing.astro";
 import { splitHomeSections } from "../../lib/home";
 import { defaultLang, type Lang } from "../../lib/i18n";
 
@@ -43,4 +44,5 @@ const description = home.data.description ?? thesis;
   {section(5) && <Community markdown={section(5)!.markdown} />}
   {section(6) && <Talks markdown={section(6)!.markdown} />}
   {section(7) && <Testimonials markdown={section(7)!.markdown} />}
+  {section(8) && <Writing markdown={section(8)!.markdown} lang={lang} />}
 </Base>

@@ -1,0 +1,108 @@
+---
+/**
+ * Seção 8 · Escritos — o que você pensa?
+ * Markdown: ## título + texto livre. Abaixo, os textos mais recentes de content/<lang>/writing/.
+ */
+import { renderInline, renderMarkdown, splitTitle } from "../../lib/markdown";
+import { getPosts } from "../../lib/writing";
+import { htmlLang, langPrefix, type Lang } from "../../lib/i18n";
+
+interface Props {
+  markdown: string;
+  lang: Lang;
+}
+
+const { markdown, lang } = Astro.props;
+const { title, id = "escritos", body } = splitTitle(markdown);
+const html = await renderMarkdown(body);
+const posts = (await getPosts(lang)).slice(0, 3);
+const dateFormat = new Intl.DateTimeFormat(htmlLang[lang], { dateStyle: "long", timeZone: "UTC" });
+---
+
+<section class="home-section writing wrap" aria-labelledby={id}>
+  <h2 id={id} set:html={await renderInline(title)} />
+  <div class="writing-body">
+    <div class="writing-intro" set:html={html} />
+    {
+      posts.length > 0 && (
+        <ul class="posts" role="list">
+          {posts.map((p) => (
+            <li class="post">
+              <time datetime={p.data.date.toISOString().slice(0, 10)}>{dateFormat.format(p.data.date)}</time>
+              <a href={`${langPrefix(lang)}/writing/${p.slug}`}>{p.data.title}</a>
+              <p>{p.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .writing-body {
+    max-width: 48rem;
+  }
+
+  .writing-intro :global(p) {
+    margin: 0 0 0.75em;
+  }
+
+  .writing-intro :global(p:first-child) {
+    font-family: var(--font-serif);
+    font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+
+  .writing-intro :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .writing-intro :global(em) {
+    color: var(--ink-muted);
+  }
+
+  .posts {
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .post {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .post time {
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+  }
+
+  .post a {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+
+  .post a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .post:hover a {
+    color: var(--accent);
+  }
+
+  .post p {
+    margin: 0.25rem 0 0;
+    color: var(--ink-muted);
+  }
+</style>
