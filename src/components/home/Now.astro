@@ -1,0 +1,45 @@
+---
+/**
+ * Seção 2 · O que faço hoje — o que você faz agora?
+ * Markdown: ## título + parágrafos. O primeiro parágrafo vira o destaque.
+ */
+import { renderMarkdown } from "../../lib/markdown";
+
+interface Props {
+  markdown: string;
+}
+
+const html = await renderMarkdown(Astro.props.markdown);
+// Título fora do corpo para ocupar a coluna da esquerda.
+const [, title = "", body = html] = html.match(/^(<h2[^>]*>.*?<\/h2>)\s*([\s\S]*)$/) ?? [];
+---
+
+<section class="home-section now wrap" aria-labelledby="now-title">
+  <Fragment set:html={title.replace("<h2", '<h2 id="now-title"')} />
+  <div class="now-body" set:html={body} />
+</section>
+
+<style>
+  .now-body {
+    max-width: 40rem;
+  }
+
+  .now-body :global(p) {
+    margin: 0 0 1.25em;
+    color: var(--ink-muted);
+  }
+
+  .now-body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .now-body :global(p:first-child) {
+    margin-bottom: 1.5em;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+</style>

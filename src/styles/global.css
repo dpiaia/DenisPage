@@ -94,3 +94,33 @@ a:hover {
     scroll-behavior: auto !important;
   }
 }
+
+/* Seções da home: título em coluna estreita à esquerda, conteúdo à direita */
+.home-section {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(4rem, 10vw, 7rem);
+  border-top: 1px solid var(--rule);
+}
+
+.home-section > h2,
+.home-section .section-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+@media (min-width: 52rem) {
+  .home-section {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+  .home-section > h2 {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+  }
+}
