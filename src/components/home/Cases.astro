@@ -1,0 +1,131 @@
+---
+/**
+ * Seção 3 · Cases — onde está a prova?
+ * Markdown: ## título, e por case: ### nome, **chamada**, descrição, [link](/work/...).
+ */
+import { renderInline, splitTitle } from "../../lib/markdown";
+
+interface Props {
+  markdown: string;
+}
+
+const { title, id = "cases", body } = splitTitle(Astro.props.markdown);
+
+const cases = await Promise.all(
+  body
+    .split(/^###\s+/m)
+    .filter((chunk) => chunk.trim())
+    .map(async (chunk) => {
+      const [nameLine, ...rest] = chunk.trim().split("\n");
+      const text = rest.join("\n");
+      const link = text.match(/\[([^\]]+)\]\(([^)]+)\)\s*$/);
+      const tagline = text.match(/^\*\*(.+)\*\*$/m)?.[1] ?? "";
+      const description = text
+        .replace(link?.[0] ?? "", "")
+        .replace(/^\*\*.+\*\*$/m, "")
+        .trim();
+      return {
+        name: await renderInline(nameLine),
+        tagline: await renderInline(tagline),
+        description: await renderInline(description),
+        linkText: link?.[1],
+        href: link?.[2],
+      };
+    }),
+);
+---
+
+<section class="home-section cases wrap" aria-labelledby={id}>
+  <h2 id={id} set:html={await renderInline(title)} />
+  <ul class="case-list" role="list">
+    {
+      cases.map((c) => (
+        <li class="case">
+          <h3 class="case-name" set:html={c.name} />
+          <p class="case-tagline" set:html={c.tagline} />
+          {c.description && <p class="case-description" set:html={c.description} />}
+          {c.href && (
+            <a class="case-link" href={c.href}>
+              <span set:html={c.linkText} />
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .case-list {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 3.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .case {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-width: 44rem;
+  }
+
+  .case + .case {
+    padding-top: clamp(2.5rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .case-name {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .case-tagline {
+    margin: 0.75rem 0 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .case-tagline :global(strong) {
+    font-weight: inherit;
+  }
+
+  .case-description {
+    margin: 1rem 0 0;
+    color: var(--ink-muted);
+  }
+
+  .case-link {
+    align-self: flex-start;
+    margin-top: 1.25rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  /* O card inteiro é clicável; o link continua sendo o único alvo para leitores de tela */
+  .case-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .case:hover .case-tagline {
+    color: var(--accent);
+  }
+
+  .case:hover .case-link {
+    text-decoration-thickness: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .case-tagline {
+      transition: color 0.2s ease;
+    }
+  }
+</style>

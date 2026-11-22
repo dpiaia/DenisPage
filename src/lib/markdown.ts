@@ -30,3 +30,18 @@ const processor = unified()
 export async function renderMarkdown(md: string): Promise<string> {
   return String(await processor.process(md));
 }
+
+/** Renderiza um trecho curto sem o `<p>` em volta (para títulos, chamadas etc.). */
+export async function renderInline(md: string): Promise<string> {
+  return (await renderMarkdown(md)).trim().replace(/^<p>([\s\S]*)<\/p>$/, "$1");
+}
+
+/** Separa o `## título` do resto: { titleMd, id, body }. */
+export function splitTitle(md: string) {
+  const match = md.match(/^##\s+(.+?)(?:\s*\{#([\w-]+)\})?\s*$/m);
+  return {
+    title: match?.[1] ?? "",
+    id: match?.[2],
+    body: match ? md.replace(match[0], "").trim() : md,
+  };
+}
