@@ -1,0 +1,154 @@
+---
+lang: pt
+page: home
+---
+
+<!-- Seção 1 · Abertura -->
+# Denis Piaia
+
+**Staff Design Engineer na Clinicorp · Professor na PUC-Campinas**
+
+## Diminuo distâncias: entre quem desenha e quem usa, e entre quem desenha e quem constrói.
+
+[Ver cases](#cases) · [Falar comigo](#contato)
+
+---
+
+<!-- Seção 2 · O que faço hoje -->
+## O que faço hoje
+
+Na Clinicorp, lidero o CliniDS2, nosso design system, e o Design 2 Code, o processo em que designers e Product Managers constroem telas reais, em código, com apoio de IA.
+
+O design system mora no GitHub, ao lado do código, e é a referência que a IA consulta antes de construir qualquer coisa. Na prática, quem desenha também entrega: abre o próprio pull request, com um parceiro da engenharia revisando cada entrega.
+
+Meu papel é fazer esse sistema funcionar para todo mundo: definir os padrões, treinar as pessoas e cuidar da qualidade do que vai para produção.
+
+---
+
+<!-- Seção 3 · Cases -->
+## Cases {#cases}
+
+### CliniDS2
+**Um design system que a IA consegue ler e qualquer pessoa consegue operar.**
+Como saímos de componentes soltos e de uma tentativa frustrada com Material Design para um design system no GitHub, que hoje é a base do Design 2 Code.
+[Ler o case →](/work/clinids2)
+
+### iFood · Eat Your Own Dog Food
+**Como cronometrar pedidos numa cozinha virou um programa da empresa inteira.**
+Comecei observando restaurantes e terminei fritando hambúrguer e fazendo entregas. Dois anos depois, a prática estava nos OKRs do iFood, e até o CEO foi para a operação.
+[Ler o case →](/work/ifood)
+
+---
+
+<!-- Seção 4 · Com quem trabalhei -->
+## Onde trabalhei
+
+| Período | Empresa | Papel |
+|---|---|---|
+| 2023 – hoje | **Clinicorp** | Staff Design Engineer · Tech Lead de Design System. Antes, Design System & Ops Manager e Product Design Coordinator |
+| 2023 – hoje | **PUC-Campinas** | Professor de Liderança em Design, Fundamentos de UX e Arquitetura de Informação |
+| 2022 – 2023 | **Mercado Livre** | UX Technical Leader no Mercado Envios LatAm |
+| 2018 – 2022 | **iFood e Sindelantal** | Senior Product Designer no Brasil, no México e na Colômbia |
+| 2017 – 2018 | **PJBank** | Head of Product Design |
+| 2009 – 2018 | **Superlógica** | De designer a Head of Design |
+
+### Projetos e consultorias
+
+Cielo · Netshoes · Zattini · UniBR · Athletico Paranaense
+
+*e outras [__] empresas*
+
+---
+
+<!-- Seção 5 · Comunidade -->
+## Comunidade
+
+Boa parte do que aprendi veio de comunidade. Liderei a UX Campinas, o chapter da IxDA em Campinas e a comunidade WordPress da cidade, co-organizei o iFood Design Meetup e hoje ensino na PUC-Campinas.
+
+**Liderei**
+UX Campinas · IxDA Campinas · WordPress Campinas
+
+**Co-organizei**
+iFood Design Meetup · World IA Day Campinas 2018
+
+**Ensino**
+PUC-Campinas · Bootcamp de UX do Mercado Livre (Figma e Design System)
+
+**Faço parte**
+AIxDESIGN
+
+---
+
+<!-- Seção 6 · Palestras -->
+## Palestras
+
+### Sobre o que falo hoje
+
+**Design 2 Code: quando quem desenha também constrói**
+Como designers e Product Managers passam a entregar telas reais com IA, e o que muda no papel de cada um.
+
+**Design system como infraestrutura para IA**
+Por que tokens, componentes reais e uma fonte de verdade no GitHub importam mais do que nunca quando a IA constrói junto.
+
+**Do fogão à interface**
+Imersão na rotina do usuário: o que aprendi no iFood vivendo a operação dos restaurantes, e como isso virou um programa da empresa.
+
+### Onde já falei
+
+- **TDC Recife 2019**: Do fogão à interface: como estamos melhorando a experiência dos usuários no iFood
+- **TDC Belo Horizonte 2019**: Do fogão à interface: como estamos melhorando a experiência dos restaurantes no iFood
+- **FHO, Araras 2019**: Congresso Científico e Congresso Internacional da Fundação Hermínio Ometto
+- **TDC São Paulo 2018**: UX do Fracasso: como um design ruim influencia na experiência do usuário
+- **Superlógica Experience 2018**
+- **GDG Campinas 2017**
+- **CIESP 2013**
+- **OAB/SP 2012**
+
+[Kit para organizadores: bios e fotos](/speaking#kit)
+
+---
+
+<!-- Seção 7 · Depoimentos -->
+## O que dizem
+
+> "Tive a oportunidade de ser liderado pelo Denis em um momento em que me faltava confiança e direção. Sua liderança foi fundamental para que eu encontrasse meu caminho e desenvolvesse meu trabalho de uma forma que não sabia que era capaz."
+
+**Marcelo Biondo** · UX Lead @ Mercado Livre 🇧🇷
+
+> "Um profissional completo, mentor, palestrante e, acima de tudo, um grande amigo. É raro encontrar alguém que entenda tanto de UI/UX e tenha tanta empatia pelo usuário. É um profissional inquieto, sempre questionador, proativo e entregando mais do que lhe é pedido."
+
+**Thawnee de Oliveira** · Sr. Marketing Coordinator @ Nintendo 🇺🇸
+
+> "Denis tem um coração enorme e está sempre preocupado com as pessoas ao seu redor. Ele é alguém que se apaixona pelos problemas e fará de tudo para aprender mais sobre o que pode ser feito para resolvê-los da melhor maneira possível."
+
+**Lucas Daniel** · Product Manager @ Bolt 🇪🇪
+
+> "Denis é um designer incrível com quem tive o prazer de trabalhar, ele é um product designer completo, com habilidades em pesquisa, prototipagem e entrega de design."
+
+**Richard Jesus** · Design Director @ Outusual 🇵🇹
+
+> "Denis é o tipo de pessoa que faz o possível para encontrar e corrigir problemas onde quer que a empresa precise, sempre tentando melhorar."
+
+**Héctor Gutiérrez** · Digital @ FEMSA 🇲🇽
+
+> "Um professor dedicado e muito elogiado por suas turmas. Além de colaborativo e especialista em sua área, Denis tem empatia de sobra."
+
+**Leonardo Lima** · Coordinator @ PUC Campinas 🇧🇷
+
+---
+
+<!-- Seção 8 · Escritos -->
+## O que ando pensando
+
+Textos sobre design system, Design 2 Code e o papel do designer quando a IA entra no fluxo.
+
+*Em breve.*
+
+---
+
+<!-- Seção 9 · Contato -->
+## Vamos conversar {#contato}
+
+Para palestras, aulas, comunidade ou uma boa conversa sobre design e IA.
+
+**denis@piaianet.com** · [LinkedIn](https://www.linkedin.com/in/denispiaia)

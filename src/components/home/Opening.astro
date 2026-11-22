@@ -1,0 +1,87 @@
+---
+/**
+ * Seção 1 · Abertura — quem é você?
+ * Estrutura esperada no Markdown: # nome, **título**, ## tese, parágrafo de links.
+ */
+import { renderMarkdown } from "../../lib/markdown";
+
+interface Props {
+  markdown: string;
+}
+
+const html = await renderMarkdown(Astro.props.markdown);
+---
+
+<section class="opening wrap" set:html={html} />
+
+<style>
+  .opening {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(100svh, 56rem);
+    padding-block: clamp(4rem, 12vh, 8rem);
+  }
+
+  /* Nome */
+  .opening :global(h1) {
+    margin: 0;
+    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  /* Título (parágrafo só com o negrito) */
+  .opening :global(h1 + p) {
+    margin: 0.25rem 0 0;
+    color: var(--ink-muted);
+    font-size: clamp(1rem, 1.6vw, 1.125rem);
+  }
+
+  .opening :global(h1 + p strong) {
+    font-weight: 400;
+  }
+
+  /* Tese */
+  .opening :global(h2) {
+    margin: clamp(2.5rem, 7vh, 4.5rem) 0 0;
+    max-width: 20ch;
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 6.4vw, 5.25rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  /* Chamadas: o separador "·" do Markdown some, os links viram ações */
+  .opening :global(h2 + p) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+    margin: clamp(2.5rem, 6vh, 3.5rem) 0 0;
+    font-size: 0;
+  }
+
+  .opening :global(h2 + p a) {
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  .opening :global(h2 + p a:first-child) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--accent-ink);
+    text-decoration: none;
+  }
+
+  .opening :global(h2 + p a:first-child:hover) {
+    filter: brightness(1.08);
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+import "../styles/global.css";
+import { getEntry } from "astro:content";
+import { htmlLang, langPrefix, langs, type Lang } from "../lib/i18n";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  /** Caminho sem prefixo de idioma, ex.: "/" ou "/work/ifood". */
+  path: string;
+  /** Idiomas em que esta página existe (para o hreflang). */
+  available: Lang[];
+}
+
+const { lang, title, description, path, available } = Astro.props;
+const ui = (await getEntry("ui", `${lang}/ui`))?.data ?? {};
+const site = Astro.site!;
+const urlFor = (l: Lang) => new URL(`${langPrefix(l)}${path}`, site).href;
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={urlFor(lang)} />
+    {
+      langs
+        .filter((l) => available.includes(l))
+        .map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={urlFor(l)} />)
+    }
+    {available.includes("pt") && <link rel="alternate" hreflang="x-default" href={urlFor("pt")} />}
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={urlFor(lang)} />
+    <meta property="og:type" content="website" />
+    <meta name="color-scheme" content="light dark" />
+  </head>
+  <body>
+    {ui.skipToContent && <a class="skip-link" href="#main">{ui.skipToContent}</a>}
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>

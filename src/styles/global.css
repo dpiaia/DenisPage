@@ -1,0 +1,96 @@
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/instrument-sans";
+
+:root {
+  color-scheme: light dark;
+
+  /* Cor: papel e tinta, um único acento. Contraste AA conferido nos dois modos. */
+  --paper: #f6f4ef;
+  --ink: #16150f;
+  --ink-muted: #5c5950;
+  --rule: #d9d5ca;
+  --accent: #a83d17;
+  --accent-ink: #ffffff;
+
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", ui-serif, Georgia, serif;
+
+  --gutter: clamp(1rem, 5vw, 4rem);
+  --measure: 72rem;
+  --radius: 999px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12110e;
+    --ink: #ece9e1;
+    --ink-muted: #a6a296;
+    --rule: #2c2a24;
+    --accent: #f08a5d;
+    --accent-ink: #12110e;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -100%;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.wrap {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
