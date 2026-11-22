@@ -124,3 +124,21 @@ a:hover {
     align-self: start;
   }
 }
+
+/* Conteúdo faltando no Markdown ([__]): visível de propósito */
+mark.missing {
+  padding: 0 0.2em;
+  border-radius: 3px;
+  background: #ffe066;
+  color: #16150f;
+  font-style: normal;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

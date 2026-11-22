@@ -4,6 +4,7 @@ import Base from "../../layouts/Base.astro";
 import Opening from "../../components/home/Opening.astro";
 import Now from "../../components/home/Now.astro";
 import Cases from "../../components/home/Cases.astro";
+import Experience from "../../components/home/Experience.astro";
 import { splitHomeSections } from "../../lib/home";
 import { defaultLang, type Lang } from "../../lib/i18n";
 
@@ -35,4 +36,5 @@ const description = home.data.description ?? thesis;
   {section(1) && <Opening markdown={section(1)!.markdown} />}
   {section(2) && <Now markdown={section(2)!.markdown} />}
   {section(3) && <Cases markdown={section(3)!.markdown} />}
+  {section(4) && <Experience markdown={section(4)!.markdown} />}
 </Base>

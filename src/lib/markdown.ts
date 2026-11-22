@@ -27,8 +27,11 @@ const processor = unified()
   .use(remarkRehype, { allowDangerousHtml: false })
   .use(rehypeStringify);
 
+/** Marcador de conteúdo faltando: `[__]` fica destacado na página até o Denis preencher. */
+const MISSING = /\[__\]/g;
+
 export async function renderMarkdown(md: string): Promise<string> {
-  return String(await processor.process(md));
+  return String(await processor.process(md)).replace(MISSING, '<mark class="missing">[__]</mark>');
 }
 
 /** Renderiza um trecho curto sem o `<p>` em volta (para títulos, chamadas etc.). */
