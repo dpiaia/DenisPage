@@ -1,5 +1,21 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
+import type { Loader } from "astro/loaders";
+
+/**
+ * Igual ao glob, mas começa do zero a cada carga. Sem isso, quando a pasta fica vazia
+ * o glob só avisa e o último texto apagado continua no cache local.
+ */
+function freshGlob(options: Parameters<typeof glob>[0]): Loader {
+  const loader = glob(options);
+  return {
+    ...loader,
+    load: async (context) => {
+      context.store.clear();
+      return loader.load(context);
+    },
+  };
+}
 
 /** Páginas em Markdown: content/<lang>/<página>.md (id = "<lang>/<página>"). */
 const pages = defineCollection({
@@ -9,6 +25,8 @@ const pages = defineCollection({
     page: z.string(),
     title: z.string().optional(),
     description: z.string().optional(),
+    /** Texto exibido quando a lista da página está vazia (ex.: /writing sem textos). */
+    empty: z.string().optional(),
   }),
 });
 
@@ -20,7 +38,7 @@ const ui = defineCollection({
 
 /** Textos: content/<lang>/writing/<slug>.md (id = "<lang>/writing/<slug>"). */
 const writing = defineCollection({
-  loader: glob({ base: "./content", pattern: "*/writing/*.md" }),
+  loader: freshGlob({ base: "./content", pattern: "*/writing/*.md" }),
   schema: z.object({
     title: z.string(),
     description: z.string(),

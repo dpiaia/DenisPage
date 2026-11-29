@@ -1,0 +1,93 @@
+---
+import { getEntry, render } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+import { defaultLang, htmlLang, langPrefix, langs, type Lang } from "../../../lib/i18n";
+import { getIdentity, getUi, ogPath } from "../../../lib/site";
+import { getPosts } from "../../../lib/writing";
+
+/** Um texto por idioma; o hreflang liga versões com o mesmo nome de arquivo. */
+export async function getStaticPaths() {
+  const perLang = await Promise.all(langs.map(async (l) => ({ lang: l, posts: await getPosts(l) })));
+  return perLang.flatMap(({ lang, posts }) =>
+    posts.map((post) => ({
+      params: { lang: lang === defaultLang ? undefined : lang, slug: post.slug },
+      props: {
+        post,
+        lang,
+        available: perLang.filter((o) => o.posts.some((p) => p.slug === post.slug)).map((o) => o.lang),
+      },
+    })),
+  );
+}
+
+const { post, lang, available } = Astro.props as {
+  post: Awaited<ReturnType<typeof getPosts>>[number];
+  lang: Lang;
+  available: Lang[];
+};
+const { Content } = await render(post);
+const { name } = await getIdentity(lang);
+const ui = await getUi(lang);
+const writingPage = await getEntry("pages", `${lang}/writing`);
+const prefix = langPrefix(lang);
+const dateFormat = new Intl.DateTimeFormat(htmlLang[lang], { dateStyle: "long", timeZone: "UTC" });
+---
+
+<Base
+  lang={lang}
+  title={[post.data.title, name].filter(Boolean).join(" · ")}
+  description={post.data.description}
+  path={`/writing/${post.slug}`}
+  available={available}
+  ogImage={ogPath(lang, `writing/${post.slug}`)}
+  ogType="article"
+  rss={writingPage?.data.title ? { title: writingPage.data.title, href: `${prefix}/writing/rss.xml` } : undefined}
+  header
+>
+  <article class="page wrap">
+    {
+      writingPage?.data.title && (
+        <p class="back">
+          <a href={`${prefix}/writing`}>← {writingPage.data.title}</a>
+        </p>
+      )
+    }
+    <h1 class="page-title">{post.data.title}</h1>
+    <p class="meta">
+      <time datetime={post.data.date.toISOString().slice(0, 10)}>{dateFormat.format(post.data.date)}</time>
+      {
+        post.data.linkedin && ui.originallyOnLinkedin && (
+          <>
+            {" · "}
+            <a href={post.data.linkedin}>{ui.originallyOnLinkedin}</a>
+          </>
+        )
+      }
+    </p>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .back {
+    margin: 0 0 2rem;
+    font-size: 0.9375rem;
+  }
+
+  .back a {
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+
+  .back a:hover {
+    color: var(--accent);
+  }
+
+  .meta {
+    margin: 1.25rem 0 clamp(2.5rem, 5vw, 3.5rem);
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+  }
+</style>

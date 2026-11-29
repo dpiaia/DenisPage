@@ -1,0 +1,115 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { renderMarkdown } from "../../../lib/markdown";
+import { defaultLang, htmlLang, langPrefix, type Lang } from "../../../lib/i18n";
+import { getIdentity, getPages, ogPath } from "../../../lib/site";
+import { getPosts } from "../../../lib/writing";
+
+/** /writing nos idiomas que têm content/<lang>/writing.md. */
+export async function getStaticPaths() {
+  const { entries, available } = await getPages("writing");
+  return entries.map((page) => ({
+    params: { lang: page.data.lang === defaultLang ? undefined : page.data.lang },
+    props: { page, available },
+  }));
+}
+
+const { page, available } = Astro.props;
+const lang = page.data.lang as Lang;
+const { name } = await getIdentity(lang);
+const posts = await getPosts(lang);
+
+// O H1 e o parágrafo de abertura vêm do Markdown da página.
+const body = page.body ?? "";
+const heading = body.match(/^#\s+(.+)$/m)?.[1] ?? page.data.title ?? "";
+const intro = await renderMarkdown(body.replace(/^#\s+.+$/m, "").trim());
+const dateFormat = new Intl.DateTimeFormat(htmlLang[lang], { dateStyle: "long", timeZone: "UTC" });
+const prefix = langPrefix(lang);
+---
+
+<Base
+  lang={lang}
+  title={[page.data.title ?? heading, name].filter(Boolean).join(" · ")}
+  description={page.data.description}
+  path="/writing"
+  available={available}
+  ogImage={ogPath(lang, "writing")}
+  rss={{ title: page.data.title ?? heading, href: `${prefix}/writing/rss.xml` }}
+  header
+>
+  <div class="page wrap">
+    <h1 class="page-title">{heading}</h1>
+    <div class="page-lead" set:html={intro} />
+
+    {
+      posts.length === 0 ? (
+        page.data.empty && <p class="empty">{page.data.empty}</p>
+      ) : (
+        <ul class="posts" role="list">
+          {posts.map((p) => (
+            <li class="post">
+              <time datetime={p.data.date.toISOString().slice(0, 10)}>{dateFormat.format(p.data.date)}</time>
+              <a href={`${prefix}/writing/${p.slug}`}>{p.data.title}</a>
+              <p>{p.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .page-lead :global(p) {
+    margin: 0;
+  }
+
+  .empty {
+    margin: 3rem 0 0;
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+
+  .posts {
+    max-width: 48rem;
+    margin: clamp(3rem, 6vw, 4rem) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .post {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .post time {
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+  }
+
+  .post a {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .post a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .post:hover a {
+    color: var(--accent);
+  }
+
+  .post p {
+    margin: 0.375rem 0 0;
+    color: var(--ink-muted);
+  }
+</style>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    rect { fill: #a83d17; }
+    text { fill: #f6f4ef; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #f08a5d; }
+      text { fill: #12110e; }
+    }
+  </style>
+  <rect width="64" height="64" rx="14" />
+  <text x="32" y="46" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40">D</text>
+</svg>
