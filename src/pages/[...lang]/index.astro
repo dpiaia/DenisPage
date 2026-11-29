@@ -11,7 +11,7 @@ import Writing from "../../components/home/Writing.astro";
 import Contact from "../../components/home/Contact.astro";
 import { splitHomeSections } from "../../lib/home";
 import { defaultLang, type Lang } from "../../lib/i18n";
-import { getIdentity, getPages, ogPath } from "../../lib/site";
+import { getIdentity, getPages, getUi, ogPath } from "../../lib/site";
 
 /** Gera a home só nos idiomas que já têm content/<lang>/home.md. */
 export async function getStaticPaths() {
@@ -29,6 +29,7 @@ const md = (n: number) => sections.find((s) => s.number === n)?.markdown;
 
 // Título e descrição tirados da própria abertura, salvo se o frontmatter definir.
 const { name, role, thesis } = await getIdentity(lang);
+const ui = await getUi(lang);
 const title = home.data.title ?? [name, role].filter(Boolean).join(" · ");
 const description = home.data.description ?? thesis;
 ---
@@ -41,7 +42,7 @@ const description = home.data.description ?? thesis;
   available={available}
   ogImage={ogPath(lang, "index")}
 >
-  {md(1) && <Opening markdown={md(1)!} />}
+  {md(1) && <Opening markdown={md(1)!} ui={ui} />}
   {md(2) && <Now markdown={md(2)!} />}
   {md(3) && <Cases markdown={md(3)!} />}
   {md(4) && <Experience markdown={md(4)!} />}

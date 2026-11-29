@@ -36,18 +36,28 @@ const channels = await Promise.all(
 
 <style>
   .contact {
-    padding-block: clamp(5rem, 14vw, 10rem);
-    border-top: 1px solid var(--rule);
+    padding-block: clamp(4rem, 10vw, 7rem) clamp(5rem, 12vw, 8rem);
+  }
+
+  .contact::before {
+    content: "§ " counter(section, decimal-leading-zero) / "";
+    display: block;
+    margin-bottom: 1.5rem;
+    padding-top: 0.75rem;
+    border-top: 3px double var(--ink);
+    color: var(--accent);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
   }
 
   .contact h2 {
     margin: 0;
     max-width: 16ch;
-    font-family: var(--font-serif);
-    font-size: clamp(2.5rem, 6.4vw, 5.25rem);
+    font-family: var(--font-type);
+    font-size: clamp(2.5rem, 6.4vw, 5rem);
     font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1.04;
+    line-height: 1.05;
   }
 
   .contact-intro {
@@ -68,15 +78,19 @@ const channels = await Promise.all(
   }
 
   .channels :global(a) {
-    font-weight: 500;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.9375rem;
   }
 
   .channels .primary :global(a) {
     color: var(--accent);
-    font-family: var(--font-serif);
+    font-family: var(--font-type);
     font-size: clamp(1.5rem, 3.2vw, 2.25rem);
     font-weight: 400;
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
+    text-transform: none;
     overflow-wrap: anywhere;
   }
 </style>

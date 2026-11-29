@@ -48,18 +48,24 @@ for (let i = 0; i < blocks.length; i++) {
 </section>
 
 <style>
+  /* Depoimentos como declarações arquivadas: ficha numerada, texto datilografado */
   .quotes {
     display: grid;
-    gap: clamp(2.5rem, 5vw, 3.5rem) 3rem;
+    gap: 1.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
+    counter-reset: statement;
   }
 
-  @media (min-width: 64rem) {
+  @media (min-width: 52rem) {
     .quotes {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+  }
+
+  .quotes > li {
+    counter-increment: statement;
   }
 
   .quote {
@@ -67,15 +73,24 @@ for (let i = 0; i < blocks.length; i++) {
     flex-direction: column;
     height: 100%;
     margin: 0;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
+    padding: 1.25rem 1.5rem 1.5rem;
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+  }
+
+  .quote::before {
+    content: "#" counter(statement, decimal-leading-zero) / "";
+    margin-bottom: 0.75rem;
+    color: var(--accent);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
   }
 
   .quote blockquote {
     margin: 0;
-    font-family: var(--font-serif);
-    font-size: clamp(1.125rem, 1.7vw, 1.3125rem);
-    line-height: 1.4;
+    font-size: 1.0625rem;
+    line-height: 1.6;
     text-wrap: pretty;
     hanging-punctuation: first;
   }
@@ -89,7 +104,11 @@ for (let i = 0; i < blocks.length; i++) {
   }
 
   .quote-name {
-    font-weight: 600;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--rule);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .quote-name :global(strong) {

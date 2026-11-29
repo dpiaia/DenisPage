@@ -19,6 +19,7 @@ Site pessoal e portfólio de Denis Piaia, Staff Design Engineer na Clinicorp e p
 - **Fácil de ler.** Tipografia generosa, frases curtas, seções que respondem uma pergunta cada.
 - **Valorizar o que importa.** Os dois cases e o trabalho atual vêm antes de tudo. A amplitude (empresas, comunidade, palestras) vem depois, como confirmação.
 - **Não parecer template.** Visual próprio, tipográfico e sóbrio. Nada de seções genéricas de portfólio.
+- **Linguagem visual: dossiê confidencial ("top secret").** Papel envelhecido, Special Elite nas manchetes e Courier Prime no texto, faixa de classificação vermelha no topo e no pé, carimbo na capa, seções numeradas com §, cases como pastas de arquivo, depoimentos como declarações numeradas, `[__]` como tarja preta. O tema nunca esconde conteúdo real nem sacrifica contraste ou leitura. Os textos do tema (classificação, carimbo, rótulos da ficha) ficam em `content/<lang>/ui.json`.
 
 ## Páginas e rotas
 

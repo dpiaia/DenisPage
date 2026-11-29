@@ -66,6 +66,14 @@ const urlFor = (l: Lang) => new URL(`${langPrefix(l)}${path}`.replace(/\/?$/, "/
   <body>
     {ui.skipToContent && <a class="skip-link" href="#main">{ui.skipToContent}</a>}
     {
+      ui.classification && (
+        <div class="classification" aria-hidden="true">
+          <span>{ui.classification}</span>
+          {name && <span>// {name}</span>}
+        </div>
+      )
+    }
+    {
       header && name && (
         <header class="site-header wrap">
           <a href={`${langPrefix(lang)}/`}>{name}</a>
@@ -75,6 +83,14 @@ const urlFor = (l: Lang) => new URL(`${langPrefix(l)}${path}`.replace(/\/?$/, "/
     <main id="main">
       <slot />
     </main>
+    {
+      ui.classification && (
+        <div class="classification classification--bottom" aria-hidden="true">
+          <span>{ui.classification}</span>
+          {name && <span>// {name}</span>}
+        </div>
+      )
+    }
   </body>
 </html>
 
@@ -84,7 +100,10 @@ const urlFor = (l: Lang) => new URL(`${langPrefix(l)}${path}`.replace(/\/?$/, "/
   }
 
   .site-header a {
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.875rem;
     text-decoration: none;
   }
 
