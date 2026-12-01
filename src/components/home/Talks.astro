@@ -40,7 +40,9 @@ const cta = await Promise.all(after.map(renderInline));
 <section class="home-section talks wrap" aria-labelledby={id}>
   <h2 id={id} set:html={await renderInline(title)} />
   <div class="talks-body">
-    {topicsHeading && <h3 class="sub" set:html={await renderInline(topicsHeading)} />}
+    <div class="paper topics-sheet tilt-r settle">
+    <span class="tape tl" />
+    {topicsHeading && <h3 class="sub typed" set:html={await renderInline(topicsHeading)} />}
     <ul class="topics" role="list">
       {
         topics.map((t) => (
@@ -51,59 +53,62 @@ const cta = await Promise.all(after.map(renderInline));
         ))
       }
     </ul>
+    </div>
 
-    {historyHeading && <h3 class="sub history-heading" set:html={await renderInline(historyHeading)} />}
-    <div class="history" set:html={historyHtml} />
-
-    {cta.map((c) => <p class="talks-cta" set:html={c} />)}
+    <div class="history-row">
+      <div class="paper history-sheet tilt-l settle">
+        <span class="pin blue" />
+        {historyHeading && <h3 class="sub typed" set:html={await renderInline(historyHeading)} />}
+        <div class="history" set:html={historyHtml} />
+      </div>
+      {cta.map((c) => <p class="talks-cta note pink hand tilt-r2 drift fast"><span class="pin" /><span set:html={c} /></p>)}
+    </div>
   </div>
 </section>
 
 <style>
-  .talks-body {
-    max-width: 48rem;
+  .topics-sheet {
+    max-width: 50rem;
+    padding: clamp(2rem, 4vw, 2.75rem) clamp(1.5rem, 4vw, 3rem);
   }
 
   .sub {
     margin: 0 0 1.5rem;
-    color: var(--ink-muted);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
     text-transform: uppercase;
-  }
-
-  /* Temas numerados como itens de pauta */
-  .topics {
-    counter-reset: topic;
-  }
-
-  .topic {
-    counter-increment: topic;
-    display: grid;
-    grid-template-columns: 2.5rem minmax(0, 1fr);
-  }
-
-  .topic::before {
-    content: counter(topic, decimal-leading-zero) / "";
-    grid-row: span 2;
-    padding-top: 0.35rem;
-    color: var(--accent);
-    font-weight: 700;
+    letter-spacing: 0.1em;
+    font-weight: 400;
   }
 
   .topics {
     display: grid;
-    gap: 2rem;
+    gap: 1.75rem;
     margin: 0;
     padding: 0;
     list-style: none;
+    counter-reset: topic;
+  }
+
+  /* Numeração à mão, como itens de pauta */
+  .topic {
+    counter-increment: topic;
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+  }
+
+  .topic::before {
+    content: counter(topic) "." / "";
+    grid-row: span 2;
+    color: var(--pen);
+    font-family: var(--font-hand);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
   }
 
   .topic-name {
     margin: 0;
-    font-family: var(--font-type);
     font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+    font-weight: 500;
     line-height: 1.25;
     text-wrap: balance;
   }
@@ -113,42 +118,57 @@ const cta = await Promise.all(after.map(renderInline));
   }
 
   .topic-description {
-    margin: 0.5rem 0 0;
+    margin: 0.375rem 0 0;
     color: var(--ink-muted);
+    font-size: 1.0625rem;
   }
 
-  .history-heading {
-    margin-top: clamp(3rem, 6vw, 4.5rem);
+  .history-row {
+    display: grid;
+    gap: 2.5rem 2rem;
+    align-items: start;
+    margin-top: clamp(3rem, 6vw, 4rem);
+  }
+
+  @media (min-width: 56rem) {
+    .history-row {
+      grid-template-columns: minmax(0, 44rem) 13rem;
+    }
+  }
+
+  .history-sheet {
+    padding: 2.25rem clamp(1.25rem, 4vw, 2.5rem) 1.5rem;
   }
 
   .history :global(ul) {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--rule);
   }
 
   .history :global(li) {
-    padding-block: 0.75rem;
+    padding-block: 0.5rem;
     border-bottom: 1px dashed var(--rule);
     color: var(--ink-muted);
     font-size: 1rem;
   }
 
+  .history :global(li:last-child) {
+    border-bottom: 0;
+  }
+
   .history :global(li strong) {
     color: var(--ink);
-    font-weight: 700;
+    font-weight: 500;
   }
 
   .talks-cta {
-    margin: 2rem 0 0;
+    max-width: 13rem;
+    margin: 0;
+    font-size: 1.75rem;
   }
 
   .talks-cta :global(a) {
-    color: var(--accent);
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-size: 0.875rem;
+    text-decoration-thickness: 2px;
   }
 </style>

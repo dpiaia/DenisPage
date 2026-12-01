@@ -27,44 +27,39 @@ const channels = await Promise.all(
 ---
 
 <section class="contact wrap" aria-labelledby={id}>
-  <h2 id={id} set:html={await renderInline(title)} />
-  {intro.map((p) => <p class="contact-intro" set:html={p} />)}
-  <ul class="channels" role="list">
-    {channels.map((c) => <li class:list={{ primary: c.primary }} set:html={c.html} />)}
-  </ul>
+  <div class="paper card tilt-r settle">
+    <span class="tape tl" />
+    <span class="tape tr" />
+    <h2 id={id} set:html={await renderInline(title)} />
+    {intro.map((p) => <p class="contact-intro" set:html={p} />)}
+    <ul class="channels" role="list">
+      {channels.map((c) => <li class:list={{ primary: c.primary }} set:html={c.html} />)}
+    </ul>
+  </div>
 </section>
 
 <style>
   .contact {
-    padding-block: clamp(4rem, 10vw, 7rem) clamp(5rem, 12vw, 8rem);
+    padding-block: clamp(3.5rem, 8vw, 6rem) clamp(5rem, 12vw, 8rem);
   }
 
-  .contact::before {
-    content: "§ " counter(section, decimal-leading-zero) / "";
-    display: block;
-    margin-bottom: 1.5rem;
-    padding-top: 0.75rem;
-    border-top: 3px double var(--ink);
-    color: var(--accent);
-    font-size: 0.9375rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
+  .card {
+    max-width: 52rem;
+    padding: clamp(2.25rem, 6vw, 4.5rem) clamp(1.5rem, 6vw, 4.5rem);
   }
 
   .contact h2 {
     margin: 0;
-    max-width: 16ch;
-    font-family: var(--font-type);
-    font-size: clamp(2.5rem, 6.4vw, 5rem);
-    font-weight: 400;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
     line-height: 1.05;
   }
 
   .contact-intro {
-    max-width: 36rem;
-    margin: 1.5rem 0 0;
+    max-width: 34rem;
+    margin: 1.25rem 0 0;
     color: var(--ink-muted);
-    font-size: clamp(1.125rem, 1.8vw, 1.25rem);
   }
 
   .channels {
@@ -72,25 +67,22 @@ const channels = await Promise.all(
     flex-wrap: wrap;
     align-items: baseline;
     gap: 1rem 2rem;
-    margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+    margin: 2.5rem 0 0;
     padding: 0;
     list-style: none;
   }
 
   .channels :global(a) {
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-family: var(--font-mono);
     font-size: 0.9375rem;
   }
 
+  /* E-mail à mão, circulável: é o contato principal */
   .channels .primary :global(a) {
-    color: var(--accent);
-    font-family: var(--font-type);
-    font-size: clamp(1.5rem, 3.2vw, 2.25rem);
-    font-weight: 400;
-    letter-spacing: 0;
-    text-transform: none;
+    color: var(--pen);
+    font-family: var(--font-hand);
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+    font-weight: 700;
     overflow-wrap: anywhere;
   }
 </style>

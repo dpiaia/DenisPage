@@ -20,7 +20,9 @@ function freshGlob(options: Parameters<typeof glob>[0]): Loader {
 /** Páginas em Markdown: content/<lang>/<página>.md (id = "<lang>/<página>"). */
 const pages = defineCollection({
   loader: glob({ base: "./content", pattern: "*/*.md" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
+    /** Foto da capa (polaroide), caminho relativo ao arquivo .md. */
+    photo: image().optional(),
     lang: z.enum(["pt", "en"]),
     page: z.string(),
     title: z.string().optional(),

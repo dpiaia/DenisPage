@@ -1,14 +1,27 @@
 ---
 lang: pt
 page: home
+photo: ../../src/assets/denis.jpg
 ---
+
+<!--
+Marcações do mural (opcionais, em qualquer seção):
+  ==texto==   passa marca-texto
+  ((texto))   circula de caneta vermelha
+  ~~texto~~   risca de caneta
+  > texto     na abertura, vira anotação à mão na margem
+-->
 
 <!-- Seção 1 · Abertura -->
 # Denis Piaia
 
 **Staff Design Engineer na Clinicorp · Professor na PUC-Campinas**
 
-## Diminuo distâncias: entre quem desenha e quem usa, e entre quem desenha e quem constrói.
+## Design system e ((Design 2 Code)), ==com IA==.
+
+Diminuo distâncias: entre quem desenha e quem usa, e entre quem desenha e quem constrói.
+
+> quem desenha também entrega
 
 [Ver cases](#cases) · [Falar comigo](#contato)
 
@@ -30,12 +43,12 @@ Meu papel é fazer esse sistema funcionar para todo mundo: definir os padrões, 
 
 ### CliniDS2
 **Um design system que a IA consegue ler e qualquer pessoa consegue operar.**
-Como saímos de componentes soltos e de uma tentativa frustrada com Material Design para um design system no GitHub, que hoje é a base do Design 2 Code.
+Como saímos de componentes soltos e de uma ~~tentativa frustrada com Material Design~~ para um design system no GitHub, que hoje é a base do Design 2 Code.
 [Ler o case →](/work/clinids2)
 
 ### iFood · Eat Your Own Dog Food
 **Como cronometrar pedidos numa cozinha virou um programa da empresa inteira.**
-Comecei observando restaurantes e terminei fritando hambúrguer e fazendo entregas. Dois anos depois, a prática estava nos OKRs do iFood, e até o CEO foi para a operação.
+Comecei observando restaurantes e terminei fritando hambúrguer e fazendo entregas. Dois anos depois, a prática estava nos ==OKRs do iFood==, e até o CEO foi para a operação.
 [Ler o case →](/work/ifood)
 
 ---

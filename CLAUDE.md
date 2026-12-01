@@ -18,8 +18,8 @@ Site pessoal e portfólio de Denis Piaia, Staff Design Engineer na Clinicorp e p
 - **Fácil de entender.** Qualquer visitante precisa entender o que Denis faz em poucos segundos, sem jargão.
 - **Fácil de ler.** Tipografia generosa, frases curtas, seções que respondem uma pergunta cada.
 - **Valorizar o que importa.** Os dois cases e o trabalho atual vêm antes de tudo. A amplitude (empresas, comunidade, palestras) vem depois, como confirmação.
-- **Não parecer template.** Visual próprio, tipográfico e sóbrio. Nada de seções genéricas de portfólio.
-- **Linguagem visual: dossiê confidencial ("top secret").** Papel envelhecido, Special Elite nas manchetes e Courier Prime no texto, faixa de classificação vermelha no topo e no pé, carimbo na capa, seções numeradas com §, cases como pastas de arquivo, depoimentos como declarações numeradas, `[__]` como tarja preta. O tema nunca esconde conteúdo real nem sacrifica contraste ou leitura. Os textos do tema (classificação, carimbo, rótulos da ficha) ficam em `content/<lang>/ui.json`.
+- **Não parecer template.** Visual próprio. Nada de seções genéricas de portfólio.
+- **Linguagem visual: mural de investigação.** Quadro de cortiça; folhas presas com fita, post-its com tachinha, polaroide com a foto, anotações de caneta, marca-texto e riscos. Todo texto fica sobre papel, nunca direto na cortiça (contraste AA). Ao rolar, as peças entram tortas e se arrumam no lugar, e os post-its andam em outra velocidade (parallax), só com CSS e desligado em "reduzir movimento". Newsreader no texto, IBM Plex Mono nos rótulos, Caveat só em textos curtos à mão. Marcações no Markdown: `==marca-texto==`, `((circulado))`, `~~riscado~~` e, na abertura, `> anotação à mão`.
 
 ## Páginas e rotas
 

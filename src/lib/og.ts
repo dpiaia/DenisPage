@@ -9,13 +9,13 @@ const font = (pkg: string, file: string) =>
 let fonts: Promise<Parameters<typeof satori>[1]["fonts"]> | undefined;
 const loadFonts = () =>
   (fonts ??= Promise.all([
-    font("special-elite", "special-elite-latin-400-normal.woff"),
-    font("courier-prime", "courier-prime-latin-400-normal.woff"),
-    font("courier-prime", "courier-prime-latin-700-normal.woff"),
-  ]).then(([type, mono, monoBold]) => [
-    { name: "Special Elite", data: type, weight: 400, style: "normal" },
-    { name: "Courier Prime", data: mono, weight: 400, style: "normal" },
-    { name: "Courier Prime", data: monoBold, weight: 700, style: "normal" },
+    font("newsreader", "newsreader-latin-500-normal.woff"),
+    font("ibm-plex-mono", "ibm-plex-mono-latin-500-normal.woff"),
+    font("caveat", "caveat-latin-700-normal.woff"),
+  ]).then(([serif, mono, hand]) => [
+    { name: "Newsreader", data: serif, weight: 500, style: "normal" },
+    { name: "IBM Plex Mono", data: mono, weight: 500, style: "normal" },
+    { name: "Caveat", data: hand, weight: 700, style: "normal" },
   ]));
 
 type Node = { type: string; props: Record<string, unknown> & { children?: unknown } };
@@ -24,39 +24,24 @@ const el = (type: string, style: Record<string, unknown>, children?: unknown): N
   props: { style, children },
 });
 
-/** Imagem de preview 1200×630 no estilo do dossiê: faixa de classificação, ficha, carimbo. */
+/** Imagem de preview 1200×630 no estilo do mural: folha presa com fita na cortiça e, quando houver, a polaroide. */
 export async function renderOgImage({
   kicker,
   title,
   footer,
-  classification,
-  stamp,
+  photo,
+  caption,
 }: {
   kicker: string;
   title: string;
   footer: string;
-  classification?: string;
-  stamp?: string;
+  /** Foto em data URI (jpeg/png). */
+  photo?: string;
+  caption?: string;
 }) {
-  const size = title.length > 110 ? 50 : title.length > 70 ? 58 : 70;
-  const RED = "#b0241b";
-  const band = (text: string) =>
-    el(
-      "div",
-      {
-        display: "flex",
-        justifyContent: "center",
-        height: 44,
-        alignItems: "center",
-        background: RED,
-        color: "#f2ecdc",
-        fontSize: 20,
-        fontWeight: 700,
-        letterSpacing: "0.2em",
-        textTransform: "uppercase",
-      },
-      text,
-    );
+  const size = title.length > 110 ? 48 : title.length > 70 ? 56 : 68;
+  const tape = (style: Record<string, unknown>) =>
+    el("div", { position: "absolute", width: 120, height: 34, background: "rgba(250,246,228,0.7)", ...style });
   const svg = await satori(
     el(
       "div",
@@ -65,54 +50,60 @@ export async function renderOgImage({
         height: 630,
         boxSizing: "border-box", // sem isso o padding soma ao tamanho e o rodapé sai do quadro
         display: "flex",
-        flexDirection: "column",
-        background: "#f2ecdc",
-        color: "#1c1a15",
-        fontFamily: "Courier Prime",
+        alignItems: "center",
+        gap: 48,
+        padding: "0 64px",
+        background: "radial-gradient(circle at 50% 40%, #b98d62 0%, #a77b50 60%, #7d5a37 100%)",
+        fontFamily: "Newsreader",
+        color: "#1b1a17",
       },
       [
-        band(classification ? `${classification} // ${footer}` : footer),
         el(
           "div",
           {
             position: "relative",
-            flex: 1,
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            margin: "36px 56px",
-            padding: "40px 48px",
-            border: "1px solid #c9bea3",
-            background: "#e9e0c9",
+            flex: 1,
+            height: 470,
+            padding: "44px 52px",
+            background: "#fbf9f4",
+            boxShadow: "0 24px 40px -12px rgba(30,15,0,0.6)",
+            transform: "rotate(-1deg)",
           },
           [
-            el("div", { fontSize: 24, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#575143", maxWidth: 760 }, kicker),
-            el("div", { fontFamily: "Special Elite", fontSize: size, lineHeight: 1.1, maxWidth: 980 }, title),
-            ...(stamp
-              ? [
-                  el(
-                    "div",
-                    {
-                      position: "absolute",
-                      top: 34,
-                      right: 40,
-                      display: "flex",
-                      padding: "10px 18px 6px",
-                      border: `5px double ${RED}`,
-                      color: RED,
-                      fontFamily: "Special Elite",
-                      fontSize: 40,
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                      transform: "rotate(-8deg)",
-                      opacity: 0.9,
-                    },
-                    stamp,
-                  ),
-                ]
-              : []),
+            tape({ top: -16, left: 40, transform: "rotate(-4deg)" }),
+            tape({ top: -14, right: 48, transform: "rotate(5deg)" }),
+            el("div", { fontFamily: "IBM Plex Mono", fontSize: 22, color: "#5d5a53", letterSpacing: "0.04em" }, kicker),
+            el("div", { fontSize: size, lineHeight: 1.1, letterSpacing: "-0.02em" }, title),
+            el("div", { fontFamily: "Caveat", fontSize: 34, color: "#c8322a" }, footer),
           ],
         ),
+        ...(photo
+          ? [
+              el(
+                "div",
+                {
+                  position: "relative",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  width: 300,
+                  padding: "16px 16px 0",
+                  height: 370,
+                  background: "#ffffff",
+                  boxShadow: "0 24px 40px -12px rgba(30,15,0,0.6)",
+                  transform: "rotate(3deg)",
+                },
+                [
+                  tape({ top: -16, left: 90, transform: "rotate(-2deg)" }),
+                  { type: "img", props: { src: photo, width: 268, height: 268, style: { objectFit: "cover" } } },
+                  el("div", { fontFamily: "Caveat", fontSize: 38, color: "#2a3b8f", marginTop: 12 }, caption ?? ""),
+                ],
+              ),
+            ]
+          : []),
       ],
     ) as unknown as Parameters<typeof satori>[0],
     { width: 1200, height: 630, fonts: await loadFonts() },

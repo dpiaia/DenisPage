@@ -32,9 +32,10 @@ for (let i = 0; i < blocks.length; i++) {
   <h2 id={id} set:html={await renderInline(title)} />
   <ul class="quotes" role="list">
     {
-      items.map((t) => (
-        <li>
-          <figure class="quote">
+      items.map((t, i) => (
+        <li class:list={["settle", ["tilt-l", "tilt-r2", "tilt-r", "tilt-l2"][i % 4]]}>
+          <figure class="quote paper">
+            {i % 2 ? <span class:list={["pin", ["blue", "green", "yellow"][i % 3]]} /> : <span class="tape top" />}
             <blockquote set:html={t.quote} />
             <figcaption>
               <span class="quote-name" set:html={t.name} />
@@ -48,24 +49,22 @@ for (let i = 0; i < blocks.length; i++) {
 </section>
 
 <style>
-  /* Depoimentos como declarações arquivadas: ficha numerada, texto datilografado */
+  /* Depoimentos como recortes presos no mural */
   .quotes {
     display: grid;
-    gap: 1.5rem;
+    gap: 3rem 2.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
-    counter-reset: statement;
   }
 
   @media (min-width: 52rem) {
     .quotes {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-  }
-
-  .quotes > li {
-    counter-increment: statement;
+    .quotes > li:nth-child(2n) {
+      translate: 0 2.5rem;
+    }
   }
 
   .quote {
@@ -73,24 +72,18 @@ for (let i = 0; i < blocks.length; i++) {
     flex-direction: column;
     height: 100%;
     margin: 0;
-    padding: 1.25rem 1.5rem 1.5rem;
-    border: 1px solid var(--rule);
-    background: var(--paper-2);
+    padding: 2rem 1.75rem 1.5rem;
   }
 
-  .quote::before {
-    content: "#" counter(statement, decimal-leading-zero) / "";
-    margin-bottom: 0.75rem;
-    color: var(--accent);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
+  .quote.lined {
+    line-height: 1.75rem;
   }
 
   .quote blockquote {
     margin: 0;
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    font-size: 1.1875rem;
+    font-style: italic;
+    line-height: 1.5;
     text-wrap: pretty;
     hanging-punctuation: first;
   }
@@ -100,15 +93,14 @@ for (let i = 0; i < blocks.length; i++) {
     flex-direction: column;
     margin-top: auto;
     padding-top: 1.25rem;
-    font-size: 0.9375rem;
   }
 
   .quote-name {
-    padding-top: 0.75rem;
-    border-top: 1px dashed var(--rule);
+    color: var(--pen-blue);
+    font-family: var(--font-hand);
+    font-size: 1.625rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    line-height: 1.1;
   }
 
   .quote-name :global(strong) {
@@ -117,5 +109,7 @@ for (let i = 0; i < blocks.length; i++) {
 
   .quote-role {
     color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
   }
 </style>

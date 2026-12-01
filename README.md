@@ -29,3 +29,17 @@ Corpo em Markdown.
 
 O texto aparece em `/writing`, na home (os 3 mais recentes), no RSS (`/writing/rss.xml`) e no sitemap, e ganha uma imagem de preview própria em `/og/pt/writing/<slug>.png`.
 Com o `pnpm dev` rodando, reinicie o servidor se a pasta `writing` estava vazia.
+
+## Marcações do mural
+
+No Markdown de qualquer seção:
+
+| Escreva | Vira |
+|---|---|
+| `==texto==` | marca-texto amarelo |
+| `((texto))` | circulado de caneta vermelha |
+| `~~texto~~` | riscado de caneta |
+| `> texto` (só na abertura) | anotação à mão na margem |
+| `[__]` | lacuna a preencher, destacada |
+
+A foto da capa é o campo `photo` no topo de `content/pt/home.md`.

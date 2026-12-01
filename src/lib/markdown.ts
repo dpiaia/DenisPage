@@ -30,8 +30,35 @@ const processor = unified()
 /** Marcador de conteúdo faltando: `[__]` fica destacado na página até o Denis preencher. */
 const MISSING = /\[__\]/g;
 
+/** Círculo de caneta desenhado à mão, esticado em volta do trecho. */
+const CIRCLE_SVG =
+  '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+  '<path d="M46 1 C 86 -2, 104 20, 103 50 C 102 82, 76 101, 47 99 C 14 97, -4 78, -3 48 C -2 20, 22 4, 63 4"/></svg>';
+
+/**
+ * Marcações do mural, escritas direto no Markdown:
+ *   ==texto==   marca-texto
+ *   ((texto))   circulado de caneta
+ *   ~~texto~~   riscado (GFM)
+ */
+function applyMarkers(html: string): string {
+  return html
+    .replace(/==([^=<>]+?)==/g, '<mark class="hl">$1</mark>')
+    .replace(/\(\(([^()<>]+?)\)\)/g, `<span class="circled">$1${CIRCLE_SVG}</span>`)
+    .replace(MISSING, '<mark class="missing">[__]</mark>');
+}
+
+/** Tira as marcações para usar o texto em <title>, description e imagem de preview. */
+export function stripMarkers(md: string): string {
+  return md
+    .replace(/==([^=]+?)==/g, "$1")
+    .replace(/\(\(([^()]+?)\)\)/g, "$1")
+    .replace(/~~([^~]+?)~~/g, "$1")
+    .replace(/\*\*([^*]+?)\*\*/g, "$1");
+}
+
 export async function renderMarkdown(md: string): Promise<string> {
-  return String(await processor.process(md)).replace(MISSING, '<mark class="missing">[__]</mark>');
+  return applyMarkers(String(await processor.process(md)));
 }
 
 /** Renderiza um trecho curto sem o `<p>` em volta (para títulos, chamadas etc.). */

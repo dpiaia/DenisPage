@@ -45,6 +45,8 @@ const dateFormat = new Intl.DateTimeFormat(htmlLang[lang], { dateStyle: "long", 
   header
 >
   <article class="page wrap">
+    <div class="paper sheet">
+    <span class="tape top" />
     {
       writingPage?.data.title && (
         <p class="back">
@@ -66,6 +68,7 @@ const dateFormat = new Intl.DateTimeFormat(htmlLang[lang], { dateStyle: "long", 
     </p>
     <div class="prose">
       <Content />
+    </div>
     </div>
   </article>
 </Base>

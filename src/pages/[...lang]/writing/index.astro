@@ -38,6 +38,9 @@ const prefix = langPrefix(lang);
   header
 >
   <div class="page wrap">
+    <div class="paper sheet tilt-l">
+    <span class="tape tl" />
+    <span class="tape tr" />
     <h1 class="page-title">{heading}</h1>
     <div class="page-lead" set:html={intro} />
 
@@ -56,6 +59,7 @@ const prefix = langPrefix(lang);
         </ul>
       )
     }
+    </div>
   </div>
 </Base>
 
@@ -65,9 +69,11 @@ const prefix = langPrefix(lang);
   }
 
   .empty {
-    margin: 3rem 0 0;
-    color: var(--ink-muted);
-    font-style: italic;
+    margin: 2.5rem 0 0;
+    color: var(--pen);
+    font-family: var(--font-hand);
+    font-size: 1.75rem;
+    font-weight: 700;
   }
 
   .posts {

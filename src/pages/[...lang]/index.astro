@@ -28,7 +28,7 @@ const sections = splitHomeSections(home.body ?? "");
 const md = (n: number) => sections.find((s) => s.number === n)?.markdown;
 
 // Título e descrição tirados da própria abertura, salvo se o frontmatter definir.
-const { name, role, thesis } = await getIdentity(lang);
+const { name, role, thesis, photo } = await getIdentity(lang);
 const ui = await getUi(lang);
 const title = home.data.title ?? [name, role].filter(Boolean).join(" · ");
 const description = home.data.description ?? thesis;
@@ -42,7 +42,7 @@ const description = home.data.description ?? thesis;
   available={available}
   ogImage={ogPath(lang, "index")}
 >
-  {md(1) && <Opening markdown={md(1)!} ui={ui} />}
+  {md(1) && <Opening markdown={md(1)!} ui={ui} photo={photo} />}
   {md(2) && <Now markdown={md(2)!} />}
   {md(3) && <Cases markdown={md(3)!} />}
   {md(4) && <Experience markdown={md(4)!} />}
