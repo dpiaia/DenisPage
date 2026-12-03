@@ -4,6 +4,7 @@
  * Markdown: ## título, e por case: ### nome, **chamada**, descrição, [link](/work/...).
  */
 import { renderInline, splitTitle } from "../../lib/markdown";
+import { withBase } from "../../lib/i18n";
 
 interface Props {
   markdown: string;
@@ -46,7 +47,7 @@ const cases = await Promise.all(
           <p class="case-tagline" set:html={c.tagline} />
           {c.description && <p class="case-description" set:html={c.description} />}
           {c.href && (
-            <a class:list={["case-link", "note", "hand", i % 2 ? "green" : "blue", i % 2 ? "tilt-l2" : "tilt-r2"]} href={c.href}>
+            <a class:list={["case-link", "note", "hand", i % 2 ? "green" : "blue", i % 2 ? "tilt-l2" : "tilt-r2"]} href={withBase(c.href)}>
               <span class:list={["pin", i % 2 ? "yellow" : "green"]} />
               <span set:html={c.linkText} />
             </a>

@@ -8,6 +8,7 @@
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import { renderInline } from "../../lib/markdown";
+import { withBase } from "../../lib/i18n";
 
 interface Props {
   markdown: string;
@@ -78,7 +79,7 @@ const pinColors = ["", "blue"];
       links.map((l, i) => (
         <a
           class:list={["note", "hand", "cta", noteColors[i % 2], i % 2 ? "tilt-r2" : "tilt-l2", "drift", i % 2 ? "fast" : ""]}
-          href={l.href}
+          href={withBase(l.href)}
         >
           <span class:list={["pin", pinColors[i % 2]]} />
           <span set:html={l.text} />

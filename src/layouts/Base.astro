@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { htmlLang, langPrefix, langs, type Lang } from "../lib/i18n";
+import { htmlLang, langPrefix, langs, withBase, type Lang } from "../lib/i18n";
 import { getIdentity, getUi } from "../lib/site";
 
 interface Props {
@@ -36,7 +36,7 @@ const urlFor = (l: Lang) => new URL(`${langPrefix(l)}${path}`.replace(/\/?$/, "/
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
     <link rel="canonical" href={urlFor(lang)} />
     {
       langs
@@ -54,7 +54,7 @@ const urlFor = (l: Lang) => new URL(`${langPrefix(l)}${path}`.replace(/\/?$/, "/
     {
       ogImage && (
         <>
-          <meta property="og:image" content={new URL(ogImage, site).href} />
+          <meta property="og:image" content={new URL(withBase(ogImage), site).href} />
           <meta property="og:image:width" content="1200" />
           <meta property="og:image:height" content="630" />
           <meta name="twitter:card" content="summary_large_image" />

@@ -1,4 +1,4 @@
-# Site pessoal de Denis Piaia (piaianet.com)
+# Site pessoal de Denis Piaia (dpiaia.github.io/DenisPage)
 
 ## Objetivo
 
@@ -68,7 +68,7 @@ Contexto → Problema → O que eu fiz → Como fiz → O que mudou → O que ap
 - Modo claro e escuro, seguindo a preferência do sistema.
 - Acessibilidade WCAG 2.1 AA: contraste, navegação por teclado, textos alternativos.
 - Rápido: imagens otimizadas, pouco JavaScript.
-- Domínio: piaianet.com.
+- Endereço: https://dpiaia.github.io/DenisPage/ (GitHub Pages, sem domínio próprio). O site mora na subpasta `/DenisPage`: link interno no código usa `withBase()` ou `langPrefix()` de `src/lib/i18n.ts`; no Markdown, `/work/...` ganha a subpasta sozinho.
 
 ## Como trabalhar neste repositório
 

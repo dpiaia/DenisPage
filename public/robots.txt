@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://piaianet.com/sitemap-index.xml
+Sitemap: https://dpiaia.github.io/DenisPage/sitemap-index.xml

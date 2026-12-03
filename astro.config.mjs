@@ -3,7 +3,9 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: "https://piaianet.com",
+  // Publicado no GitHub Pages, na subpasta do repositório.
+  site: "https://dpiaia.github.io",
+  base: "/DenisPage",
   trailingSlash: "ignore",
   i18n: {
     defaultLocale: "pt",
