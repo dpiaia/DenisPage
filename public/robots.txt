@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://dpiaia.github.io/DenisPage/sitemap-index.xml

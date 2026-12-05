@@ -2,10 +2,13 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
+const onVercel = Boolean(process.env.VERCEL);
+
 export default defineConfig({
-  // Publicado no GitHub Pages, na subpasta do repositório.
-  site: "https://dpiaia.github.io",
-  base: "/DenisPage",
+  // No Vercel (VERCEL=1 no build) o site mora na raiz de denispiaia.com.br;
+  // no GitHub Pages, na subpasta do repositório.
+  site: onVercel ? "https://denispiaia.com.br" : "https://dpiaia.github.io",
+  base: onVercel ? "/" : "/DenisPage",
   trailingSlash: "ignore",
   i18n: {
     defaultLocale: "pt",
