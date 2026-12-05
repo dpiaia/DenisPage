@@ -64,6 +64,9 @@ const work = defineCollection({
     role: z.string().optional(),
     /** Tempo de leitura, como o Denis escreveu ("7 min"). */
     readingTime: z.string().optional(),
+    /** Foto de capa, em public/ (ex.: /cases/ifood/patinete.webp), e a descrição dela. */
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
     /** Temas do case, mostrados na abertura. */
     tags: z.array(z.string()).default([]),
     /** Ordem no carrossel e no "próximo case". */

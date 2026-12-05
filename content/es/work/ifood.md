@@ -7,6 +7,8 @@ period: 2018 – 2019
 role: Senior Product Designer · Equipo de Restaurantes
 readingTime: 6 min
 tags: [Discovery, Investigación con usuarios, Cultura de producto]
+cover: /cases/ifood/patinete.webp
+coverAlt: Denis con casco y camiseta de iFood, en un monopatín eléctrico.
 order: 2
 ---
 
@@ -29,11 +31,20 @@ Cuando entré a iFood, en 2018, la empresa ya era referencia en delivery en Amé
 
 El food delivery era nuevo para mí. Quería entender la operación de verdad, y no solo a través de los dashboards.
 
+:::photos
+![Denis apoyado en un letrero grande de iFood](/cases/ifood/ifood-logo.webp "En la oficina de iFood.")
+:::
+
 ## El problema
 
 Los datos mostraban qué pasaba con un pedido, pero no por qué. Entre que el pedido llegaba al restaurante y salía hacia la casa del cliente, había toda una operación que quienes diseñaban el producto no veían: personas, filas, improvisaciones y cuellos de botella.
 
 Sin ver esa rutina, era difícil diseñar soluciones para los dolores reales de quienes usaban el producto todos los días.
+
+:::photos
+![Cajera en el mostrador de un restaurante, con la cocina vista por la ventana](/cases/ifood/caixa.webp "La caja, con la cocina al otro lado de la ventana.")
+![Cartel de Delivery con flecha en la entrada de un edificio, junto a un aviso de iFood Hub](/cases/ifood/hub-delivery.webp "La entrada de los repartidores en un iFood Hub.")
+:::
 
 ## Lo que hice
 
@@ -51,6 +62,14 @@ Me levanté de la silla y fui a los restaurantes. Primero para observar. Despué
 En los restaurantes pequeños, la misma persona hace todo. Para entender sus dolores, yo tenía que hacer lo mismo. Estuve en la caja, frité hamburguesas, atendí mesas e hice entregas. Algunos días, de verdad parecía un empleado más.
 
 Fue ahí donde aparecieron los puntos que trababan la operación y que ninguna entrevista había mostrado.
+
+:::photos
+![Denis junto a un hombre que muestra algo en el celular, en una mesa de restaurante](/cases/ifood/teste-no-celular.webp "Acompañando el uso del producto en el celular, dentro del restaurante.")
+![Hombre en el mostrador de un restaurante mirando una notebook](/cases/ifood/balcao-notebook.webp "El mostrador, donde llegan los pedidos a la notebook.")
+![Parrillero armando una vianda junto a la parrilla](/cases/ifood/churrasqueira.webp "Un pedido armándose junto a la parrilla.")
+![Dos personas empacando pedidos en bolsas de papel frente a la cocina](/cases/ifood/embalagem.webp "Empaque de los pedidos para entrega.")
+![Cocina con cocineros en la estufa y ensaladas apiladas en el mostrador](/cases/ifood/cozinha.webp "La cocina en funcionamiento, con los pedidos separados en el mostrador.")
+:::
 
 :::quote
 Los datos mostraban qué pasaba. La cocina mostraba por qué.

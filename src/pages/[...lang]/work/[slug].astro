@@ -5,7 +5,7 @@
  * Texto em content/<lang>/work/<slug>.md.
  */
 import Space from "../../../layouts/Space.astro";
-import { defaultLang, langPrefix, langs, type Lang } from "../../../lib/i18n";
+import { defaultLang, langPrefix, langs, withBase, type Lang } from "../../../lib/i18n";
 import { renderInline, renderMarkdown, stripMarkers } from "../../../lib/markdown";
 import { getIdentity, getUi, ogPath } from "../../../lib/site";
 import { getCases } from "../../../lib/work";
@@ -51,6 +51,16 @@ async function renderChapter(md: string) {
   for (const m of md.matchAll(BLOCK)) {
     html += await renderMarkdown(md.slice(last, m.index));
     const inner = await renderMarkdown(m[2].trim());
+    if (m[1] === "photos") {
+      // Cada imagem vira uma figura; o título da imagem ("…") é a legenda.
+      const figs = [...inner.matchAll(/<img [^>]*>/g)].map(([img]) => {
+        const title = img.match(/title="([^"]*)"/)?.[1];
+        return `<figure>${img.replace(/ title="[^"]*"/, "")}${title ? `<figcaption>${title}</figcaption>` : ""}</figure>`;
+      });
+      html += `<div class="callout callout-photos" data-count="${figs.length}">${figs.join("")}</div>`;
+      last = m.index! + m[0].length;
+      continue;
+    }
     html +=
       m[1] === "quote"
         ? `<figure class="callout callout-quote"><blockquote>${inner}</blockquote></figure>`
@@ -143,6 +153,14 @@ const stars = Array.from({ length: 140 }, () => ({
       }
       {isDraft && ui.caseDraft && <p class="case-draft mono"><span class="live" aria-hidden="true"></span>{ui.caseDraft}</p>}
     </header>
+
+    {
+      d.cover && (
+        <figure class="case-cover">
+          <img src={withBase(d.cover)} alt={d.coverAlt ?? ""} />
+        </figure>
+      )
+    }
 
     <div class="case-body">
       <nav class="case-toc" aria-label={ui.caseContents}>
@@ -729,6 +747,72 @@ const stars = Array.from({ length: 140 }, () => ({
       color: var(--signal);
     }
 
+    /* Capa */
+    .case-cover {
+      position: relative;
+      margin: 0;
+      aspect-ratio: 21 / 9;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .case-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 8%;
+      filter: saturate(0.9) contrast(1.05);
+    }
+
+    .case-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgb(0 0 0 / 0.35), transparent 12%, transparent 75%, rgb(0 0 0 / 0.6));
+      pointer-events: none;
+    }
+
+    /* Fotos dentro dos capítulos */
+    .prose :global(.callout-photos) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .prose :global(.callout-photos[data-count="1"]),
+    .prose :global(.callout-photos[data-count="3"] figure:first-child),
+    .prose :global(.callout-photos[data-count="5"] figure:first-child) {
+      grid-column: 1 / -1;
+    }
+
+    .prose :global(.callout-photos figure) {
+      margin: 0;
+    }
+
+    .prose :global(.callout-photos img) {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: 50% 12%;
+      border: 1px solid var(--line);
+      background: rgb(255 255 255 / 0.04);
+    }
+
+    .prose :global(.callout-photos[data-count="1"] img),
+    .prose :global(.callout-photos[data-count="3"] figure:first-child img),
+    .prose :global(.callout-photos[data-count="5"] figure:first-child img) {
+      aspect-ratio: 16 / 9;
+    }
+
+    .prose :global(.callout-photos figcaption) {
+      margin-top: 0.5rem;
+      color: var(--ink-3);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      line-height: 1.5;
+    }
+
     /* Próximo case */
     .case-next {
       display: grid;
@@ -803,6 +887,13 @@ const stars = Array.from({ length: 140 }, () => ({
       }
       .case-next {
         padding: 1.5rem;
+      }
+      .case-cover {
+        margin-inline: calc(var(--gutter) * -1);
+        aspect-ratio: 4 / 3;
+      }
+      .prose :global(.callout-photos) {
+        grid-template-columns: 1fr;
       }
     }
 

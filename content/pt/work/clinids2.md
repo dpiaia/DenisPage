@@ -20,6 +20,7 @@ Blocos de destaque (viram componentes visuais):
   :::timeline   lista numerada; o **negrito** de cada item é o título do marco.
   :::compare     tabela de antes e depois.
   :::quote       frase em destaque.
+  :::photos      fotos em grade: ![descrição](/cases/<case>/foto.webp "legenda"), uma por linha.
 Cada bloco termina com ::: sozinho na linha.
 
 CONFIDENCIALIDADE: não incluir nomes de repositórios, feature flags, arquitetura interna,

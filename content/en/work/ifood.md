@@ -7,6 +7,8 @@ period: 2018 – 2019
 role: Senior Product Designer · Restaurants team
 readingTime: 6 min
 tags: [Discovery, User research, Product culture]
+cover: /cases/ifood/patinete.webp
+coverAlt: Denis wearing a helmet and an iFood shirt, on an electric scooter.
 order: 2
 ---
 
@@ -29,11 +31,20 @@ When I joined iFood in 2018, the company was already the reference for delivery 
 
 Food delivery was new to me. I wanted to understand the operation for real, not just through dashboards.
 
+:::photos
+![Denis leaning on a large iFood sign](/cases/ifood/ifood-logo.webp "At the iFood office.")
+:::
+
 ## The problem
 
 The data showed what happened to an order, but not why. Between an order reaching the restaurant and leaving for the customer's home, there was a whole operation that the people designing the product didn't see: people, queues, improvisation and bottlenecks.
 
 Without seeing that routine, it was hard to design solutions for the real pains of the people who used the product every day.
+
+:::photos
+![Cashier at a restaurant counter, with the kitchen seen through a window](/cases/ifood/caixa.webp "The register, with the kitchen on the other side of the window.")
+![Delivery sign with an arrow at a building entrance, next to an iFood Hub notice](/cases/ifood/hub-delivery.webp "The couriers' entrance at an iFood Hub.")
+:::
 
 ## What I did
 
@@ -51,6 +62,14 @@ I got out of my chair and went to the restaurants. First to observe. Then to wor
 In small restaurants, the same person does everything. To understand their pains, I had to do the same. I worked the register, fried burgers, waited tables and made deliveries. Some days, I really looked like one of the staff.
 
 That's where the things blocking the operation showed up, the ones no interview had revealed.
+
+:::photos
+![Denis next to a man showing something on his phone, at a restaurant table](/cases/ifood/teste-no-celular.webp "Watching the product being used on a phone, inside the restaurant.")
+![Man at a restaurant counter looking at a laptop](/cases/ifood/balcao-notebook.webp "The counter, where orders arrive on the laptop.")
+![Grill cook packing a takeaway box next to the grill](/cases/ifood/churrasqueira.webp "An order being packed next to the grill.")
+![Two people packing orders into paper bags in front of the kitchen](/cases/ifood/embalagem.webp "Packing orders for delivery.")
+![Kitchen with cooks at the stove and salads stacked on the counter](/cases/ifood/cozinha.webp "The kitchen at work, with orders lined up on the counter.")
+:::
 
 :::quote
 The data showed what happened. The kitchen showed why.

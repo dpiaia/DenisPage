@@ -48,7 +48,9 @@ function applyMarkers(html: string): string {
     .replace(/\(\(([^()<>]+?)\)\)/g, `<span class="circled">$1${CIRCLE_SVG}</span>`)
     .replace(MISSING, '<mark class="missing">[__]</mark>')
     // Links internos do Markdown ("/work/…") ganham a subpasta do site
-    .replace(/href="\/(?!\/)/g, `href="${BASE}/`);
+    .replace(/href="\/(?!\/)/g, `href="${BASE}/`)
+    // Imagens do Markdown ("/cases/…") também
+    .replace(/<img src="\/(?!\/)/g, `<img loading="lazy" decoding="async" src="${BASE}/`);
 }
 
 /** Tira as marcações para usar o texto em <title>, description e imagem de preview. */

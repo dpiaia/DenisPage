@@ -7,6 +7,8 @@ period: 2018 – 2019
 role: Senior Product Designer · Time de Restaurantes
 readingTime: 6 min
 tags: [Discovery, Pesquisa com usuários, Cultura de produto]
+cover: /cases/ifood/patinete.webp
+coverAlt: Denis de capacete e camiseta do iFood, num patinete elétrico.
 order: 2
 ---
 
@@ -31,11 +33,20 @@ Quando entrei no iFood, em 2018, a empresa já era referência em delivery na Am
 
 Food delivery era novo para mim. Eu queria entender a operação de verdade, e não só pelos dashboards.
 
+:::photos
+![Denis apoiado num letreiro grande do iFood](/cases/ifood/ifood-logo.webp "No escritório do iFood.")
+:::
+
 ## O problema
 
 Os dados mostravam o que acontecia com um pedido, mas não mostravam por quê. Entre o pedido chegar ao restaurante e sair para a casa do cliente, existia uma operação inteira que quem desenhava o produto não via: pessoas, filas, improvisos e gargalos.
 
 Sem enxergar essa rotina, era difícil desenhar soluções para as dores reais de quem usava o produto todos os dias.
+
+:::photos
+![Atendente no caixa de um restaurante, com a cozinha vista pela janela](/cases/ifood/caixa.webp "O caixa, com a cozinha do outro lado da janela.")
+![Placa de Delivery com seta na entrada de um prédio, ao lado de um aviso do iFood Hub](/cases/ifood/hub-delivery.webp "A entrada dos entregadores em um iFood Hub.")
+:::
 
 ## O que eu fiz
 
@@ -53,6 +64,14 @@ Saí da cadeira e fui para os restaurantes. Primeiro para observar. Depois, para
 Nos restaurantes pequenos, a mesma pessoa faz tudo. Para entender as dores dela, eu precisava fazer o mesmo. Fiquei no caixa, fritei hambúrguer, atendi mesas e fiz entregas. Em alguns dias, eu parecia mesmo um funcionário da casa.
 
 Foi ali que apareceram os pontos que travavam a operação e que nenhuma entrevista tinha mostrado.
+
+:::photos
+![Denis ao lado de um homem que mostra algo no celular, numa mesa de restaurante](/cases/ifood/teste-no-celular.webp "Acompanhando o uso do produto no celular, dentro do restaurante.")
+![Homem no balcão de um restaurante olhando um notebook](/cases/ifood/balcao-notebook.webp "O balcão, onde os pedidos chegam pelo notebook.")
+![Churrasqueiro montando uma marmita ao lado da churrasqueira](/cases/ifood/churrasqueira.webp "Pedido sendo montado ao lado da churrasqueira.")
+![Duas pessoas embalando pedidos em sacos de papel diante da cozinha](/cases/ifood/embalagem.webp "Embalagem dos pedidos para entrega.")
+![Cozinha com cozinheiros no fogão e saladas empilhadas no balcão](/cases/ifood/cozinha.webp "A cozinha em funcionamento, com os pedidos separados no balcão.")
+:::
 
 :::quote
 Os dados mostravam o que acontecia. A cozinha mostrava por quê.
