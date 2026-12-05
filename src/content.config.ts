@@ -62,6 +62,10 @@ const work = defineCollection({
     company: z.string().optional(),
     period: z.string().optional(),
     role: z.string().optional(),
+    /** Tempo de leitura, como o Denis escreveu ("7 min"). */
+    readingTime: z.string().optional(),
+    /** Temas do case, mostrados na abertura. */
+    tags: z.array(z.string()).default([]),
     /** Ordem no carrossel e no "próximo case". */
     order: z.number().default(99),
     draft: z.boolean().default(false),
