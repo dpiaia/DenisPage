@@ -76,7 +76,7 @@ My job is to make this system work for everyone: setting the standards, training
 Away from screens, I'm a girl dad, passionate about aviation and always planning the next trip. Football and geek culture round out the list.
 
 - My playlist: [__]
-- Instagram: [__]
+- Instagram: [@denispiaia](https://www.instagram.com/denispiaia/)
 
 ---
 
@@ -85,4 +85,4 @@ Away from screens, I'm a girl dad, passionate about aviation and always planning
 
 For talks, classes, community or a good conversation about design and AI.
 
-**denis@piaianet.com** · [LinkedIn](https://www.linkedin.com/in/denispiaia) · [GitHub](https://github.com/dpiaia)
+**denis@piaianet.com** · [LinkedIn](https://www.linkedin.com/in/denispiaia) · [Instagram](https://www.instagram.com/denispiaia/) · [GitHub](https://github.com/dpiaia)

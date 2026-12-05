@@ -77,7 +77,7 @@ Meu papel é fazer esse sistema funcionar para todo mundo: definir os padrões, 
 Fora das telas, sou pai de menina, apaixonado por aviação e estou sempre planejando a próxima viagem. Futebol e cultura geek completam a lista.
 
 - Minha playlist: [__]
-- Instagram: [__]
+- Instagram: [@denispiaia](https://www.instagram.com/denispiaia/)
 
 ---
 
@@ -86,7 +86,7 @@ Fora das telas, sou pai de menina, apaixonado por aviação e estou sempre plane
 
 Para palestras, aulas, comunidade ou uma boa conversa sobre design e IA.
 
-**denis@piaianet.com** · [LinkedIn](https://www.linkedin.com/in/denispiaia) · [GitHub](https://github.com/dpiaia)
+**denis@piaianet.com** · [LinkedIn](https://www.linkedin.com/in/denispiaia) · [Instagram](https://www.instagram.com/denispiaia/) · [GitHub](https://github.com/dpiaia)
 
 ---
 
