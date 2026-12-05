@@ -595,8 +595,23 @@ main {
 }
 
 .place-list button:hover .who,
-.place-list button.is-hot .who {
+.place-list button.is-hot .who,
+.place-list button.is-selected .who {
   color: var(--signal);
+}
+
+.place-list button.is-selected .idx {
+  color: var(--signal);
+}
+
+.place-list button.is-selected::after {
+  content: attr(data-more);
+  grid-column: 2 / -1;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 @media (max-width: 51.24rem) {
@@ -735,7 +750,8 @@ main {
 
 .pin:hover .tag,
 .pin:focus-visible .tag,
-.pin.is-hot .tag {
+.pin.is-hot .tag,
+.pin.is-selected .tag {
   border-color: var(--signal);
   color: var(--ink);
   background: rgb(0 0 0 / 0.8);
@@ -950,4 +966,8 @@ main {
 
 .pin[data-side="left"] .tag .city {
   justify-content: flex-end;
+}
+
+.pin.is-selected .dot {
+  transform: scale(1.35);
 }

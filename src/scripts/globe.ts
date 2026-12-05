@@ -314,12 +314,27 @@ export function startGlobe(o: GlobeOptions) {
     });
   });
 
+  // Alvo animado do giro do mapa (null = livre) e zoom (0 quadro aberto → 1 perto de um lugar).
+  let aim: { x: number; y: number } | null = null;
+  let zoom = 0;
+  let zoomS = 0;
+
   /** Volta o mapa para o quadro dos pins, com animação. */
-  let recentering = false;
   const recenter = () => {
     look.vx = look.vy = 0;
     look.y -= TAU * Math.round(look.y / TAU);
-    recentering = true;
+    aim = { x: 0, y: 0 };
+    zoom = 0;
+  };
+
+  /** Gira até o lugar ficar no centro da Terra e aproxima. */
+  const focusOn = (id: string) => {
+    const p = o.places.find((pl) => pl.id === id);
+    if (!p) return;
+    const r = facing(p.lat, p.lng);
+    look.vx = look.vy = 0;
+    aim = { x: r.x - frameRot.x, y: nearestTurn(r.y - frameRot.y, look.y) };
+    zoom = 1;
   };
 
   // Progresso da rolagem
@@ -392,14 +407,17 @@ export function startGlobe(o: GlobeOptions) {
       const damp = Math.pow(0.12, dt);
       look.vy *= damp;
       look.vx *= damp;
-      if (recentering) {
+      if (aim) {
         const r = 1 - Math.pow(0.02, dt);
-        look.x = lerp(look.x, 0, r);
-        look.y = lerp(look.y, 0, r);
-        if (Math.abs(look.x) + Math.abs(look.y) < 0.002) recentering = false;
+        look.x = lerp(look.x, aim.x, r);
+        look.y = lerp(look.y, aim.y, r);
+        if (Math.abs(look.x - aim.x) + Math.abs(look.y - aim.y) < 0.002) aim = null;
       }
+    } else {
+      aim = null; // arrastar cancela a animação
     }
-    o.onMapMoved?.(Math.abs(look.x) + Math.abs(nearestTurn(look.y, 0)) > 0.08);
+    zoomS = lerp(zoomS, zoom, 1 - Math.pow(0.03, dt));
+    o.onMapMoved?.(Math.abs(look.x) + Math.abs(nearestTurn(look.y, 0)) > 0.08 || zoomS > 0.05);
 
     // Momento 2: mergulho em Paulínia (0.15–0.65) e abertura do quadro (0.65–1).
     const dive = span(flyS, 0.12, 0.62);
@@ -418,11 +436,15 @@ export function startGlobe(o: GlobeOptions) {
     const diveZ = wide ? 1.75 : Math.max(2.3, fitW(0.55));
     // Afasta o bastante para caberem todos os pins (ângulo do pin mais distante do centro do quadro).
     const fitAll = (share: number) => Math.sin(spread) / (tanH * share) + Math.cos(spread);
-    const mapZ = wide ? Math.max(3.3, fitAll(0.62)) : Math.max(4.6, fitW(0.95), fitAll(0.5));
+    const mapZOpen = wide ? Math.max(3.3, fitAll(0.62)) : Math.max(4.6, fitW(0.95), fitAll(0.5));
+    const focusZ = wide ? 2.15 : Math.max(2.9, fitW(0.55));
+    const mapZ = lerp(mapZOpen, focusZ, zoomS);
     const heroX = wide ? 0.95 : 0;
     const heroY = wide ? 0 : -heroZ * tanH * 0.42;
-    const mapX = wide ? -0.78 : 0;
-    const mapY = wide ? 0 : mapZ * tanH * 0.5;
+    // Meio da área livre à esquerda do painel (~31% da largura). No quadro aberto mira o centro da Terra;
+    // no zoom mira o ponto da superfície de frente para a câmera (1 unidade mais perto, por isso o "- zoomS").
+    const mapX = wide ? -0.38 * (mapZ - zoomS) * tanH * camera.aspect : 0;
+    const mapY = wide ? 0 : (mapZ - zoomS) * tanH * 0.5;
     const gx = lerp(lerp(heroX, mapX * 0.6, dive), mapX, open);
     let gy = lerp(lerp(heroY, mapY * 0.6, dive), mapY, open);
     const cz = lerp(lerp(heroZ, diveZ, dive), mapZ, open);
@@ -489,5 +511,5 @@ export function startGlobe(o: GlobeOptions) {
   };
   document.addEventListener("visibilitychange", onVisibility);
   raf = requestAnimationFrame(frame);
-  return { recenter };
+  return { recenter, focusOn };
 }

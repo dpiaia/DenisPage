@@ -110,7 +110,7 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
           {
             places.map((p, i) => (
               <li>
-                <button type="button" data-open={p.id} aria-haspopup="dialog">
+                <button type="button" data-open={p.id} data-more={ui.seeDetails}>
                   <span class="idx mono">{String(i + 1).padStart(2, "0")}</span>
                   <span class="who">{p.home ? ui.homeBase : p.label}</span>
                   <span class="where mono"><Flag code={p.countryCode} /><span class="city-name">{p.city}</span></span>
@@ -256,6 +256,12 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
     })();
 
     const recenterBtn = document.querySelector<HTMLButtonElement>("[data-recenter]");
+    let globeApi: ReturnType<typeof startGlobe> | null = null;
+    let selected: string | null = null;
+    const select = (id: string | null) => {
+      selected = id;
+      document.querySelectorAll<HTMLElement>("[data-open]").forEach((el) => el.classList.toggle("is-selected", el.dataset.open === id));
+    };
     if (hasWebGL) {
       const globe = startGlobe({
         canvas,
@@ -265,13 +271,18 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
         ...data,
         onMapMoved: (moved) => {
           if (recenterBtn && recenterBtn.hidden === moved) recenterBtn.hidden = !moved;
+          if (!moved && selected) select(null);
         },
         onReadout: (lat, lng) => {
           if (latEl) latEl.textContent = fmt(lat, "N", "S");
           if (lngEl) lngEl.textContent = fmt(lng, data.compass[0], data.compass[1]);
         },
       });
-      recenterBtn?.addEventListener("click", () => globe.recenter());
+      globeApi = globe;
+      recenterBtn?.addEventListener("click", () => {
+        globe.recenter();
+        select(null);
+      });
     }
 
     // Diálogo de vidro
@@ -281,6 +292,12 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
     document.addEventListener("click", (e) => {
       const btn = (e.target as Element).closest<HTMLElement>("[data-open]");
       if (!btn) return;
+      // Na lista, o 1º clique leva o mapa até o lugar; clicar de novo (ou no pin) abre os detalhes.
+      if (globeApi && btn.closest(".place-list") && selected !== btn.dataset.open) {
+        globeApi.focusOn(btn.dataset.open!);
+        select(btn.dataset.open!);
+        return;
+      }
       const tpl = document.querySelector<HTMLTemplateElement>(`template[data-place="${btn.dataset.open}"]`);
       if (!tpl) return;
       opener = btn;
