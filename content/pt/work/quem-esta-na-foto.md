@@ -36,6 +36,11 @@ Numa pasta do Drive, achar as suas fotos significa passar por todas elas, uma po
 
 Uma galeria que reconhece os rostos e agrupa as fotos por pessoa.
 
+:::photos
+![Topo da galeria Quem está na foto](/cases/quem-esta-na-foto/inicio.webp "O começo da galeria: a busca por selfie e a foto mais amada. Nos prints, as fotos estão borradas.")
+![Galeria com a fileira de rostos](/cases/quem-esta-na-foto/galeria.webp "A galeria, com a fileira de rostos para filtrar por pessoa.")
+:::
+
 :::stats
 - **1.384** fotos do evento
 - **224** pessoas agrupadas pelo rosto

@@ -35,6 +35,11 @@ En una carpeta de Drive, encontrar tus fotos significa revisarlas todas, una por
 
 Una galería que reconoce los rostros y agrupa las fotos por persona.
 
+:::photos
+![Inicio de la galería Quién está en la foto](/cases/quem-esta-na-foto/inicio.webp "El inicio de la galería: la búsqueda por selfie y la foto más querida. En las capturas, las fotos están difuminadas.")
+![Galería con la fila de rostros](/cases/quem-esta-na-foto/galeria.webp "La galería, con la fila de rostros para filtrar por persona.")
+:::
+
 :::stats
 - **1.384** fotos del evento
 - **224** personas agrupadas por rostro

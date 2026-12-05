@@ -134,7 +134,7 @@ const stars = Array.from({ length: 140 }, () => ({
     {stars.map((s) => <i style={`left:${s.x}%;top:${s.y}%;--s:${s.s}px;--o:${s.o};--t:${s.t}s`} />)}
   </div>
 
-  <article class="case-page">
+  <article class:list={["case-page", isBuilder && "is-builder"]}>
     <header class="case-hero">
       <a class="case-back mono" href={backHref}>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
@@ -823,6 +823,11 @@ const stars = Array.from({ length: 140 }, () => ({
     .prose :global(.callout-photos[data-count="3"] figure:first-child img),
     .prose :global(.callout-photos[data-count="5"] figure:first-child img) {
       aspect-ratio: 16 / 9;
+    }
+
+    /* Nos projetos do Builder as imagens são prints de tela: mostram a tela inteira, sem recorte */
+    .is-builder .prose :global(.callout-photos img) {
+      aspect-ratio: auto;
     }
 
     .prose :global(.callout-photos figcaption) {

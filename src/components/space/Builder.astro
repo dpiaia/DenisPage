@@ -9,6 +9,7 @@
  *   - status: live | prototype | building | soon
  *   - link: https://…  (ou [__])
  *   - feito com: ferramentas
+ *   - imagem: /cases/…/print.webp  (opcional; sem ela, a tela mostra o monograma)
  *   **frase**
  *   parágrafo
  */
@@ -64,6 +65,7 @@ const projects = blocks.map((block) => {
     lead: body.match(/^\*\*(.+)\*\*$/m)?.[1] ?? "",
     text,
     mono: monogram(name),
+    image: [field("imagem"), field("image"), field("imagen")].find((v) => v?.startsWith("/")) ?? null,
   };
 });
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -85,8 +87,12 @@ const pad = (n: number) => String(n).padStart(2, "0");
               <i /><i /><i />
               <span class="mono addr">{p.host ?? ""}</span>
             </div>
-            <div class="canvas">
-              <span class="monogram">{p.mono}</span>
+            <div class:list={["canvas", p.image && "has-shot"]}>
+              {p.image ? (
+                <img src={withBase(p.image)} alt="" loading="lazy" decoding="async" />
+              ) : (
+                <span class="monogram">{p.mono}</span>
+              )}
             </div>
           </div>
 
@@ -230,11 +236,25 @@ const pad = (n: number) => String(n).padStart(2, "0");
     position: relative;
     display: grid;
     place-items: center;
-    aspect-ratio: 16 / 7;
+    aspect-ratio: 16 / 8;
     overflow: hidden;
     background:
       radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--c) 35%, transparent), transparent 60%),
       radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px) 0 0 / 14px 14px;
+  }
+
+  .canvas img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+    transition: scale 0.6s var(--ease-out);
+  }
+
+  .module:hover .canvas img {
+    scale: 1.03;
   }
 
   .monogram {
@@ -404,7 +424,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
       animation: none !important;
     }
     .module,
-    .monogram {
+    .monogram,
+    .canvas img {
       transition: none;
     }
   }

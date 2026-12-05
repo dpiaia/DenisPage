@@ -51,6 +51,7 @@ Projetos que o Denis construiu com IA. Cada projeto é um "### Nome", seguido de
   - status: live (no ar), prototype (protótipo), building (em construção) ou soon (na prancheta)
   - link: endereço completo, ou [__] se não houver
   - feito com: ferramentas usadas
+  - imagem: /cases/<projeto>/print.webp (opcional; sem ela, aparece o monograma)
 depois **uma frase** e um parágrafo curto. Onde faltar informação, deixe [__].
 -->
 ## Builder {#builder}
@@ -62,6 +63,7 @@ Coisas que eu mesmo construí com IA, do problema até a tela funcionando.
 - link: https://dpiaia.github.io/detach-pics-26/
 - case: /work/quem-esta-na-foto
 - feito com: Claude Code, Python, OpenCV, ONNX Runtime e Supabase
+- imagem: /cases/quem-esta-na-foto/inicio.webp
 
 **A galeria do Detach! 26, filtrada por rosto.**
 1.384 fotos e 224 pessoas agrupadas automaticamente. Dá para achar as suas fotos com uma selfie, e a selfie não sai do aparelho.
@@ -70,6 +72,7 @@ Coisas que eu mesmo construí com IA, do problema até a tela funcionando.
 - status: live
 - link: https://dpiaia.github.io/UXVIDEOS/
 - feito com: [__]
+- imagem: /cases/uxvideos/home.webp
 
 **Uma paródia de site de vídeos, só com vídeos reais de UX.**
 Curadoria de vídeos sobre UX e design, com canais brasileiros e hispânicos além dos americanos, e uma categoria só de IA. Em 7 idiomas.

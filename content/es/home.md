@@ -54,6 +54,7 @@ Cosas que construí yo mismo con IA, del problema a la pantalla funcionando.
 - link: https://dpiaia.github.io/detach-pics-26/
 - case: /es/work/quem-esta-na-foto
 - feito com: Claude Code, Python, OpenCV, ONNX Runtime y Supabase
+- imagem: /cases/quem-esta-na-foto/inicio.webp
 
 **La galería de Detach! 26, filtrada por rostro.**
 1.384 fotos y 224 personas agrupadas automáticamente. Puedes encontrar tus fotos con una selfie, y la selfie no sale del dispositivo.
@@ -62,6 +63,7 @@ Cosas que construí yo mismo con IA, del problema a la pantalla funcionando.
 - status: live
 - link: https://dpiaia.github.io/UXVIDEOS/
 - feito com: [__]
+- imagem: /cases/uxvideos/home.webp
 
 **Una parodia de sitio de videos, solo con videos reales de UX.**
 Curaduría de videos sobre UX y diseño, con canales brasileños e hispanos además de los estadounidenses, y una categoría solo de IA. En 7 idiomas.

@@ -35,6 +35,11 @@ In a Drive folder, finding your photos means going through all of them, one by o
 
 A gallery that recognizes faces and groups the photos by person.
 
+:::photos
+![Top of the Who's in the photo gallery](/cases/quem-esta-na-foto/inicio.webp "The top of the gallery: the selfie search and the most loved photo. The photos are blurred in these screenshots.")
+![Gallery with the row of faces](/cases/quem-esta-na-foto/galeria.webp "The gallery, with the row of faces to filter by person.")
+:::
+
 :::stats
 - **1,384** event photos
 - **224** people grouped by face
