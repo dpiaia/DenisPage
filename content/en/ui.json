@@ -53,5 +53,15 @@
   "caseCompany": "Company",
   "caseContents": "In this case",
   "caseDraft": "Case in progress: the marked parts are still being written.",
-  "caseRead": "Read the case"
+  "caseRead": "Read the case",
+  "navBuilder": "Builder",
+  "builderKicker": "Lab",
+  "builderMadeWith": "Made with",
+  "builderOpen": "Open",
+  "statusLive": "Live",
+  "statusPrototype": "Prototype",
+  "statusBuilding": "In progress",
+  "statusSoon": "On the drawing board",
+  "builderCase": "Read the case",
+  "builderBack": "All projects"
 }

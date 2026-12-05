@@ -69,6 +69,8 @@ const work = defineCollection({
     coverAlt: z.string().optional(),
     /** Temas do case, mostrados na abertura. */
     tags: z.array(z.string()).default([]),
+    /** "case" entra nos Cases (numeração e próximo case); "builder" é a página de um projeto da seção Builder. */
+    group: z.enum(["case", "builder"]).default("case"),
     /** Ordem no carrossel e no "próximo case". */
     order: z.number().default(99),
     draft: z.boolean().default(false),

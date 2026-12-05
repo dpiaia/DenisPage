@@ -1,0 +1,411 @@
+---
+/**
+ * Seção 11 · Builder — projetos que o Denis construiu com IA, numa grade de "módulos".
+ * Cada cartão tem uma tela de mentira (barra de janela com o endereço e um monograma),
+ * a luz de status, o nome, a frase, o texto, as ferramentas e o link.
+ *
+ * Markdown: ## título {#builder}, um parágrafo de abertura e cada projeto como
+ *   ### Nome
+ *   - status: live | prototype | building | soon
+ *   - link: https://…  (ou [__])
+ *   - feito com: ferramentas
+ *   **frase**
+ *   parágrafo
+ */
+import { renderInline, stripMarkers } from "../../lib/markdown";
+import { withBase } from "../../lib/i18n";
+
+interface Props {
+  markdown: string;
+  ui: Record<string, string>;
+}
+
+const { markdown, ui } = Astro.props;
+const [head, ...blocks] = markdown.split(/^###\s+/m);
+const title = stripMarkers(head.match(/^##\s+(.+?)(\s*\{#.+\})?$/m)?.[1] ?? "");
+const intro = head.replace(/^##.*$/m, "").replace(/<!--[\s\S]*?-->/g, "").trim();
+
+const STATUS = ["live", "prototype", "building", "soon"] as const;
+type Status = (typeof STATUS)[number];
+const statusLabel: Record<Status, string> = {
+  live: ui.statusLive,
+  prototype: ui.statusPrototype,
+  building: ui.statusBuilding,
+  soon: ui.statusSoon,
+};
+
+/** Iniciais das duas primeiras palavras que contam ("App", "do", "em"… ficam de fora); uma palavra só vira as duas primeiras letras. */
+const SKIP = /^(app|o|a|os|as|do|da|de|dos|das|em|na|no|e|está|esta|the|of|in|is|el|la|en|y)$/i;
+const monogram = (name: string) => {
+  const words = name.split(/\s+/).filter((w) => !SKIP.test(w));
+  return (words.length > 1 ? words.slice(0, 2).map((w) => w[0]) : [...(words[0] ?? name).slice(0, 2)]).join("").toUpperCase();
+};
+
+const projects = blocks.map((block) => {
+  const [nameLine, ...rest] = block.split("\n");
+  const body = rest.join("\n");
+  const field = (key: string) => body.match(new RegExp(`^-\\s*${key}:\\s*(.+)$`, "mi"))?.[1].trim();
+  const statusRaw = field("status") ?? "";
+  const status = (STATUS as readonly string[]).includes(statusRaw) ? (statusRaw as Status) : null;
+  const linkRaw = field("link") ?? "";
+  const link = /^https?:\/\//.test(linkRaw) ? linkRaw : null;
+  const text = body
+    .replace(/^-\s*\w[\w ]*:.*$/gm, "")
+    .replace(/^\*\*.+\*\*$/m, "")
+    .trim();
+  const name = nameLine.trim();
+  return {
+    name,
+    status,
+    link,
+    host: link ? new URL(link).host + new URL(link).pathname.replace(/\/$/, "") : null,
+    tools: field("feito com") ?? field("made with") ?? "",
+    caseHref: field("case")?.startsWith("/") ? field("case") : null,
+    lead: body.match(/^\*\*(.+)\*\*$/m)?.[1] ?? "",
+    text,
+    mono: monogram(name),
+  };
+});
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<section class="builder" id="builder" aria-labelledby="builder-title">
+  <div class="builder-head reveal-up">
+    <p class="mono kicker-signal">{ui.builderKicker} · {pad(projects.length)}</p>
+    <h2 id="builder-title">{title}</h2>
+    {intro && <p class="builder-intro" set:html={await renderInline(intro)} />}
+  </div>
+
+  <ul class="modules">
+    {
+      projects.map(async (p, i) => (
+        <li class:list={["module reveal-up", p.status && `is-${p.status}`]} style={`--d:${i * 0.08}s`}>
+          <div class="screen" aria-hidden="true">
+            <div class="chrome">
+              <i /><i /><i />
+              <span class="mono addr">{p.host ?? ""}</span>
+            </div>
+            <div class="canvas">
+              <span class="monogram">{p.mono}</span>
+            </div>
+          </div>
+
+          <div class="module-copy">
+            <p class="mono module-meta">
+              <span>{pad(i + 1)}</span>
+              {p.status ? (
+                <span class="status">
+                  <span class="light" />
+                  {statusLabel[p.status]}
+                </span>
+              ) : (
+                <mark class="missing">[__]</mark>
+              )}
+            </p>
+            <h3 set:html={await renderInline(p.name)} />
+            {p.lead && <p class="module-lead" set:html={await renderInline(p.lead)} />}
+            {p.text && <p class="module-text" set:html={await renderInline(p.text)} />}
+            {p.tools && (
+              <p class="mono module-tools">
+                <span>{ui.builderMadeWith}</span> <span set:html={await renderInline(p.tools)} />
+              </p>
+            )}
+            {(p.link || p.caseHref) && (
+              <p class="module-links">
+                {p.caseHref && (
+                  <a class="module-link mono" href={withBase(p.caseHref)}>
+                    {ui.builderCase}
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+                    <span class="visually-hidden">{p.name}</span>
+                  </a>
+                )}
+                {p.link && (
+              <a class="module-link mono" href={p.link} target="_blank" rel="noopener">
+                {ui.builderOpen}
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" /></svg>
+                <span class="visually-hidden">{p.name}</span>
+              </a>
+                )}
+              </p>
+            )}
+            {!p.link && !p.caseHref && <p class="mono module-tools"><mark class="missing">[__]</mark></p>}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .builder {
+    position: relative;
+    z-index: 2;
+    padding: 6rem var(--gutter) 5rem;
+  }
+
+  .builder-head h2 {
+    margin: 0.5rem 0 0;
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    font-weight: 800;
+    font-stretch: 125%;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+
+  .builder-intro {
+    max-width: 38ch;
+    margin: 1.25rem 0 0;
+    color: var(--ink-2);
+    font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+    line-height: 1.4;
+  }
+
+  .modules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .module {
+    --c: var(--ink-3);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    background: rgb(6 8 12 / 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: border-color 0.4s, translate 0.4s var(--ease-out);
+    transition-delay: var(--d);
+  }
+
+  .module.is-live { --c: #4ade80; }
+  .module.is-prototype { --c: var(--ice); }
+  .module.is-building { --c: var(--signal); }
+  .module.is-soon { --c: #c8a2ff; }
+
+  .module:hover {
+    border-color: color-mix(in srgb, var(--c) 60%, transparent);
+    translate: 0 -4px;
+    transition-delay: 0s;
+  }
+
+  /* Tela de mentira */
+  .screen {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .chrome {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .chrome i {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.18);
+  }
+
+  .addr {
+    flex: 1;
+    overflow: hidden;
+    margin-left: 0.5rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.05);
+    color: var(--ink-3);
+    font-size: 0.6875rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .canvas {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 7;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--c) 35%, transparent), transparent 60%),
+      radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px) 0 0 / 14px 14px;
+  }
+
+  .monogram {
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-weight: 800;
+    font-stretch: 125%;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--c) 80%, white);
+    transition: scale 0.6s var(--ease-out);
+  }
+
+  .module:hover .monogram {
+    scale: 1.08;
+  }
+
+  /* Texto */
+  .module-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.4rem 1.5rem 1.5rem;
+  }
+
+  .module-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+    color: var(--ink-3);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--c);
+  }
+
+  .light {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 10px var(--c);
+  }
+
+  .is-live .light,
+  .is-building .light {
+    animation: pulse-light 1.8s ease-in-out infinite;
+  }
+
+  @keyframes pulse-light {
+    50% { opacity: 0.35; }
+  }
+
+  .module h3 {
+    margin: 0.6rem 0 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-stretch: 115%;
+    line-height: 1.1;
+  }
+
+  .module-lead {
+    margin: 0.5rem 0 0;
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+
+  .module-text {
+    margin: 0.6rem 0 0;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .module-tools {
+    margin: 1rem 0 0;
+    color: var(--ink-3);
+  }
+
+  .module-tools span:first-child {
+    color: var(--ink-2);
+  }
+
+  .module-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: auto 0 0;
+    padding-top: 1.25rem;
+  }
+
+  .module-link {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .module-link svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    color: var(--c);
+    transition: translate 0.3s var(--ease-out);
+  }
+
+  .module-link:hover {
+    color: var(--c);
+  }
+
+  .module-link:hover svg {
+    translate: 2px -2px;
+  }
+
+  /* O link fica no pé do cartão; quando falta, o marcador ocupa o mesmo lugar */
+  .module-copy > .module-tools:last-child {
+    margin-top: auto;
+    padding-top: 1.25rem;
+  }
+
+  .missing {
+    padding: 0.1em 0.4em;
+    border: 1px dashed var(--ink-3);
+    border-radius: 4px;
+    background: none;
+    color: var(--ink-3);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+  }
+
+  .module-text :global(mark.missing),
+  .module-tools :global(mark.missing) {
+    padding: 0.1em 0.4em;
+    border: 1px dashed var(--ink-3);
+    border-radius: 4px;
+    background: none;
+    color: var(--ink-3);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 51.24rem) {
+    .builder {
+      padding-block: 4rem 3rem;
+    }
+    .modules {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .light {
+      animation: none !important;
+    }
+    .module,
+    .monogram {
+      transition: none;
+    }
+  }
+</style>

@@ -3,6 +3,7 @@ import { getEntry } from "astro:content";
 import Space from "../../layouts/Space.astro";
 import Cases from "../../components/space/Cases.astro";
 import Companies from "../../components/space/Companies.astro";
+import Builder from "../../components/space/Builder.astro";
 import About from "../../components/space/About.astro";
 import Contact from "../../components/space/Contact.astro";
 import Flag from "../../components/space/Flag.astro";
@@ -184,6 +185,9 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
 
   <!-- 3 · Cases -->
   {md(3) && <Cases markdown={md(3)} ui={ui} />}
+
+  <!-- 11 · Builder (vem logo depois dos cases) -->
+  {md(11) && <Builder markdown={md(11)} ui={ui} />}
 
   <!-- 4 · Empresas -->
   {md(4) && <Companies markdown={md(4)} ui={ui} />}

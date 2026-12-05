@@ -45,6 +45,61 @@ Comecei observando restaurantes e terminei fritando hambúrguer e fazendo entreg
 
 ---
 
+<!-- Seção 11 · Builder -->
+<!--
+Projetos que o Denis construiu com IA. Cada projeto é um "### Nome", seguido de:
+  - status: live (no ar), prototype (protótipo), building (em construção) ou soon (na prancheta)
+  - link: endereço completo, ou [__] se não houver
+  - feito com: ferramentas usadas
+depois **uma frase** e um parágrafo curto. Onde faltar informação, deixe [__].
+-->
+## Builder {#builder}
+
+Coisas que eu mesmo construí com IA, do problema até a tela funcionando.
+
+### Quem está na foto
+- status: live
+- link: https://dpiaia.github.io/detach-pics-26/
+- case: /work/quem-esta-na-foto
+- feito com: Claude Code, Python, OpenCV, ONNX Runtime e Supabase
+
+**A galeria do Detach! 26, filtrada por rosto.**
+1.384 fotos e 224 pessoas agrupadas automaticamente. Dá para achar as suas fotos com uma selfie, e a selfie não sai do aparelho.
+
+### UXVIDEOS
+- status: live
+- link: https://dpiaia.github.io/UXVIDEOS/
+- feito com: [__]
+
+**Uma paródia de site de vídeos, só com vídeos reais de UX.**
+Curadoria de vídeos sobre UX e design, com canais brasileiros e hispânicos além dos americanos, e uma categoria só de IA. Em 7 idiomas.
+
+### PDP Maker
+- status: [__]
+- link: [__]
+- feito com: [__]
+
+**Uma ferramenta para montar páginas de produto.**
+Nasceu para atender uma demanda da Netshoes. [__]
+
+### App Eco Vila Santa Margarida
+- status: [__]
+- link: [__]
+- feito com: [__]
+
+**O app do condomínio.**
+Controle de encomendas, áreas comuns e o dia a dia dos moradores. [__]
+
+### Futebol em dados
+- status: soon
+- link: [__]
+- feito com: [__]
+
+**Um site interativo das Séries A, B, C e D.**
+Dashboards de tudo o que acontece no campeonato. [__]
+
+---
+
 <!-- Seção 4 · Empresas -->
 ## Onde trabalhei
 

@@ -6,7 +6,7 @@ import { dirname, resolve } from "node:path";
 import { getEntry } from "astro:content";
 import { getIdentity, getPages } from "../../lib/site";
 import { getPosts } from "../../lib/writing";
-import { getCases } from "../../lib/work";
+import { getBuilderPages, getCases } from "../../lib/work";
 
 interface OgProps {
   kicker: string;
@@ -51,6 +51,12 @@ export async function getStaticPaths() {
       paths.push({
         params: { key: `${lang}/writing/${post.slug}` },
         props: { kicker: `${name} · ${dateFormat.format(post.data.date)}`, title: post.data.title },
+      });
+    }
+    for (const c of await getBuilderPages(lang)) {
+      paths.push({
+        params: { key: `${lang}/work/${c.slug}` },
+        props: { kicker: `${name} · Builder`, title: c.data.title, photo: pic, caption: name },
       });
     }
     for (const c of await getCases(lang)) {

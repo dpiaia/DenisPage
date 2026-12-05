@@ -44,6 +44,54 @@ I started by observing restaurants and ended up frying burgers and making delive
 
 ---
 
+<!-- Seção 11 · Builder (same format as content/pt/home.md) -->
+## Builder {#builder}
+
+Things I built myself with AI, from the problem to a working screen.
+
+### Who's in the photo
+- status: live
+- link: https://dpiaia.github.io/detach-pics-26/
+- case: /en/work/quem-esta-na-foto
+- feito com: Claude Code, Python, OpenCV, ONNX Runtime and Supabase
+
+**The Detach! 26 photo gallery, filtered by face.**
+1,384 photos and 224 people grouped automatically. You can find your photos with a selfie, and the selfie never leaves your device.
+
+### UXVIDEOS
+- status: live
+- link: https://dpiaia.github.io/UXVIDEOS/
+- feito com: [__]
+
+**A parody of a video site, with only real UX videos.**
+A curated collection of UX and design videos, with Brazilian and Spanish-speaking channels alongside the American ones, and a category just for AI. In 7 languages.
+
+### PDP Maker
+- status: [__]
+- link: [__]
+- feito com: [__]
+
+**A tool for building product pages.**
+It was born to meet a request from Netshoes. [__]
+
+### Eco Vila Santa Margarida app
+- status: [__]
+- link: [__]
+- feito com: [__]
+
+**The condominium app.**
+Package tracking, common areas and the residents' day to day. [__]
+
+### Football in data
+- status: soon
+- link: [__]
+- feito com: [__]
+
+**An interactive site for Brazil's Séries A, B, C and D.**
+Dashboards for everything that happens in the championship. [__]
+
+---
+
 <!-- Seção 4 · Empresas -->
 ## Where I worked
 

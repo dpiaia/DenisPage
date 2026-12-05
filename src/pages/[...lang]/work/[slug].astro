@@ -8,12 +8,25 @@ import Space from "../../../layouts/Space.astro";
 import { defaultLang, langPrefix, langs, withBase, type Lang } from "../../../lib/i18n";
 import { renderInline, renderMarkdown, stripMarkers } from "../../../lib/markdown";
 import { getIdentity, getUi, ogPath } from "../../../lib/site";
-import { getCases } from "../../../lib/work";
+import { getBuilderPages, getCases } from "../../../lib/work";
 
 /** Um case por idioma; o seletor de idioma liga versões com o mesmo nome de arquivo. */
 export async function getStaticPaths() {
-  const perLang = await Promise.all(langs.map(async (l) => ({ lang: l, cases: await getCases(l) })));
-  return perLang.flatMap(({ lang, cases }) =>
+  const perLang = await Promise.all(langs.map(async (l) => ({ lang: l, cases: await getCases(l), builder: await getBuilderPages(l) })));
+  const builderPaths = perLang.flatMap(({ lang, builder }) =>
+    builder.map((c) => ({
+      params: { lang: lang === defaultLang ? undefined : lang, slug: c.slug },
+      props: {
+        lang,
+        entry: c,
+        index: 0,
+        total: 0,
+        next: null,
+        available: perLang.filter((o) => o.builder.some((x) => x.slug === c.slug)).map((o) => o.lang),
+      },
+    })),
+  );
+  return builderPaths.concat(perLang.flatMap(({ lang, cases }) =>
     cases.map((c, i) => ({
       params: { lang: lang === defaultLang ? undefined : lang, slug: c.slug },
       props: {
@@ -25,10 +38,11 @@ export async function getStaticPaths() {
         available: perLang.filter((o) => o.cases.some((x) => x.slug === c.slug)).map((o) => o.lang),
       },
     })),
-  );
+  ));
 }
 
 type Case = Awaited<ReturnType<typeof getCases>>[number];
+// Página de projeto do Builder: volta para a seção Builder e não entra na numeração dos cases.
 const { lang, entry, index, total, next, available } = Astro.props as {
   lang: Lang;
   entry: Case;
@@ -42,6 +56,12 @@ const { name } = await getIdentity(lang);
 const prefix = langPrefix(lang);
 const pad = (n: number) => String(n).padStart(2, "0");
 const d = entry.data;
+const isBuilder = d.group === "builder";
+const backHref = `${prefix}/#${isBuilder ? "builder" : "cases"}`;
+const backLabel = isBuilder ? ui.builderBack : ui.caseBack;
+const kicker = isBuilder
+  ? `${ui.builderKicker} · Builder`
+  : `${ui.casesKicker} ${pad(index + 1)} / ${pad(total)} · ${ui.caseLabel}`;
 
 // Blocos de destaque: ":::tipo" … ":::" viram componentes (stat, stats, timeline, compare, quote).
 const BLOCK = /^:::([\w-]+)[ \t]*\n([\s\S]*?)^:::[ \t]*$/gm;
@@ -116,9 +136,9 @@ const stars = Array.from({ length: 140 }, () => ({
 
   <article class="case-page">
     <header class="case-hero">
-      <a class="case-back mono" href={`${prefix}/#cases`}>
+      <a class="case-back mono" href={backHref}>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
-        {ui.caseBack}
+        {backLabel}
       </a>
 
       <div class="orbit" aria-hidden="true">
@@ -128,7 +148,7 @@ const stars = Array.from({ length: 140 }, () => ({
         <span class="core"></span>
       </div>
 
-      <p class="mono kicker-signal case-kicker">{ui.casesKicker} {pad(index + 1)} / {pad(total)} · {ui.caseLabel}{d.readingTime && ` · ${d.readingTime}`}</p>
+      <p class="mono kicker-signal case-kicker">{kicker}{d.readingTime && ` · ${d.readingTime}`}</p>
       <h1 class="case-title" set:html={await renderInline(d.title)} />
       <p class="case-lead" set:html={await renderInline(d.lead)} />
       {

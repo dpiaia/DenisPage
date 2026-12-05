@@ -53,5 +53,15 @@
   "caseCompany": "Empresa",
   "caseContents": "Neste case",
   "caseDraft": "Case em construção: os trechos marcados ainda serão escritos.",
-  "caseRead": "Ler o case"
+  "caseRead": "Ler o case",
+  "navBuilder": "Builder",
+  "builderKicker": "Laboratório",
+  "builderMadeWith": "Feito com",
+  "builderOpen": "Abrir",
+  "statusLive": "No ar",
+  "statusPrototype": "Protótipo",
+  "statusBuilding": "Em construção",
+  "statusSoon": "Na prancheta",
+  "builderCase": "Ler o case",
+  "builderBack": "Todos os projetos"
 }

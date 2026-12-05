@@ -44,6 +44,54 @@ Empecé observando restaurantes y terminé friendo hamburguesas y haciendo entre
 
 ---
 
+<!-- Seção 11 · Builder (mismo formato que content/pt/home.md) -->
+## Builder {#builder}
+
+Cosas que construí yo mismo con IA, del problema a la pantalla funcionando.
+
+### Quién está en la foto
+- status: live
+- link: https://dpiaia.github.io/detach-pics-26/
+- case: /es/work/quem-esta-na-foto
+- feito com: Claude Code, Python, OpenCV, ONNX Runtime y Supabase
+
+**La galería de Detach! 26, filtrada por rostro.**
+1.384 fotos y 224 personas agrupadas automáticamente. Puedes encontrar tus fotos con una selfie, y la selfie no sale del dispositivo.
+
+### UXVIDEOS
+- status: live
+- link: https://dpiaia.github.io/UXVIDEOS/
+- feito com: [__]
+
+**Una parodia de sitio de videos, solo con videos reales de UX.**
+Curaduría de videos sobre UX y diseño, con canales brasileños e hispanos además de los estadounidenses, y una categoría solo de IA. En 7 idiomas.
+
+### PDP Maker
+- status: [__]
+- link: [__]
+- feito com: [__]
+
+**Una herramienta para armar páginas de producto.**
+Nació para atender una demanda de Netshoes. [__]
+
+### App Eco Vila Santa Margarida
+- status: [__]
+- link: [__]
+- feito com: [__]
+
+**La app del condominio.**
+Control de paquetes, áreas comunes y el día a día de los vecinos. [__]
+
+### Fútbol en datos
+- status: soon
+- link: [__]
+- feito com: [__]
+
+**Un sitio interactivo de las Séries A, B, C y D de Brasil.**
+Dashboards de todo lo que pasa en el campeonato. [__]
+
+---
+
 <!-- Seção 4 · Empresas -->
 ## Dónde trabajé
 
