@@ -1,5 +1,7 @@
 # Home map pins. Each place is a pin; a place can have more than one stint.
 # lat/lng in decimal degrees. countryCode (BR, CO, MX) picks the flag. Leave [__] where information is missing.
+# Each stint: company, role, period (optional), about (one line about the company),
+# did (two or three lines about what I did).
 - id: paulinia
   city: Paulínia/SP
   country: Brazil
@@ -11,7 +13,6 @@
   stints:
     - company: Home base
       role: This is where I work from.
-      period: "[__]"
 
 - id: campinas
   city: Campinas/SP
@@ -19,16 +20,23 @@
   countryCode: BR
   lat: -22.9056
   lng: -47.0608
-  label: Superlógica · PUC-Campinas
+  label: Superlógica · PJBank · PUC-Campinas
   stints:
     - company: PUC-Campinas
-      role: Professor of Design Leadership, UX Fundamentals and Information Architecture
-      period: 2023 – now
-      about: "[__]"
+      role: Professor
+      period: Jun 2023 – Dec 2025
+      about: Pontifical Catholic University of Campinas, one of the most traditional universities in the state of São Paulo.
+      did: I taught Design Leadership, UX Fundamentals, Information Architecture and Design Project Management, helping train the next generation of design leaders.
+    - company: PJBank
+      role: Head of Product Design
+      period: Jan 2017 – Nov 2018
+      about: A digital bank for businesses.
+      did: "[__]"
     - company: Superlógica
-      role: From designer to Head of Design
-      period: 2009 – 2018
-      about: "[__]"
+      role: Designer, then Head of Design
+      period: Nov 2009 – Nov 2018
+      about: A Campinas-based company that builds management software for condominiums, real estate agencies and subscription businesses.
+      did: "[__]"
 
 - id: osasco
   city: Osasco/SP
@@ -39,13 +47,19 @@
   label: iFood · Mercado Libre
   stints:
     - company: Mercado Libre
-      role: UX Technical Leader at Mercado Envios LatAm
-      period: 2022 – 2023
-      about: "[__]"
-    - company: iFood
-      role: Senior Product Designer
-      period: "[__]"
-      about: "[__]"
+      role: UX Design Leader · Technical Leader
+      period: Oct 2022 – Aug 2023
+      about: Latin America's largest e-commerce platform. Mercado Envios is its logistics operation.
+      did: I was the UX technical leader for the Mercado Envios LatAm team. I guided the team on best practices and tools, helped teams become more efficient and contributed to building the design system. I also taught Figma and Design System at the UX Bootcamp.
+    - company: iFood · Consumer
+      role: Product Designer
+      period: Sep 2020 – Oct 2022
+      about: Brazil's largest food delivery platform.
+      did: I worked on the Consumer team. I also organized the iFood Design Meetup.
+    - company: iFood · Restaurants
+      role: Product Designer
+      period: Nov 2018 – Jun 2019
+      did: I designed experiences for restaurants during the busiest moment of the delivery operation, using research, sessions with customers and Design Sprints, always connecting the company's other areas.
 
 - id: jaragua
   city: Jaraguá do Sul/SC
@@ -56,9 +70,10 @@
   label: Clinicorp
   stints:
     - company: Clinicorp
-      role: Staff Design Engineer · Design System Tech Lead. Before that, Design System & Ops Manager and Product Design Coordinator
-      period: 2023 – now
-      about: "[__]"
+      role: Staff Design Engineer · Design System Tech Lead (since Mar 2026). Before that, Design System & Ops Manager, Product Design Coordinator and Staff UX Designer
+      period: Nov 2023 – now
+      about: A management platform for clinics, on a mission to simplify the healthcare experience.
+      did: I lead CliniDS, Clinicorp's design system, and the adoption of AI in design and development. I train designers and Product Managers in AI-assisted workflows and look after the quality of what goes to production. Before that, I coordinated the Product Design team and set up DesignOps.
 
 - id: bogota
   city: Bogotá
@@ -70,8 +85,9 @@
   stints:
     - company: iFood Colombia
       role: Senior Product Designer
-      period: "[__]"
-      about: "[__]"
+      period: Nov 2020 – Sep 2022
+      about: iFood's operation in Colombia.
+      did: I led the experience of iFood's products in Colombia, as part of the design team for Latin America.
 
 - id: cdmx
   city: Mexico City
@@ -83,5 +99,6 @@
   stints:
     - company: Sindelantal
       role: Senior Product Designer
-      period: "[__]"
-      about: "[__]"
+      period: Jun 2019 – Dec 2020
+      about: A food delivery platform in Mexico, part of the iFood group.
+      did: I was responsible for the experience of couriers, consumers and restaurants, through interfaces, UX research and a hand in business strategy. I worked remotely, assigned to iFood Brazil.

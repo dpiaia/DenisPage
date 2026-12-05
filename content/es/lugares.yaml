@@ -1,5 +1,7 @@
 # Pins del mapa de la home. Cada lugar es un pin; un lugar puede tener más de una etapa.
 # lat/lng en grados decimales. countryCode (BR, CO, MX) elige la bandera. Donde falte información, deja [__].
+# En cada etapa: company, role, period (opcional), about (una línea sobre la empresa),
+# did (dos o tres líneas sobre lo que hice).
 - id: paulinia
   city: Paulínia/SP
   country: Brasil
@@ -11,7 +13,6 @@
   stints:
     - company: Base
       role: Desde aquí trabajo.
-      period: "[__]"
 
 - id: campinas
   city: Campinas/SP
@@ -19,16 +20,23 @@
   countryCode: BR
   lat: -22.9056
   lng: -47.0608
-  label: Superlógica · PUC-Campinas
+  label: Superlógica · PJBank · PUC-Campinas
   stints:
     - company: PUC-Campinas
-      role: Profesor de Liderazgo en Diseño, Fundamentos de UX y Arquitectura de la Información
-      period: 2023 – hoy
-      about: "[__]"
+      role: Profesor
+      period: jun 2023 – dic 2025
+      about: Pontificia Universidad Católica de Campinas, una de las universidades más tradicionales del estado de São Paulo.
+      did: Di clases de Liderazgo en Diseño, Fundamentos de UX, Arquitectura de la Información y Gestión de Proyectos de Diseño, ayudando a formar a la próxima generación de líderes en diseño.
+    - company: PJBank
+      role: Head of Product Design
+      period: ene 2017 – nov 2018
+      about: Banco digital para empresas.
+      did: "[__]"
     - company: Superlógica
-      role: De diseñador a Head of Design
-      period: 2009 – 2018
-      about: "[__]"
+      role: Diseñador, luego Head of Design
+      period: nov 2009 – nov 2018
+      about: Empresa de Campinas que desarrolla software de gestión para condominios, inmobiliarias y negocios por suscripción.
+      did: "[__]"
 
 - id: osasco
   city: Osasco/SP
@@ -39,13 +47,19 @@
   label: iFood · Mercado Libre
   stints:
     - company: Mercado Libre
-      role: UX Technical Leader en Mercado Envios LatAm
-      period: 2022 – 2023
-      about: "[__]"
-    - company: iFood
-      role: Senior Product Designer
-      period: "[__]"
-      about: "[__]"
+      role: UX Design Leader · Technical Leader
+      period: oct 2022 – ago 2023
+      about: La mayor plataforma de comercio electrónico de América Latina. Mercado Envios es su operación logística.
+      did: Fui líder técnico de UX en el equipo de Mercado Envios LatAm. Orienté al equipo en buenas prácticas y herramientas, ayudé a los equipos a ganar eficiencia y colaboré en la creación del design system. También di clases de Figma y Design System en el Bootcamp de UX.
+    - company: iFood · Consumer
+      role: Product Designer
+      period: sep 2020 – oct 2022
+      about: La mayor plataforma de delivery de comida de Brasil.
+      did: Trabajé en el equipo de Consumer. También organicé el iFood Design Meetup.
+    - company: iFood · Restaurantes
+      role: Product Designer
+      period: nov 2018 – jun 2019
+      did: Diseñé experiencias para los restaurantes en el momento de mayor presión de la operación de delivery, con investigación, dinámicas con clientes y Design Sprints, conectando siempre a las demás áreas de la empresa.
 
 - id: jaragua
   city: Jaraguá do Sul/SC
@@ -56,9 +70,10 @@
   label: Clinicorp
   stints:
     - company: Clinicorp
-      role: Staff Design Engineer · Tech Lead de Design System. Antes, Design System & Ops Manager y Product Design Coordinator
-      period: 2023 – hoy
-      about: "[__]"
+      role: Staff Design Engineer · Tech Lead de Design System (desde mar 2026). Antes, Design System & Ops Manager, Product Design Coordinator y Staff UX Designer
+      period: nov 2023 – hoy
+      about: Plataforma de gestión para clínicas, con la misión de simplificar la experiencia en salud.
+      did: Lidero CliniDS, el design system de Clinicorp, y la adopción de IA en el diseño y el desarrollo. Formo a diseñadores y Product Managers en flujos con IA y cuido la calidad de lo que llega a producción. Antes, coordiné el equipo de Product Design y estructuré el DesignOps.
 
 - id: bogota
   city: Bogotá
@@ -70,8 +85,9 @@
   stints:
     - company: iFood Colombia
       role: Senior Product Designer
-      period: "[__]"
-      about: "[__]"
+      period: nov 2020 – sep 2022
+      about: Operación de iFood en Colombia.
+      did: Conduje la experiencia de los productos de iFood en Colombia, como parte del equipo de diseño para América Latina.
 
 - id: cdmx
   city: Ciudad de México
@@ -83,5 +99,6 @@
   stints:
     - company: Sindelantal
       role: Senior Product Designer
-      period: "[__]"
-      about: "[__]"
+      period: jun 2019 – dic 2020
+      about: Plataforma de delivery de comida en México, del grupo iFood.
+      did: Fui responsable de la experiencia de repartidores, consumidores y restaurantes, con interfaces, investigación de UX y participación en las estrategias de negocio. Trabajaba a distancia, asignado a iFood Brasil.

@@ -16,7 +16,7 @@
   "homeBase": "Dónde estoy",
   "period": "Período",
   "role": "Cargo",
-  "about": "Sobre la empresa",
+  "about": "La empresa",
   "comingSoon": "Próxima etapa",
   "mapDragHint": "Arrastra para girar el mapa",
   "recenter": "Ver todos los puntos",
@@ -41,5 +41,6 @@
   "compassW": "O",
   "navLabel": "Principal",
   "langLabel": "Idioma",
-  "seeDetails": "Haz clic de nuevo para ver los detalles"
+  "seeDetails": "Haz clic de nuevo para ver los detalles",
+  "did": "Lo que hice"
 }

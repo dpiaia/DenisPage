@@ -12,7 +12,7 @@ English version. Same order as content/pt/home.md:
 <!-- Seção 1 · Abertura -->
 # Denis Piaia
 
-**Staff Design Engineer at Clinicorp · Professor at PUC-Campinas**
+**Staff Design Engineer at Clinicorp**
 
 ## Design System and Design 2 Code.
 
@@ -50,7 +50,7 @@ I started by observing restaurants and ended up frying burgers and making delive
 | Period | Company | Role |
 |---|---|---|
 | 2023 – now | **Clinicorp** | Staff Design Engineer · Design System Tech Lead. Before that, Design System & Ops Manager and Product Design Coordinator |
-| 2023 – now | **PUC-Campinas** | Professor of Design Leadership, UX Fundamentals and Information Architecture |
+| 2023 – 2025 | **PUC-Campinas** | Professor of Design Leadership, UX Fundamentals, Information Architecture and Design Project Management |
 | 2022 – 2023 | **Mercado Libre** | UX Technical Leader at Mercado Envios LatAm |
 | 2018 – 2022 | **iFood and Sindelantal** | Senior Product Designer in Brazil, Mexico and Colombia |
 | 2017 – 2018 | **PJBank** | Head of Product Design |

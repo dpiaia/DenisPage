@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Site pessoal e portfólio de Denis Piaia, Staff Design Engineer na Clinicorp e professor na PUC-Campinas. O site deve posicioná-lo como referência em design system, Design 2 Code e design com IA, e gerar convites para palestras, comunidades e oportunidades, inclusive fora do Brasil.
+Site pessoal e portfólio de Denis Piaia, Staff Design Engineer na Clinicorp (foi professor na PUC-Campinas de 2023 a 2025). O site deve posicioná-lo como referência em design system, Design 2 Code e design com IA, e gerar convites para palestras, comunidades e oportunidades, inclusive fora do Brasil.
 
 **Tese que atravessa o site inteiro:** diminuir distâncias, entre quem desenha e quem usa, e entre quem desenha e quem constrói.
 

@@ -16,7 +16,7 @@
   "homeBase": "Where I am",
   "period": "Period",
   "role": "Role",
-  "about": "About the company",
+  "about": "The company",
   "comingSoon": "Next step",
   "mapDragHint": "Drag to spin the map",
   "recenter": "See all points",
@@ -41,5 +41,6 @@
   "compassW": "W",
   "navLabel": "Main",
   "langLabel": "Language",
-  "seeDetails": "Click again to see the details"
+  "seeDetails": "Click again to see the details",
+  "did": "What I did"
 }

@@ -68,8 +68,11 @@ const places = defineCollection({
         z.object({
           company: z.string(),
           role: z.string(),
-          period: z.string(),
+          period: z.string().optional(),
+          /** Uma linha sobre a empresa. */
           about: z.string().optional(),
+          /** Duas ou três linhas sobre o que o Denis fez lá. */
+          did: z.string().optional(),
         }),
       ),
     }),

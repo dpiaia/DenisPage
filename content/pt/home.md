@@ -13,7 +13,7 @@ As seções 7 em diante ainda não aparecem na home nova; o texto fica guardado 
 <!-- Seção 1 · Abertura -->
 # Denis Piaia
 
-**Staff Design Engineer na Clinicorp · Professor na PUC-Campinas**
+**Staff Design Engineer na Clinicorp**
 
 ## Design System e Design 2 Code.
 
@@ -51,7 +51,7 @@ Comecei observando restaurantes e terminei fritando hambúrguer e fazendo entreg
 | Período | Empresa | Papel |
 |---|---|---|
 | 2023 – hoje | **Clinicorp** | Staff Design Engineer · Tech Lead de Design System. Antes, Design System & Ops Manager e Product Design Coordinator |
-| 2023 – hoje | **PUC-Campinas** | Professor de Liderança em Design, Fundamentos de UX e Arquitetura de Informação |
+| 2023 – 2025 | **PUC-Campinas** | Professor de Liderança em Design, Fundamentos de UX, Arquitetura de Informação e Gestão de Projetos em Design |
 | 2022 – 2023 | **Mercado Livre** | UX Technical Leader no Mercado Envios LatAm |
 | 2018 – 2022 | **iFood e Sindelantal** | Senior Product Designer no Brasil, no México e na Colômbia |
 | 2017 – 2018 | **PJBank** | Head of Product Design |
@@ -92,7 +92,7 @@ Para palestras, aulas, comunidade ou uma boa conversa sobre design e IA.
 <!-- Seção 7 · Comunidade (fora da home por enquanto) -->
 ## Comunidade
 
-Boa parte do que aprendi veio de comunidade. Liderei a UX Campinas, o chapter da IxDA em Campinas e a comunidade WordPress da cidade, co-organizei o iFood Design Meetup e hoje ensino na PUC-Campinas.
+Boa parte do que aprendi veio de comunidade. Liderei a UX Campinas, o chapter da IxDA em Campinas e a comunidade WordPress da cidade, co-organizei o iFood Design Meetup e de 2023 a 2025 ensinei na PUC-Campinas.
 
 **Liderei**
 UX Campinas · IxDA Campinas · WordPress Campinas

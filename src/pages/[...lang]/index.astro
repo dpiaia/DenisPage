@@ -200,12 +200,22 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
               <dl class="mono-dl">
                 <dt class="mono">{ui.role}</dt>
                 <dd set:html={await renderInline(s.role)} />
-                <dt class="mono">{ui.period}</dt>
-                <dd set:html={await renderInline(s.period)} />
+                {s.period && (
+                  <>
+                    <dt class="mono">{ui.period}</dt>
+                    <dd set:html={await renderInline(s.period)} />
+                  </>
+                )}
                 {s.about && (
                   <>
                     <dt class="mono">{ui.about}</dt>
                     <dd set:html={await renderInline(s.about)} />
+                  </>
+                )}
+                {s.did && (
+                  <>
+                    <dt class="mono">{ui.did}</dt>
+                    <dd set:html={await renderInline(s.did)} />
                   </>
                 )}
               </dl>
