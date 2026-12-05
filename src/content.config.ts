@@ -23,7 +23,7 @@ const pages = defineCollection({
   schema: ({ image }) => z.object({
     /** Foto da capa (polaroide), caminho relativo ao arquivo .md. */
     photo: image().optional(),
-    lang: z.enum(["pt", "en"]),
+    lang: z.enum(["pt", "en", "es"]),
     page: z.string(),
     title: z.string().optional(),
     description: z.string().optional(),
@@ -51,4 +51,29 @@ const writing = defineCollection({
   }),
 });
 
-export const collections = { pages, ui, writing };
+/** Pins do mapa da home: content/<lang>/lugares.yaml, uma lista por idioma. */
+const places = defineCollection({
+  loader: glob({ base: "./content", pattern: "*/lugares.yaml" }),
+  schema: z.array(
+    z.object({
+      id: z.string(),
+      city: z.string(),
+      country: z.string(),
+      countryCode: z.enum(["BR", "CO", "MX"]).optional(),
+      lat: z.number(),
+      lng: z.number(),
+      label: z.string(),
+      home: z.boolean().default(false),
+      stints: z.array(
+        z.object({
+          company: z.string(),
+          role: z.string(),
+          period: z.string(),
+          about: z.string().optional(),
+        }),
+      ),
+    }),
+  ),
+});
+
+export const collections = { pages, ui, writing, places };

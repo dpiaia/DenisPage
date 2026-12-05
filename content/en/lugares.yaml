@@ -1,0 +1,87 @@
+# Home map pins. Each place is a pin; a place can have more than one stint.
+# lat/lng in decimal degrees. countryCode (BR, CO, MX) picks the flag. Leave [__] where information is missing.
+- id: paulinia
+  city: Paulínia/SP
+  country: Brazil
+  countryCode: BR
+  lat: -22.7611
+  lng: -47.1542
+  home: true
+  label: Where I am
+  stints:
+    - company: Home base
+      role: This is where I work from.
+      period: "[__]"
+
+- id: campinas
+  city: Campinas/SP
+  country: Brazil
+  countryCode: BR
+  lat: -22.9056
+  lng: -47.0608
+  label: Superlógica · PUC-Campinas
+  stints:
+    - company: PUC-Campinas
+      role: Professor of Design Leadership, UX Fundamentals and Information Architecture
+      period: 2023 – now
+      about: "[__]"
+    - company: Superlógica
+      role: From designer to Head of Design
+      period: 2009 – 2018
+      about: "[__]"
+
+- id: osasco
+  city: Osasco/SP
+  country: Brazil
+  countryCode: BR
+  lat: -23.5329
+  lng: -46.7917
+  label: iFood · Mercado Libre
+  stints:
+    - company: Mercado Libre
+      role: UX Technical Leader at Mercado Envios LatAm
+      period: 2022 – 2023
+      about: "[__]"
+    - company: iFood
+      role: Senior Product Designer
+      period: "[__]"
+      about: "[__]"
+
+- id: jaragua
+  city: Jaraguá do Sul/SC
+  country: Brazil
+  countryCode: BR
+  lat: -26.4851
+  lng: -49.0713
+  label: Clinicorp
+  stints:
+    - company: Clinicorp
+      role: Staff Design Engineer · Design System Tech Lead. Before that, Design System & Ops Manager and Product Design Coordinator
+      period: 2023 – now
+      about: "[__]"
+
+- id: bogota
+  city: Bogotá
+  country: Colombia
+  countryCode: CO
+  lat: 4.7110
+  lng: -74.0721
+  label: iFood Colombia
+  stints:
+    - company: iFood Colombia
+      role: Senior Product Designer
+      period: "[__]"
+      about: "[__]"
+
+- id: cdmx
+  city: Mexico City
+  country: Mexico
+  countryCode: MX
+  lat: 19.4326
+  lng: -99.1332
+  label: Sindelantal
+  stints:
+    - company: Sindelantal
+      role: Senior Product Designer
+      period: "[__]"
+      about: "[__]"

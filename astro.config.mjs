@@ -9,12 +9,12 @@ export default defineConfig({
   trailingSlash: "ignore",
   i18n: {
     defaultLocale: "pt",
-    locales: ["pt", "en"],
+    locales: ["pt", "en", "es"],
     routing: { prefixDefaultLocale: false },
   },
   integrations: [
     sitemap({
-      i18n: { defaultLocale: "pt", locales: { pt: "pt-BR", en: "en" } },
+      i18n: { defaultLocale: "pt", locales: { pt: "pt-BR", en: "en", es: "es" } },
       filter: (page) => !page.includes("/og/"),
     }),
   ],

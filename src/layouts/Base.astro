@@ -1,67 +1,25 @@
 ---
 import "../styles/global.css";
-import { htmlLang, langPrefix, langs, withBase, type Lang } from "../lib/i18n";
+import Head from "../components/Head.astro";
+import { htmlLang, langPrefix, type Lang } from "../lib/i18n";
 import { getIdentity, getUi } from "../lib/site";
 
-interface Props {
-  lang: Lang;
-  title: string;
-  description?: string;
-  /** Caminho sem prefixo de idioma, ex.: "/" ou "/writing/meu-texto". */
-  path: string;
-  /** Idiomas em que esta página existe (para o hreflang). */
-  available: Lang[];
-  /** Imagem de preview (Open Graph), caminho absoluto no site. */
-  ogImage?: string;
-  ogType?: "website" | "article";
-  /** Feed RSS anunciado no <head>. */
-  rss?: { title: string; href: string };
+type HeadProps = import("astro/types").ComponentProps<typeof Head>;
+interface Props extends HeadProps {
   /** Páginas internas mostram o nome no topo, com link para a home. */
   header?: boolean;
 }
 
-const { lang, title, description, path, available, ogImage, ogType = "website", rss, header = false } =
-  Astro.props;
+const { header = false, ...head } = Astro.props;
+const lang = head.lang as Lang;
 const ui = await getUi(lang);
 const { name } = await getIdentity(lang);
-const site = Astro.site!;
-// Barra final, igual à do sitemap e à pasta que o build gera (/writing/ → writing/index.html).
-const urlFor = (l: Lang) => new URL(`${langPrefix(l)}${path}`.replace(/\/?$/, "/"), site).href;
 ---
 
 <!doctype html>
 <html lang={htmlLang[lang]}>
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    {description && <meta name="description" content={description} />}
-    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
-    <link rel="canonical" href={urlFor(lang)} />
-    {
-      langs
-        .filter((l) => available.includes(l))
-        .map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={urlFor(l)} />)
-    }
-    {available.includes("pt") && <link rel="alternate" hreflang="x-default" href={urlFor("pt")} />}
-    {rss && <link rel="alternate" type="application/rss+xml" title={rss.title} href={rss.href} />}
-    <meta property="og:title" content={title} />
-    {description && <meta property="og:description" content={description} />}
-    <meta property="og:url" content={urlFor(lang)} />
-    <meta property="og:type" content={ogType} />
-    <meta property="og:locale" content={htmlLang[lang].replace("-", "_")} />
-    {name && <meta property="og:site_name" content={name} />}
-    {
-      ogImage && (
-        <>
-          <meta property="og:image" content={new URL(withBase(ogImage), site).href} />
-          <meta property="og:image:width" content="1200" />
-          <meta property="og:image:height" content="630" />
-          <meta name="twitter:card" content="summary_large_image" />
-        </>
-      )
-    }
-    <meta name="color-scheme" content="light dark" />
+    <Head {...head} />
   </head>
   <body>
     {ui.skipToContent && <a class="skip-link" href="#main">{ui.skipToContent}</a>}

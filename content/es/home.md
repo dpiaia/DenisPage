@@ -1,0 +1,87 @@
+---
+lang: es
+page: home
+photo: ../../src/assets/denis.jpg
+---
+
+<!--
+Versión en español. Mismo orden que content/pt/home.md:
+1 Apertura · 2 Mapa (pins en lugares.yaml) · 3 Casos · 4 Empresas · 5 Sobre mí · 6 Contacto.
+-->
+
+<!-- Seção 1 · Abertura -->
+# Denis Piaia
+
+**Staff Design Engineer en Clinicorp · Profesor en la PUC-Campinas**
+
+## Design System y Design 2 Code.
+
+Acorto distancias: entre quien diseña y quien usa, y entre quien diseña y quien construye.
+
+[Por dónde pasé](#mapa)
+
+---
+
+<!-- Seção 2 · Mapa -->
+## Por dónde pasé {#mapa}
+
+De Paulínia a América Latina. Toca un pin para ver la empresa, el cargo y el período.
+
+---
+
+<!-- Seção 3 · Cases -->
+## Casos {#cases}
+
+### CliniDS2
+**Un design system que la IA puede leer y cualquier persona puede operar.**
+Cómo pasamos de componentes sueltos y de un ~~intento fallido con Material Design~~ a un design system en GitHub, que hoy es la base de Design 2 Code.
+[Leer el caso →](/es/work/clinids2)
+
+### iFood · Eat Your Own Dog Food
+**Cómo cronometrar pedidos en una cocina se convirtió en un programa de toda la empresa.**
+Empecé observando restaurantes y terminé friendo hamburguesas y haciendo entregas. Dos años después, la práctica estaba en los ==OKRs de iFood==, y hasta el CEO salió a la operación.
+[Leer el caso →](/es/work/ifood)
+
+---
+
+<!-- Seção 4 · Empresas -->
+## Dónde trabajé
+
+| Período | Empresa | Cargo |
+|---|---|---|
+| 2023 – hoy | **Clinicorp** | Staff Design Engineer · Tech Lead de Design System. Antes, Design System & Ops Manager y Product Design Coordinator |
+| 2023 – hoy | **PUC-Campinas** | Profesor de Liderazgo en Diseño, Fundamentos de UX y Arquitectura de la Información |
+| 2022 – 2023 | **Mercado Libre** | UX Technical Leader en Mercado Envios LatAm |
+| 2018 – 2022 | **iFood y Sindelantal** | Senior Product Designer en Brasil, México y Colombia |
+| 2017 – 2018 | **PJBank** | Head of Product Design |
+| 2009 – 2018 | **Superlógica** | De diseñador a Head of Design |
+
+### Proyectos y consultorías
+
+Cielo · Netshoes · Zattini · UniBR · Athletico Paranaense
+
+*y otras [__] empresas*
+
+---
+
+<!-- Seção 5 · Sobre -->
+## Sobre mí {#sobre}
+
+En Clinicorp lidero CliniDS2, nuestro design system, y Design 2 Code, el proceso en el que diseñadores y Product Managers construyen pantallas reales, en código, con apoyo de IA.
+
+El design system vive en GitHub, junto al código, y es la referencia que la IA consulta antes de construir cualquier cosa. En la práctica, quien diseña también entrega: abre su propio pull request, con un compañero de ingeniería revisando cada entrega.
+
+Mi papel es hacer que este sistema funcione para todos: definir los estándares, formar a las personas y cuidar la calidad de lo que llega a producción.
+
+### Fuera del trabajo
+
+[__]
+
+---
+
+<!-- Seção 6 · Contato -->
+## Hablemos {#contato}
+
+Para charlas, clases, comunidad o una buena conversación sobre diseño e IA.
+
+**denis@piaianet.com** · [LinkedIn](https://www.linkedin.com/in/denispiaia)

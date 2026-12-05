@@ -1,4 +1,4 @@
-export const langs = ["pt", "en"] as const;
+export const langs = ["pt", "en", "es"] as const;
 export type Lang = (typeof langs)[number];
 export const defaultLang: Lang = "pt";
 
@@ -11,4 +11,4 @@ export const withBase = (path: string) => (path.startsWith("/") && !path.startsW
 /** Prefixo da rota, já com a subpasta: "/DenisPage" no idioma padrão, "/DenisPage/en" nos demais. */
 export const langPrefix = (lang: Lang) => `${BASE}${lang === defaultLang ? "" : `/${lang}`}`;
 
-export const htmlLang: Record<Lang, string> = { pt: "pt-BR", en: "en" };
+export const htmlLang: Record<Lang, string> = { pt: "pt-BR", en: "en", es: "es" };

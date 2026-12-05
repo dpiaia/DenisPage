@@ -1,0 +1,572 @@
+---
+/**
+ * Seção 3 · Cases — carrossel no espaço.
+ * Em tela larga a seção fica presa e a rolagem vertical anda com os cards na horizontal;
+ * cada card gira em profundidade conforme passa pelo centro. No celular (ou com "reduzir
+ * movimento") vira uma faixa com rolagem lateral e encaixe.
+ * Markdown: ## título {#cases}, e cada case como ### nome, **frase**, parágrafo, [link](…).
+ */
+import { renderInline } from "../../lib/markdown";
+import { withBase } from "../../lib/i18n";
+
+interface Props {
+  markdown: string;
+  ui: Record<string, string>;
+}
+
+const { markdown, ui } = Astro.props;
+const title = markdown.match(/^##\s+(.+?)(\s*\{#.+\})?$/m)?.[1] ?? "";
+const cases = markdown
+  .split(/^###\s+/m)
+  .slice(1)
+  .map((block) => {
+    const [name, ...rest] = block.split("\n");
+    const body = rest.join("\n").trim();
+    const lead = body.match(/^\*\*(.+)\*\*$/m)?.[1] ?? "";
+    const link = body.match(/\[([^\]]+)\]\(([^)]+)\)/);
+    const text = body
+      .replace(/^\*\*.+\*\*$/m, "")
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/, "")
+      .trim();
+    return { name: name.trim(), lead, text, link: link ? { label: link[1], href: link[2] } : null };
+  });
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<section class="cases" id="cases" aria-labelledby="cases-title" data-cases>
+  <div class="cases-stage">
+    <div class="cases-head">
+      <p class="mono kicker-signal">{ui.casesKicker} · {pad(cases.length)}</p>
+      <h2 id="cases-title">{title}</h2>
+      <div class="cases-nav">
+        <button type="button" class="nav-btn" data-step="-1" aria-label={ui.casePrev}>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3 5 8l5 5" /></svg>
+        </button>
+        <p class="mono counter" aria-hidden="true"><span data-current>01</span> / {pad(cases.length)}</p>
+        <button type="button" class="nav-btn" data-step="1" aria-label={ui.caseNext}>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 5 5-5 5" /></svg>
+        </button>
+      </div>
+      <div class="progress" aria-hidden="true"><span data-progress></span></div>
+    </div>
+
+    <ol class="track" data-track>
+      {
+        cases.map(async (c, i) => (
+          <li class="case" data-case style={`--hue:${i % 2 ? "var(--signal)" : "var(--ice)"}`}>
+            <article class="case-card" data-tilt>
+              <div class="case-visual" aria-hidden="true">
+                {i % 2 === 0 ? (
+                  <svg class="motif grid" viewBox="0 0 200 200">
+                    {Array.from({ length: 36 }, (_, k) => (
+                      <rect
+                        x={18 + (k % 6) * 28}
+                        y={18 + Math.floor(k / 6) * 28}
+                        width="20"
+                        height="20"
+                        rx={k % 5 === 0 ? 10 : 3}
+                        style={`--k:${(k * 7) % 36}`}
+                      />
+                    ))}
+                  </svg>
+                ) : (
+                  <svg class="motif orbit" viewBox="0 0 200 200">
+                    <g class="ticks">
+                      {Array.from({ length: 60 }, (_, k) => (
+                        <line x1="100" y1="12" x2="100" y2={k % 5 === 0 ? 22 : 17} transform={`rotate(${k * 6} 100 100)`} />
+                      ))}
+                    </g>
+                    <circle class="ring" cx="100" cy="100" r="58" />
+                    <circle class="ring faint" cx="100" cy="100" r="34" />
+                    <circle class="core" cx="100" cy="100" r="7" />
+                    <g class="sweep"><line x1="100" y1="100" x2="100" y2="30" /></g>
+                    <g class="runner"><circle cx="100" cy="42" r="5" /></g>
+                  </svg>
+                )}
+                <span class="case-index">{pad(i + 1)}</span>
+              </div>
+              <div class="case-copy">
+                <p class="mono case-meta">{ui.caseLabel} {pad(i + 1)}</p>
+                <h3 set:html={await renderInline(c.name)} />
+                {c.lead && <p class="case-lead" set:html={await renderInline(c.lead)} />}
+                {c.text && <p class="case-text" set:html={await renderInline(c.text)} />}
+                {c.link && (
+                  <a class="case-link mono" href={withBase(c.link.href)}>
+                    <span set:html={c.link.label.replace(/\s*→\s*$/, "")} />
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+                  </a>
+                )}
+              </div>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .cases {
+    position: relative;
+  }
+
+  .cases-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding: 6rem 0 4rem;
+    overflow: hidden;
+  }
+
+  .cases-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 0.5rem 2rem;
+    padding-inline: var(--gutter);
+  }
+
+  .kicker-signal {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--signal);
+  }
+
+  .cases-head h2 {
+    margin: 0;
+    font-size: clamp(2.5rem, 6vw, 4.75rem);
+    font-weight: 800;
+    font-stretch: 125%;
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+  }
+
+  .cases-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .counter {
+    margin: 0;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nav-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.3s, background-color 0.3s;
+  }
+
+  .nav-btn:hover {
+    border-color: var(--signal);
+    background: var(--signal-soft);
+  }
+
+  .nav-btn svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .progress {
+    grid-column: 1 / -1;
+    height: 1px;
+    margin-top: 1rem;
+    background: var(--line);
+  }
+
+  .progress span {
+    display: block;
+    height: 100%;
+    background: var(--signal);
+    transform-origin: left;
+    transform: scaleX(var(--p, 0));
+  }
+
+  /* Faixa dos cards */
+  .track {
+    display: flex;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    margin: 0;
+    padding: 0 var(--gutter);
+    list-style: none;
+    perspective: 1600px;
+  }
+
+  .case {
+    flex: none;
+    width: min(56rem, 82vw);
+    --ry: 0deg;
+    --tz: 0px;
+    --fade: 1;
+  }
+
+  .case-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    min-height: min(34rem, 64svh);
+    border: 1px solid var(--line);
+    background: linear-gradient(140deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.015) 40%), rgb(6 8 12 / 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: rotateY(var(--ry)) translateZ(var(--tz)) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+    opacity: var(--fade);
+    transition: border-color 0.4s;
+    will-change: transform;
+  }
+
+  /* Cantoneiras de mira nos quatro cantos */
+  .case-card::before,
+  .case-card::after {
+    content: "";
+    position: absolute;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 0 solid var(--hue);
+    pointer-events: none;
+  }
+
+  .case-card::before {
+    top: -1px;
+    left: -1px;
+    border-top-width: 2px;
+    border-left-width: 2px;
+  }
+
+  .case-card::after {
+    right: -1px;
+    bottom: -1px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+  }
+
+  .case-card:hover {
+    border-color: rgb(242 243 245 / 0.28);
+  }
+
+  .case-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-right: 1px solid var(--line);
+    background:
+      radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--hue) 16%, transparent), transparent 62%),
+      repeating-linear-gradient(0deg, transparent 0 31px, rgb(255 255 255 / 0.035) 31px 32px),
+      repeating-linear-gradient(90deg, transparent 0 31px, rgb(255 255 255 / 0.035) 31px 32px);
+    overflow: hidden;
+  }
+
+  .case-index {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 0.5rem;
+    font-size: clamp(4rem, 9vw, 7.5rem);
+    font-weight: 800;
+    font-stretch: 125%;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(242 243 245 / 0.22);
+  }
+
+  .motif {
+    width: min(78%, 18rem);
+    height: auto;
+    color: var(--hue);
+  }
+
+  .grid rect {
+    fill: none;
+    stroke: currentColor;
+    stroke-opacity: 0.3;
+    stroke-width: 1;
+  }
+
+  .orbit .ticks line,
+  .orbit .ring,
+  .orbit .sweep line {
+    stroke: currentColor;
+    fill: none;
+  }
+
+  .orbit .ticks line {
+    stroke-opacity: 0.65;
+  }
+
+  .orbit .ring {
+    stroke-opacity: 0.7;
+    stroke-dasharray: 2 5;
+  }
+
+  .orbit .ring.faint {
+    stroke-opacity: 0.2;
+  }
+
+  .orbit .core,
+  .orbit .runner circle {
+    fill: currentColor;
+  }
+
+  .orbit .sweep line {
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .grid rect {
+      animation: cell 3.6s ease-in-out infinite;
+      animation-delay: calc(var(--k) * 0.1s);
+    }
+    .orbit .sweep {
+      transform-origin: 100px 100px;
+      animation: spin 6s linear infinite;
+    }
+    .orbit .runner {
+      transform-origin: 100px 100px;
+      animation: spin 3.2s cubic-bezier(0.55, 0.1, 0.45, 0.9) infinite;
+    }
+  }
+
+  @keyframes cell {
+    0%, 70%, 100% { fill: transparent; stroke-opacity: 0.3; }
+    35% { fill: currentColor; fill-opacity: 0.85; stroke-opacity: 1; }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .case-copy {
+    display: grid;
+    align-content: center;
+    gap: 1rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .case-meta {
+    margin: 0;
+    color: var(--hue);
+  }
+
+  .case-copy h3 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    font-weight: 700;
+    font-stretch: 115%;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .case-lead {
+    margin: 0;
+    font-size: 1.1875rem;
+    line-height: 1.35;
+  }
+
+  .case-text {
+    margin: 0;
+    color: var(--ink-2);
+  }
+
+  .case-text :global(mark.hl) {
+    background: none;
+    color: var(--ink);
+    box-shadow: inset 0 -0.45em 0 var(--signal-soft);
+  }
+
+  .case-text :global(del) {
+    color: var(--ink-3);
+    text-decoration-color: var(--signal);
+  }
+
+  .case-link {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding: 0.8rem 1.1rem;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.3s, background-color 0.3s, gap 0.3s var(--ease-out);
+  }
+
+  .case-link:hover {
+    gap: 1.1rem;
+    border-color: var(--hue);
+    background: color-mix(in srgb, var(--hue) 14%, transparent);
+  }
+
+  .case-link svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* Modo preso (tela larga): a seção ganha altura e o palco fica fixo. */
+  .cases.is-pinned .cases-stage {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    align-content: center;
+  }
+
+  .cases.is-pinned .track {
+    will-change: transform;
+  }
+
+  /* Modo faixa (celular / reduzir movimento) */
+  .cases:not(.is-pinned) .track {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 1rem;
+  }
+
+  .cases:not(.is-pinned) .track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cases:not(.is-pinned) .case {
+    scroll-snap-align: center;
+  }
+
+  @media (max-width: 51.24rem) {
+    .case-card {
+      grid-template-columns: 1fr;
+    }
+    .case-visual {
+      min-height: 13rem;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cases-head {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-cases]");
+  if (root) {
+    const track = root.querySelector<HTMLElement>("[data-track]")!;
+    const cards = [...root.querySelectorAll<HTMLElement>("[data-case]")];
+    const bar = root.querySelector<HTMLElement>("[data-progress]")!;
+    const current = root.querySelector<HTMLElement>("[data-current]")!;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const wideMq = matchMedia("(min-width: 51.25rem)");
+    let pinned = false;
+    let distance = 0; // quanto a faixa anda na horizontal
+    let x = 0;
+    let xS = 0;
+    let raf = 0;
+
+    const setup = () => {
+      pinned = wideMq.matches && !reduce.matches;
+      root.classList.toggle("is-pinned", pinned);
+      track.style.transform = "";
+      root.style.height = "";
+      if (!pinned) return;
+      // O caminho termina com o último card no centro da tela.
+      const last = cards[cards.length - 1];
+      distance = Math.max(0, last.offsetLeft + last.offsetWidth / 2 - innerWidth / 2);
+      // Altura da seção = uma tela + o caminho horizontal (1px de rolagem = 1px de faixa).
+      root.style.height = `${innerHeight + distance}px`;
+    };
+
+    const active = () => {
+      const mid = innerWidth / 2;
+      let best = 0;
+      let bestD = Infinity;
+      cards.forEach((c, i) => {
+        const r = c.getBoundingClientRect();
+        const d = Math.abs(r.left + r.width / 2 - mid);
+        if (d < bestD) [best, bestD] = [i, d];
+      });
+      return best;
+    };
+
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      let p = 0;
+      if (pinned) {
+        const top = root.getBoundingClientRect().top;
+        x = Math.min(distance, Math.max(0, -top));
+        xS += (x - xS) * 0.14;
+        if (Math.abs(x - xS) < 0.1) xS = x;
+        track.style.transform = `translate3d(${-xS}px, 0, 0)`;
+        p = distance ? xS / distance : 1;
+      } else {
+        const max = track.scrollWidth - track.clientWidth;
+        p = max > 0 ? track.scrollLeft / max : 1;
+      }
+      bar.style.setProperty("--p", p.toFixed(4));
+
+      // Profundidade: o card gira e recua conforme se afasta do centro da tela.
+      const mid = innerWidth / 2;
+      cards.forEach((c) => {
+        const r = c.getBoundingClientRect();
+        const d = (r.left + r.width / 2 - mid) / innerWidth;
+        const k = reduce.matches ? 0 : Math.max(-1, Math.min(1, d));
+        c.style.setProperty("--ry", `${(-k * 28).toFixed(2)}deg`);
+        c.style.setProperty("--tz", `${(-Math.abs(k) * 220).toFixed(1)}px`);
+        c.style.setProperty("--fade", (1 - Math.abs(k) * 0.55).toFixed(3));
+      });
+      const n = String(active() + 1).padStart(2, "0");
+      if (current.textContent !== n) current.textContent = n;
+    };
+
+    const goTo = (i: number) => {
+      const idx = Math.max(0, Math.min(cards.length - 1, i));
+      const card = cards[idx];
+      if (pinned) {
+        // Posição de rolagem em que o card fica centralizado.
+        const target = card.offsetLeft + card.offsetWidth / 2 - innerWidth / 2;
+        const top = root.getBoundingClientRect().top + scrollY;
+        scrollTo({ top: top + Math.min(distance, Math.max(0, target)), behavior: reduce.matches ? "auto" : "smooth" });
+      } else {
+        track.scrollTo({ left: card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2, behavior: "smooth" });
+      }
+    };
+
+    root.querySelectorAll<HTMLButtonElement>("[data-step]").forEach((b) =>
+      b.addEventListener("click", () => goTo(active() + Number(b.dataset.step))),
+    );
+    // Teclado: ao focar o link de um card fora da tela, rola até ele.
+    cards.forEach((c, i) => c.addEventListener("focusin", () => pinned && goTo(i)));
+
+    // Inclinação ao passar o mouse
+    root.querySelectorAll<HTMLElement>("[data-tilt]").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        if (reduce.matches || e.pointerType !== "mouse") return;
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty("--ty", `${(px * 6).toFixed(2)}deg`);
+        card.style.setProperty("--tx", `${(-py * 6).toFixed(2)}deg`);
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--ty", "0deg");
+        card.style.setProperty("--tx", "0deg");
+      });
+    });
+
+    setup();
+    addEventListener("resize", setup);
+    reduce.addEventListener("change", setup);
+    raf = requestAnimationFrame(tick);
+    document.addEventListener("visibilitychange", () => {
+      cancelAnimationFrame(raf);
+      if (!document.hidden) raf = requestAnimationFrame(tick);
+    });
+  }
+</script>

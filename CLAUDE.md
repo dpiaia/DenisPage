@@ -30,7 +30,7 @@ Site pessoal e portfólio de Denis Piaia, Staff Design Engineer na Clinicorp e p
 | `/work/ifood` | Case iFood · Eat Your Own Dog Food |
 | `/writing` e `/writing/<slug>` | Textos. O post nasce no LinkedIn e a versão completa mora aqui |
 | `/speaking` | Temas, histórico de palestras e kit para organizadores (bio curta, bio longa, fotos para baixar) |
-| `/en/...` | Versão em inglês das mesmas rotas (estrutura pronta desde o início, conteúdo pode entrar depois) |
+| `/en/...` e `/es/...` | Versões em inglês e espanhol das mesmas rotas. Cada idioma tem `content/<lang>/` com home.md, ui.json e lugares.yaml; o seletor no topo só mostra os idiomas em que a página existe |
 
 ### Ordem da home
 

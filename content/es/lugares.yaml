@@ -1,0 +1,87 @@
+# Pins del mapa de la home. Cada lugar es un pin; un lugar puede tener más de una etapa.
+# lat/lng en grados decimales. countryCode (BR, CO, MX) elige la bandera. Donde falte información, deja [__].
+- id: paulinia
+  city: Paulínia/SP
+  country: Brasil
+  countryCode: BR
+  lat: -22.7611
+  lng: -47.1542
+  home: true
+  label: Dónde estoy
+  stints:
+    - company: Base
+      role: Desde aquí trabajo.
+      period: "[__]"
+
+- id: campinas
+  city: Campinas/SP
+  country: Brasil
+  countryCode: BR
+  lat: -22.9056
+  lng: -47.0608
+  label: Superlógica · PUC-Campinas
+  stints:
+    - company: PUC-Campinas
+      role: Profesor de Liderazgo en Diseño, Fundamentos de UX y Arquitectura de la Información
+      period: 2023 – hoy
+      about: "[__]"
+    - company: Superlógica
+      role: De diseñador a Head of Design
+      period: 2009 – 2018
+      about: "[__]"
+
+- id: osasco
+  city: Osasco/SP
+  country: Brasil
+  countryCode: BR
+  lat: -23.5329
+  lng: -46.7917
+  label: iFood · Mercado Libre
+  stints:
+    - company: Mercado Libre
+      role: UX Technical Leader en Mercado Envios LatAm
+      period: 2022 – 2023
+      about: "[__]"
+    - company: iFood
+      role: Senior Product Designer
+      period: "[__]"
+      about: "[__]"
+
+- id: jaragua
+  city: Jaraguá do Sul/SC
+  country: Brasil
+  countryCode: BR
+  lat: -26.4851
+  lng: -49.0713
+  label: Clinicorp
+  stints:
+    - company: Clinicorp
+      role: Staff Design Engineer · Tech Lead de Design System. Antes, Design System & Ops Manager y Product Design Coordinator
+      period: 2023 – hoy
+      about: "[__]"
+
+- id: bogota
+  city: Bogotá
+  country: Colombia
+  countryCode: CO
+  lat: 4.7110
+  lng: -74.0721
+  label: iFood Colombia
+  stints:
+    - company: iFood Colombia
+      role: Senior Product Designer
+      period: "[__]"
+      about: "[__]"
+
+- id: cdmx
+  city: Ciudad de México
+  country: México
+  countryCode: MX
+  lat: 19.4326
+  lng: -99.1332
+  label: Sindelantal
+  stints:
+    - company: Sindelantal
+      role: Senior Product Designer
+      period: "[__]"
+      about: "[__]"

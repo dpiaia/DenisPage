@@ -1,0 +1,295 @@
+---
+/**
+ * Seção 4 · Empresas — duas faixas que atravessam a tela em sentidos opostos.
+ * A rolagem da página acelera as faixas. Com "reduzir movimento" elas viram uma grade parada.
+ *
+ * Markdown: ## título da 1ª faixa + tabela (Período | **Empresa** | Papel);
+ *           ### título da 2ª faixa + nomes separados por " · "; *nota* opcional no fim.
+ * Logos: um arquivo em src/assets/logos/<nome-em-minúsculas-com-hífen>.svg (ou .png) entra no
+ * lugar do nome, sempre em branco (monocromático). Sem arquivo, aparece o nome.
+ */
+import { renderInline, stripMarkers } from "../../lib/markdown";
+
+interface Props {
+  markdown: string;
+  ui: Record<string, string>;
+}
+
+const { markdown, ui } = Astro.props;
+
+const slug = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
+const logoFiles = import.meta.glob<string>("/src/assets/logos/*.{svg,png,webp}", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const logoFor = (name: string) =>
+  Object.entries(logoFiles).find(([path]) => path.split("/").pop()!.replace(/\.\w+$/, "") === slug(name))?.[1];
+
+const [workedPart, projectsPart = ""] = markdown.split(/^###\s+/m);
+const workedTitle = stripMarkers(workedPart.match(/^##\s+(.+?)(\s*\{#.+\})?$/m)?.[1] ?? "");
+const worked = workedPart
+  .split("\n")
+  .filter((l) => /^\|/.test(l) && !/^\|\s*-/.test(l))
+  .slice(1)
+  .flatMap((row) => {
+    const [period, company] = row.split("|").slice(1, -1).map((c) => c.trim());
+    // "iFood e Sindelantal" vira dois nomes.
+    return stripMarkers(company)
+      .split(/\s+(?:e|and|y)\s+/)
+      .map((name) => ({ name, period }));
+  });
+
+const projectsTitle = projectsPart.split("\n")[0]?.trim() ?? "";
+const projectsBody = projectsPart.split("\n").slice(1).join("\n");
+const projects = (projectsBody.split(/\n\s*\n/).map((b) => b.trim()).find((b) => b && !b.startsWith("*")) ?? "")
+  .split(/\s*·\s*/)
+  .filter(Boolean)
+  .map((name) => ({ name, period: "" }));
+const note = projectsBody.match(/^\*([^*].*)\*$/m)?.[1];
+
+const rows = [
+  { title: workedTitle, items: worked, dir: 1 },
+  { title: projectsTitle, items: projects, dir: -1 },
+].filter((r) => r.items.length);
+---
+
+<section class="companies" id="empresas" aria-labelledby="empresas-title" data-companies>
+  <div class="companies-head">
+    <p class="mono kicker-signal">{ui.companiesKicker}</p>
+    <h2 id="empresas-title">{ui.companiesTitle}</h2>
+  </div>
+
+  {
+    rows.map((row) => (
+      <div class="row" data-dir={row.dir}>
+        <h3 class="mono row-title">
+          {row.title} <span>· {String(row.items.length).padStart(2, "0")}</span>
+        </h3>
+        <div class="belt-window">
+        <div class="belt" data-belt>
+          {[0, 1].map((copy) => (
+            <ul class="belt-set" aria-hidden={copy ? "true" : undefined} role={copy ? undefined : "list"}>
+              {row.items.map((c) => {
+                const logo = logoFor(c.name);
+                return (
+                  <li class="tile">
+                    {logo ? <img src={logo} alt={copy ? "" : c.name} loading="lazy" /> : <span class="word">{c.name}</span>}
+                    {c.period && <span class="mono period">{c.period}</span>}
+                  </li>
+                );
+              })}
+            </ul>
+          ))}
+        </div>
+        </div>
+      </div>
+    ))
+  }
+
+  {note && <p class="mono note" set:html={await renderInline(note)} />}
+</section>
+
+<style>
+  .companies {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    padding: 7rem 0 4rem;
+    overflow: hidden;
+  }
+
+  .companies-head {
+    padding-inline: var(--gutter);
+  }
+
+  .kicker-signal {
+    margin: 0 0 0.5rem;
+    color: var(--signal);
+  }
+
+  .companies-head h2 {
+    margin: 0;
+    font-size: clamp(2.5rem, 6vw, 4.75rem);
+    font-weight: 800;
+    font-stretch: 125%;
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+  }
+
+  .row {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .row-title {
+    margin: 0;
+    padding-inline: var(--gutter);
+    color: var(--ink-2);
+    font-weight: 400;
+  }
+
+  .row-title span {
+    color: var(--ink-3);
+  }
+
+  .belt {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+
+  /* Esmaece as faixas nas bordas da tela */
+  .belt-window {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .belt-set {
+    display: flex;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0 0.75rem 0 0;
+    list-style: none;
+  }
+
+  .tile {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 15rem;
+    height: 7.5rem;
+    padding: 1.25rem 2rem;
+    border: 1px solid var(--line);
+    background: rgb(6 8 12 / 0.55);
+    transition: border-color 0.3s, background-color 0.3s;
+  }
+
+  .tile:hover {
+    border-color: rgb(242 243 245 / 0.35);
+    background: rgb(255 255 255 / 0.05);
+  }
+
+  .word {
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    font-weight: 700;
+    font-stretch: 120%;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: var(--ink);
+    opacity: 0.86;
+    transition: opacity 0.3s;
+  }
+
+  .tile:hover .word {
+    opacity: 1;
+  }
+
+  .tile img {
+    max-width: 9rem;
+    max-height: 2.75rem;
+    /* Qualquer logo vira branco: monocromático, não compete com o conteúdo. */
+    filter: brightness(0) invert(1);
+    opacity: 0.86;
+  }
+
+  .period {
+    position: absolute;
+    left: 0.75rem;
+    top: 0.6rem;
+    color: var(--ink-3);
+    font-size: 0.6875rem;
+  }
+
+  .row[data-dir="-1"] .tile {
+    height: 6rem;
+    min-width: 13rem;
+  }
+
+  .note {
+    margin: 0;
+    padding-inline: var(--gutter);
+    color: var(--ink-3);
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  /* Sem movimento: grade parada, sem a cópia. */
+  .companies.is-static .belt {
+    width: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .companies.is-static .belt-set {
+    flex-wrap: wrap;
+  }
+
+  .companies.is-static .belt-set[aria-hidden] {
+    display: none;
+  }
+
+  .companies.is-static .belt-window {
+    mask-image: none;
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-companies]");
+  if (root) {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const belts = [...root.querySelectorAll<HTMLElement>("[data-belt]")].map((el) => ({
+      el,
+      dir: Number(el.closest<HTMLElement>("[data-dir]")?.dataset.dir ?? 1),
+      x: 0,
+      hover: false,
+    }));
+    belts.forEach((b) => {
+      b.el.addEventListener("pointerenter", () => (b.hover = true));
+      b.el.addEventListener("pointerleave", () => (b.hover = false));
+    });
+
+    let lastY = scrollY;
+    let boost = 0;
+    let last = performance.now();
+    let raf = 0;
+    let visible = false;
+
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      // A rolagem empurra as faixas e o empurrão some aos poucos.
+      boost += (scrollY - lastY) * 0.9;
+      lastY = scrollY;
+      boost *= Math.pow(0.04, dt);
+      if (!visible) return;
+      belts.forEach((b) => {
+        const setW = (b.el.firstElementChild as HTMLElement).offsetWidth;
+        const speed = b.hover ? 8 : 38;
+        b.x -= b.dir * (speed * dt + boost * dt);
+        // Volta ao início sem salto: as duas cópias são iguais.
+        b.x = ((b.x % setW) - setW) % setW;
+        b.el.style.transform = `translate3d(${b.x}px, 0, 0)`;
+      });
+    };
+
+    const setup = () => {
+      cancelAnimationFrame(raf);
+      root.classList.toggle("is-static", reduce.matches);
+      belts.forEach((b) => (b.el.style.transform = ""));
+      if (!reduce.matches) raf = requestAnimationFrame(tick);
+    };
+
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: "100px" }).observe(root);
+    reduce.addEventListener("change", setup);
+    setup();
+  }
+</script>

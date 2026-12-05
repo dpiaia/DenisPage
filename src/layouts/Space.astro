@@ -1,0 +1,84 @@
+---
+/**
+ * Layout do espaço: fundo preto com a cena 3D fixa atrás do conteúdo e o menu no topo.
+ * O conteúdo de cada seção vem da página (slot).
+ */
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "../styles/space.css";
+import Head from "../components/Head.astro";
+import { htmlLang, langPrefix, langs, type Lang } from "../lib/i18n";
+import { getIdentity, getUi } from "../lib/site";
+
+type HeadProps = import("astro/types").ComponentProps<typeof Head>;
+type Props = HeadProps;
+
+const head = Astro.props;
+const lang = head.lang as Lang;
+const ui = await getUi(lang);
+const { name } = await getIdentity(lang);
+const nav = [
+  ["#mapa", ui.navMap],
+  ["#cases", ui.navCases],
+  ["#empresas", ui.navCompanies],
+  ["#sobre", ui.navAbout],
+  ["#contato", ui.navContact],
+].filter(([, label]) => label);
+// Seletor de idioma: só os idiomas em que esta página existe.
+const others = await Promise.all(
+  langs
+    .filter((l) => head.available.includes(l))
+    .map(async (l) => ({ l, name: (await getUi(l)).langName ?? l, href: `${langPrefix(l)}${head.path}`.replace(/\/?$/, "/") })),
+);
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]} class="space">
+  <head>
+    <Head {...head} colorScheme="dark" />
+  </head>
+  <body>
+    {ui.skipToContent && <a class="skip-link" href="#main">{ui.skipToContent}</a>}
+    <canvas class="scene" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href={`${langPrefix(lang)}/`}>
+        <span class="brand-dot" aria-hidden="true"></span>{name}
+      </a>
+      <nav aria-label={ui.navLabel}>
+        <ul>
+          {nav.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+        </ul>
+      </nav>
+      {
+        others.length > 1 && (
+          <ul class="langs mono" aria-label={ui.langLabel}>
+            {others.map((o) => (
+              <li>
+                <a href={o.href} hreflang={htmlLang[o.l]} lang={htmlLang[o.l]} aria-label={o.name} aria-current={o.l === lang ? "page" : undefined}>
+                  {o.l.toUpperCase()}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <p class="clock mono" aria-hidden="true"><span data-clock>--:--:--</span> UTC</p>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <script>
+      const el = document.querySelector<HTMLElement>("[data-clock]");
+      const tick = () => {
+        if (el) el.textContent = new Date().toISOString().slice(11, 19);
+      };
+      tick();
+      setInterval(tick, 1000);
+    </script>
+  </body>
+</html>

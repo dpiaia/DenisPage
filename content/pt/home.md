@@ -5,11 +5,9 @@ photo: ../../src/assets/denis.jpg
 ---
 
 <!--
-Marcações do mural (opcionais, em qualquer seção):
-  ==texto==   passa marca-texto
-  ((texto))   circula de caneta vermelha
-  ~~texto~~   risca de caneta
-  > texto     na abertura, vira anotação à mão na margem
+Ordem da home (layout espaço): 1 Abertura · 2 Mapa (pins em lugares.yaml) · 3 Cases ·
+4 Empresas · 5 Sobre · 6 Contato.
+As seções 7 em diante ainda não aparecem na home nova; o texto fica guardado aqui.
 -->
 
 <!-- Seção 1 · Abertura -->
@@ -17,24 +15,18 @@ Marcações do mural (opcionais, em qualquer seção):
 
 **Staff Design Engineer na Clinicorp · Professor na PUC-Campinas**
 
-## Design system e ((Design 2 Code)), ==com IA==.
+## Design System e Design 2 Code.
 
 Diminuo distâncias: entre quem desenha e quem usa, e entre quem desenha e quem constrói.
 
-> quem desenha também entrega
-
-[Ver cases](#cases) · [Falar comigo](#contato)
+[Por onde passei](#mapa)
 
 ---
 
-<!-- Seção 2 · O que faço hoje -->
-## O que faço hoje
+<!-- Seção 2 · Mapa -->
+## Por onde passei {#mapa}
 
-Na Clinicorp, lidero o CliniDS2, nosso design system, e o Design 2 Code, o processo em que designers e Product Managers constroem telas reais, em código, com apoio de IA.
-
-O design system mora no GitHub, ao lado do código, e é a referência que a IA consulta antes de construir qualquer coisa. Na prática, quem desenha também entrega: abre o próprio pull request, com um parceiro da engenharia revisando cada entrega.
-
-Meu papel é fazer esse sistema funcionar para todo mundo: definir os padrões, treinar as pessoas e cuidar da qualidade do que vai para produção.
+De Paulínia para a América Latina. Toque em um pin para ver empresa, cargo e período.
 
 ---
 
@@ -53,7 +45,7 @@ Comecei observando restaurantes e terminei fritando hambúrguer e fazendo entreg
 
 ---
 
-<!-- Seção 4 · Com quem trabalhei -->
+<!-- Seção 4 · Empresas -->
 ## Onde trabalhei
 
 | Período | Empresa | Papel |
@@ -73,7 +65,31 @@ Cielo · Netshoes · Zattini · UniBR · Athletico Paranaense
 
 ---
 
-<!-- Seção 5 · Comunidade -->
+<!-- Seção 5 · Sobre -->
+## Sobre mim {#sobre}
+
+Na Clinicorp, lidero o CliniDS2, nosso design system, e o Design 2 Code, o processo em que designers e Product Managers constroem telas reais, em código, com apoio de IA.
+
+O design system mora no GitHub, ao lado do código, e é a referência que a IA consulta antes de construir qualquer coisa. Na prática, quem desenha também entrega: abre o próprio pull request, com um parceiro da engenharia revisando cada entrega.
+
+Meu papel é fazer esse sistema funcionar para todo mundo: definir os padrões, treinar as pessoas e cuidar da qualidade do que vai para produção.
+
+### Fora do trabalho
+
+[__]
+
+---
+
+<!-- Seção 6 · Contato -->
+## Vamos conversar {#contato}
+
+Para palestras, aulas, comunidade ou uma boa conversa sobre design e IA.
+
+**denis@piaianet.com** · [LinkedIn](https://www.linkedin.com/in/denispiaia)
+
+---
+
+<!-- Seção 7 · Comunidade (fora da home por enquanto) -->
 ## Comunidade
 
 Boa parte do que aprendi veio de comunidade. Liderei a UX Campinas, o chapter da IxDA em Campinas e a comunidade WordPress da cidade, co-organizei o iFood Design Meetup e hoje ensino na PUC-Campinas.
@@ -92,7 +108,7 @@ AIxDESIGN
 
 ---
 
-<!-- Seção 6 · Palestras -->
+<!-- Seção 8 · Palestras (fora da home por enquanto) -->
 ## Palestras
 
 ### Sobre o que falo hoje
@@ -121,7 +137,7 @@ Imersão na rotina do usuário: o que aprendi no iFood vivendo a operação dos 
 
 ---
 
-<!-- Seção 7 · Depoimentos -->
+<!-- Seção 9 · Depoimentos (fora da home por enquanto) -->
 ## O que dizem
 
 > "Tive a oportunidade de ser liderado pelo Denis em um momento em que me faltava confiança e direção. Sua liderança foi fundamental para que eu encontrasse meu caminho e desenvolvesse meu trabalho de uma forma que não sabia que era capaz."
@@ -150,18 +166,9 @@ Imersão na rotina do usuário: o que aprendi no iFood vivendo a operação dos 
 
 ---
 
-<!-- Seção 8 · Escritos -->
+<!-- Seção 10 · Escritos (fora da home por enquanto) -->
 ## O que ando pensando
 
 Textos sobre design system, Design 2 Code e o papel do designer quando a IA entra no fluxo.
 
 *Em breve.*
-
----
-
-<!-- Seção 9 · Contato -->
-## Vamos conversar {#contato}
-
-Para palestras, aulas, comunidade ou uma boa conversa sobre design e IA.
-
-**denis@piaianet.com** · [LinkedIn](https://www.linkedin.com/in/denispiaia)

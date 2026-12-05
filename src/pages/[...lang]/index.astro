@@ -1,16 +1,14 @@
 ---
-import Base from "../../layouts/Base.astro";
-import Opening from "../../components/home/Opening.astro";
-import Now from "../../components/home/Now.astro";
-import Cases from "../../components/home/Cases.astro";
-import Experience from "../../components/home/Experience.astro";
-import Community from "../../components/home/Community.astro";
-import Talks from "../../components/home/Talks.astro";
-import Testimonials from "../../components/home/Testimonials.astro";
-import Writing from "../../components/home/Writing.astro";
-import Contact from "../../components/home/Contact.astro";
+import { getEntry } from "astro:content";
+import Space from "../../layouts/Space.astro";
+import Cases from "../../components/space/Cases.astro";
+import Companies from "../../components/space/Companies.astro";
+import About from "../../components/space/About.astro";
+import Contact from "../../components/space/Contact.astro";
+import Flag from "../../components/space/Flag.astro";
 import { splitHomeSections } from "../../lib/home";
-import { defaultLang, type Lang } from "../../lib/i18n";
+import { defaultLang, withBase, type Lang } from "../../lib/i18n";
+import { renderInline, renderMarkdown, stripMarkers } from "../../lib/markdown";
 import { getIdentity, getPages, getUi, ogPath } from "../../lib/site";
 
 /** Gera a home só nos idiomas que já têm content/<lang>/home.md. */
@@ -25,30 +23,299 @@ export async function getStaticPaths() {
 const { home, available } = Astro.props;
 const lang = home.data.lang as Lang;
 const sections = splitHomeSections(home.body ?? "");
-const md = (n: number) => sections.find((s) => s.number === n)?.markdown;
+const md = (n: number) => sections.find((s) => s.number === n)?.markdown ?? "";
 
-// Título e descrição tirados da própria abertura, salvo se o frontmatter definir.
-const { name, role, thesis, photo } = await getIdentity(lang);
+const { name, role, headline, thesis, photo } = await getIdentity(lang);
 const ui = await getUi(lang);
 const title = home.data.title ?? [name, role].filter(Boolean).join(" · ");
 const description = home.data.description ?? thesis;
+
+// Abertura
+const opening = md(1);
+const cue = opening.match(/\[([^\]]+)\]\((#[^)]+)\)/);
+const nameWords = name.split(/\s+/);
+
+// Mapa: texto da seção 2 + lugares.yaml
+const mapMd = md(2);
+const mapTitle = stripMarkers(mapMd.match(/^##\s+(.+?)(\s*\{#.+\})?$/m)?.[1] ?? "");
+const mapIntro = mapMd.replace(/^##.*$/m, "").trim();
+const places = (await getEntry("places", `${lang}/lugares`))?.data ?? (await getEntry("places", "pt/lugares"))?.data ?? [];
+const home_ = places.find((p) => p.home) ?? places[0];
+// Centro do quadro aberto: meio do caminho entre os pins mais distantes.
+const lats = places.map((p) => p.lat);
+const lngs = places.map((p) => p.lng);
+const frame = {
+  lat: (Math.min(...lats) + Math.max(...lats)) / 2,
+  lng: (Math.min(...lngs) + Math.max(...lngs)) / 2,
+};
+
+// Etiquetas dos pins: deslocamento em px a partir do ponto (cidades vizinhas não se sobrepõem).
+const labelOffset: Record<string, [number, number]> = {
+  paulinia: [70, -64],
+  campinas: [100, -6],
+  osasco: [80, 52],
+  jaragua: [-60, 44],
+  bogota: [-56, -40],
+  cdmx: [52, -44],
+};
+const fmt = (v: number, pos: string, neg: string) => `${Math.abs(v).toFixed(2)}° ${v >= 0 ? pos : neg}`;
+const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · ${fmt(p.lng, ui.compassE, ui.compassW)}`;
+
 ---
 
-<Base
-  lang={lang}
-  title={title}
-  description={description}
-  path="/"
-  available={available}
-  ogImage={ogPath(lang, "index")}
->
-  {md(1) && <Opening markdown={md(1)!} ui={ui} photo={photo} />}
-  {md(2) && <Now markdown={md(2)!} />}
-  {md(3) && <Cases markdown={md(3)!} />}
-  {md(4) && <Experience markdown={md(4)!} />}
-  {md(5) && <Community markdown={md(5)!} />}
-  {md(6) && <Talks markdown={md(6)!} />}
-  {md(7) && <Testimonials markdown={md(7)!} />}
-  {md(8) && <Writing markdown={md(8)!} lang={lang} />}
-  {md(9) && <Contact markdown={md(9)!} />}
-</Base>
+<Space lang={lang} title={title} description={description} path="/" available={available} ogImage={ogPath(lang, "index")}>
+  <!-- 1 · Abertura -->
+  <section class="hero" id="inicio" tabindex="-1" aria-label={name} data-drag>
+    <div class="hero-copy">
+      {role && <p class="kicker mono reveal" style="--i:0">{role}</p>}
+      <h1>
+        {nameWords.map((w, i) => <span class="line"><span style={`--i:${i + 1}`}>{w}</span></span>)}
+      </h1>
+      {headline && <p class="headline reveal" style="--i:3">{headline}</p>}
+      {thesis && <p class="thesis reveal" style="--i:4">{thesis}</p>}
+    </div>
+
+    <div class="hero-hud mono">
+      <p class="readout" aria-hidden="true">LAT <span data-lat>00.00° N</span><br />LNG <span data-lng>00.00° {ui.compassW}</span></p>
+      <p class="drag-hint" aria-hidden="true">
+        <svg viewBox="0 0 28 12" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M1 6h26M5 2 1 6l4 4M23 2l4 4-4 4" />
+        </svg>
+        {ui.dragHint}
+      </p>
+    </div>
+
+    {
+      cue && (
+        <a class="scroll-cue mono" href={cue[2]} aria-label={cue[1]}>
+          <span class="ring">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M8 2v11M3 8.5 8 13.5l5-5" />
+            </svg>
+          </span>
+          <span aria-hidden="true">{ui.scrollHint}</span>
+        </a>
+      )
+    }
+  </section>
+
+  <!-- 2 · Mapa -->
+  <section class="map" id="mapa" aria-labelledby="mapa-title">
+    <div class="map-panel">
+      <div class="panel-card reveal-up">
+        <p class="mono" style="color:var(--signal)">{coords(home_)} · {home_.city}</p>
+        <h2 id="mapa-title">{mapTitle}</h2>
+        {mapIntro && <Fragment set:html={await renderMarkdown(mapIntro)} />}
+        <ul class="place-list" aria-label={ui.placesList}>
+          {
+            places.map((p, i) => (
+              <li>
+                <button type="button" data-open={p.id} aria-haspopup="dialog">
+                  <span class="idx mono">{String(i + 1).padStart(2, "0")}</span>
+                  <span class="who">{p.home ? ui.homeBase : p.label}</span>
+                  <span class="where mono"><Flag code={p.countryCode} /><span class="city-name">{p.city}</span></span>
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="map-tools mono">
+          <p aria-hidden="true">{ui.mapDragHint}</p>
+          <button type="button" class="recenter mono" data-recenter hidden>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="8" cy="8" r="5.5" /><circle cx="8" cy="8" r="1.5" fill="currentColor" />
+            </svg>
+            {ui.recenter}
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Cases -->
+  {md(3) && <Cases markdown={md(3)} ui={ui} />}
+
+  <!-- 4 · Empresas -->
+  {md(4) && <Companies markdown={md(4)} ui={ui} />}
+
+  <!-- 5 · Sobre -->
+  {md(5) && <About markdown={md(5)} ui={ui} name={name} role={role} photo={photo} />}
+
+  <!-- 6 · Contato -->
+  {md(6) && <Contact markdown={md(6)} ui={ui} name={name} place={home_} />}
+
+  <!-- Pins (posicionados pelo script sobre a Terra) -->
+  <div class="pins">
+    {
+      places.map((p, i) => {
+        const [lx, ly] = labelOffset[p.id] ?? [40, -40];
+        const len = Math.hypot(lx, ly);
+        const ang = (Math.atan2(ly, lx) * 180) / Math.PI;
+        return (
+          <button
+            type="button"
+            class:list={["pin", { "is-home": p.home }]}
+            data-pin={p.id}
+            data-side={lx < 0 ? "left" : "right"}
+            data-open={p.id}
+            tabindex="-1"
+            aria-hidden="true"
+            aria-haspopup="dialog"
+            style={`--d:${i * 0.35}s`}
+          >
+            <span class="dot" />
+            <span class="lead" style={`width:${len}px;rotate:${ang}deg`} />
+            <span class="tag" style={`translate:${lx}px ${ly}px`}>
+              <strong>{p.home ? ui.homeBase : p.label}</strong>
+              <span class="mono city"><Flag code={p.countryCode} />{p.city}</span>
+            </span>
+          </button>
+        );
+      })
+    }
+  </div>
+
+  <!-- Diálogo de vidro: o conteúdo de cada lugar fica num <template> e é copiado ao abrir. -->
+  <dialog class="glass" aria-labelledby="glass-title">
+    <div class="glass-body" data-glass-body></div>
+  </dialog>
+  {
+    places.map((p) => (
+      <template data-place={p.id}>
+        <div class="glass-head">
+          <div>
+            <p class="mono country"><Flag code={p.countryCode} />{p.country}</p>
+            <h2 id="glass-title">{p.city}</h2>
+          </div>
+          <button type="button" class="close" data-close aria-label={ui.close}>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M3 3l10 10M13 3 3 13" />
+            </svg>
+          </button>
+        </div>
+        <ul class="stints">
+          {p.stints.map(async (s) => (
+            <li class="stint">
+              <h3 set:html={await renderInline(s.company)} />
+              <dl class="mono-dl">
+                <dt class="mono">{ui.role}</dt>
+                <dd set:html={await renderInline(s.role)} />
+                <dt class="mono">{ui.period}</dt>
+                <dd set:html={await renderInline(s.period)} />
+                {s.about && (
+                  <>
+                    <dt class="mono">{ui.about}</dt>
+                    <dd set:html={await renderInline(s.about)} />
+                  </>
+                )}
+              </dl>
+            </li>
+          ))}
+        </ul>
+        <p class="coords mono">{coords(p)}</p>
+      </template>
+    ))
+  }
+
+  <script
+    is:inline
+    type="application/json"
+    id="globe-data"
+    set:html={JSON.stringify({
+      places: places.map(({ id, lat, lng }) => ({ id, lat, lng })),
+      focus: { lat: home_.lat, lng: home_.lng },
+      frame,
+      compass: [ui.compassE, ui.compassW],
+      textures: {
+        day: withBase("/textures/earth-day.webp"),
+        night: withBase("/textures/earth-night.webp"),
+        water: withBase("/textures/earth-water.webp"),
+        bump: withBase("/textures/earth-bump.webp"),
+      },
+    })}
+  />
+
+  <script>
+    import { startGlobe } from "../../scripts/globe";
+
+    const data = JSON.parse(document.getElementById("globe-data")!.textContent!);
+    const canvas = document.querySelector<HTMLCanvasElement>(".scene")!;
+    const hero = document.querySelector<HTMLElement>("[data-drag]")!;
+    const map = document.querySelector<HTMLElement>("#mapa")!;
+    const pins = new Map([...document.querySelectorAll<HTMLElement>("[data-pin]")].map((el) => [el.dataset.pin!, el]));
+    const latEl = document.querySelector("[data-lat]");
+    const lngEl = document.querySelector("[data-lng]");
+    const fmt = (v: number, p: string, n: string) => `${Math.abs(v).toFixed(2).padStart(5, "0")}° ${v >= 0 ? p : n}`;
+
+    const hasWebGL = (() => {
+      try {
+        return !!document.createElement("canvas").getContext("webgl2");
+      } catch {
+        return false;
+      }
+    })();
+
+    const recenterBtn = document.querySelector<HTMLButtonElement>("[data-recenter]");
+    if (hasWebGL) {
+      const globe = startGlobe({
+        canvas,
+        dragArea: hero,
+        sections: { hero, map },
+        pins,
+        ...data,
+        onMapMoved: (moved) => {
+          if (recenterBtn && recenterBtn.hidden === moved) recenterBtn.hidden = !moved;
+        },
+        onReadout: (lat, lng) => {
+          if (latEl) latEl.textContent = fmt(lat, "N", "S");
+          if (lngEl) lngEl.textContent = fmt(lng, data.compass[0], data.compass[1]);
+        },
+      });
+      recenterBtn?.addEventListener("click", () => globe.recenter());
+    }
+
+    // Diálogo de vidro
+    const dialog = document.querySelector<HTMLDialogElement>("dialog.glass")!;
+    const body = dialog.querySelector<HTMLElement>("[data-glass-body]")!;
+    let opener: HTMLElement | null = null;
+    document.addEventListener("click", (e) => {
+      const btn = (e.target as Element).closest<HTMLElement>("[data-open]");
+      if (!btn) return;
+      const tpl = document.querySelector<HTMLTemplateElement>(`template[data-place="${btn.dataset.open}"]`);
+      if (!tpl) return;
+      opener = btn;
+      body.replaceChildren(tpl.content.cloneNode(true));
+      dialog.showModal();
+    });
+    dialog.addEventListener("click", (e) => {
+      // Clique fora do vidro ou no X fecha.
+      if (e.target === dialog || (e.target as Element).closest("[data-close]")) dialog.close();
+    });
+    dialog.addEventListener("close", () => opener?.focus());
+    body.addEventListener("pointermove", (e) => {
+      const r = body.getBoundingClientRect();
+      body.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      body.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+
+    // Lista ↔ pin: passar o mouse acende os dois.
+    document.querySelectorAll<HTMLElement>(".place-list [data-open]").forEach((btn) => {
+      const pin = pins.get(btn.dataset.open!);
+      const on = (v: boolean) => {
+        btn.classList.toggle("is-hot", v);
+        pin?.classList.toggle("is-hot", v);
+      };
+      btn.addEventListener("pointerenter", () => on(true));
+      btn.addEventListener("pointerleave", () => on(false));
+      pin?.addEventListener("pointerenter", () => on(true));
+      pin?.addEventListener("pointerleave", () => on(false));
+    });
+
+    // Revelações ao entrar na tela
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((en) => en.isIntersecting && en.target.classList.add("in")),
+      { threshold: 0.2 },
+    );
+    document.querySelectorAll(".reveal-up").forEach((el) => io.observe(el));
+  </script>
+</Space>
