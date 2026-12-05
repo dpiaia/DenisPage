@@ -552,7 +552,7 @@ main {
   text-transform: uppercase;
 }
 
-.panel-card > p {
+.panel-list > p {
   margin: 0;
   color: var(--ink-2);
 }
@@ -604,15 +604,7 @@ main {
   color: var(--signal);
 }
 
-.place-list button.is-selected::after {
-  content: attr(data-more);
-  grid-column: 2 / -1;
-  color: var(--ink-3);
-  font-family: var(--mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
+
 
 @media (max-width: 51.24rem) {
   .place-list .city-name {
@@ -767,83 +759,31 @@ main {
 }
 
 /* Diálogo de vidro --------------------------------------------------------- */
-.glass {
-  width: min(32rem, calc(100vw - 2rem));
-  max-height: min(42rem, calc(100svh - 2rem));
-  padding: 0;
-  border: 0;
-  border-radius: 28px;
-  background: transparent;
-  color: var(--ink);
-  overflow: visible;
-}
 
-.glass::backdrop {
-  background: rgb(0 0 0 / 0.35);
-  backdrop-filter: blur(2px);
-}
 
-.glass-body {
-  position: relative;
-  max-height: inherit;
-  overflow: auto;
-  padding: 1.75rem 1.75rem 1.5rem;
-  border-radius: inherit;
-  background:
-    linear-gradient(135deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04) 45%, rgb(255 255 255 / 0.08)),
-    rgb(20 26 38 / 0.28);
-  backdrop-filter: blur(28px) saturate(180%) brightness(1.05);
-  -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.05);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.45),
-    inset 0 -1px 0 rgb(255 255 255 / 0.08),
-    inset 1px 0 0 rgb(255 255 255 / 0.12),
-    0 30px 80px rgb(0 0 0 / 0.55);
-}
+
+
+
 
 /* Borda de luz que acompanha a curva, como vidro grosso. */
-.glass-body::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(160deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.05) 35%, rgb(143 194 255 / 0.35) 70%, rgb(255 255 255 / 0.4));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
+
 
 /* Reflexo que segue o mouse (variáveis --mx/--my vêm do script). */
-.glass-body::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(28rem circle at var(--mx, 30%) var(--my, 0%), rgb(255 255 255 / 0.14), transparent 45%);
-  pointer-events: none;
-}
 
-.glass[open] {
-  animation: glass-in 0.55s var(--ease-out);
-}
 
-@keyframes glass-in {
-  from { opacity: 0; transform: translateY(1rem) scale(0.94); filter: blur(6px); }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .glass[open] {
-    animation: none;
-  }
-}
+
+
+
+
 
 .glass-head {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 1rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.glass-head h2:focus {
+  outline: none;
 }
 
 .glass-head .mono {
@@ -851,7 +791,7 @@ main {
   color: var(--ink-2);
 }
 
-.glass h2 {
+.panel-detail h2 {
   margin: 0.35rem 0 0;
   font-size: 2rem;
   font-weight: 700;
@@ -860,29 +800,11 @@ main {
   letter-spacing: -0.02em;
 }
 
-.glass .close {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 0;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.12);
-  color: var(--ink);
-  cursor: pointer;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
-  transition: background-color 0.2s;
-}
 
-.glass .close:hover {
-  background: rgb(255 255 255 / 0.22);
-}
 
-.glass .close svg {
-  width: 1rem;
-  height: 1rem;
-}
+
+
+
 
 .stints {
   display: grid;
@@ -944,7 +866,7 @@ main {
   .panel-card {
     padding: 1.25rem;
   }
-  .panel-card > p {
+  .panel-list > p {
     display: none;
   }
   .place-list {
@@ -970,4 +892,102 @@ main {
 
 .pin.is-selected .dot {
   transform: scale(1.35);
+}
+
+/* Painel do mapa: lista ↔ detalhe do lugar ------------------------------- */
+.panel-card {
+  max-height: calc(100svh - 7rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.panel-card.is-detail {
+  position: relative;
+  border-color: transparent;
+  border-radius: 24px;
+  background:
+    radial-gradient(26rem circle at var(--mx, 30%) var(--my, 0%), rgb(255 255 255 / 0.1), transparent 45%),
+    linear-gradient(135deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.03) 45%, rgb(255 255 255 / 0.07)),
+    rgb(20 26 38 / 0.42);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    inset 1px 0 0 rgb(255 255 255 / 0.1),
+    0 30px 80px rgb(0 0 0 / 0.5);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel-detail:not([hidden]) {
+    animation: detail-in 0.45s var(--ease-out);
+  }
+}
+
+@keyframes detail-in {
+  from { opacity: 0; transform: translateX(1rem); }
+}
+
+.detail-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem 0.45rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.back:hover {
+  border-color: var(--signal);
+  background: var(--signal-soft);
+}
+
+.back svg,
+.step-btn svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.step-btn {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.step-btn:hover {
+  border-color: var(--signal);
+  background: var(--signal-soft);
+}
+
+@media (max-width: 51.24rem) {
+  .panel-card {
+    max-height: 52svh;
+  }
 }

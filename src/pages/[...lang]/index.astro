@@ -52,7 +52,7 @@ const frame = {
 // Etiquetas dos pins: deslocamento em px a partir do ponto (cidades vizinhas não se sobrepõem).
 const labelOffset: Record<string, [number, number]> = {
   paulinia: [70, -64],
-  campinas: [100, -6],
+  campinas: [-96, -26],
   osasco: [80, 52],
   jaragua: [-60, 44],
   bogota: [-56, -40],
@@ -102,7 +102,8 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
   <!-- 2 · Mapa -->
   <section class="map" id="mapa" aria-labelledby="mapa-title">
     <div class="map-panel">
-      <div class="panel-card reveal-up">
+      <div class="panel-card reveal-up" data-panel>
+        <div class="panel-list" data-panel-list>
         <p class="mono" style="color:var(--signal)">{coords(home_)} · {home_.city}</p>
         <h2 id="mapa-title">{mapTitle}</h2>
         {mapIntro && <Fragment set:html={await renderMarkdown(mapIntro)} />}
@@ -110,7 +111,7 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
           {
             places.map((p, i) => (
               <li>
-                <button type="button" data-open={p.id} data-more={ui.seeDetails}>
+                <button type="button" data-open={p.id}>
                   <span class="idx mono">{String(i + 1).padStart(2, "0")}</span>
                   <span class="who">{p.home ? ui.homeBase : p.label}</span>
                   <span class="where mono"><Flag code={p.countryCode} /><span class="city-name">{p.city}</span></span>
@@ -127,6 +128,27 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
             </svg>
             {ui.recenter}
           </button>
+        </div>
+        </div>
+
+        <!-- Detalhe do lugar: aparece no lugar da lista, com o mapa ao lado já no zoom. -->
+        <div class="panel-detail" data-panel-detail hidden>
+          <div class="detail-nav">
+            <button type="button" class="back mono" data-back>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3 5 8l5 5" /></svg>
+              {ui.allPlaces}
+            </button>
+            <span class="step">
+              <button type="button" class="step-btn" data-step-place="-1" aria-label={ui.prevPlace}>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3 5 8l5 5" /></svg>
+              </button>
+              <span class="mono" data-step-count aria-hidden="true"></span>
+              <button type="button" class="step-btn" data-step-place="1" aria-label={ui.nextPlace}>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 5 5-5 5" /></svg>
+              </button>
+            </span>
+          </div>
+          <div class="detail-body" data-detail-body aria-live="polite"></div>
         </div>
       </div>
     </div>
@@ -160,7 +182,6 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
             data-open={p.id}
             tabindex="-1"
             aria-hidden="true"
-            aria-haspopup="dialog"
             style={`--d:${i * 0.35}s`}
           >
             <span class="dot" />
@@ -175,23 +196,13 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
     }
   </div>
 
-  <!-- Diálogo de vidro: o conteúdo de cada lugar fica num <template> e é copiado ao abrir. -->
-  <dialog class="glass" aria-labelledby="glass-title">
-    <div class="glass-body" data-glass-body></div>
-  </dialog>
+  <!-- Conteúdo de cada lugar: um <template> copiado para o painel ao abrir. -->
   {
     places.map((p) => (
       <template data-place={p.id}>
         <div class="glass-head">
-          <div>
-            <p class="mono country"><Flag code={p.countryCode} />{p.country}</p>
-            <h2 id="glass-title">{p.city}</h2>
-          </div>
-          <button type="button" class="close" data-close aria-label={ui.close}>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
-              <path d="M3 3l10 10M13 3 3 13" />
-            </svg>
-          </button>
+          <p class="mono country"><Flag code={p.countryCode} />{p.country}</p>
+          <h2 tabindex="-1" data-detail-title>{p.city}</h2>
         </div>
         <ul class="stints">
           {p.stints.map(async (s) => (
@@ -266,63 +277,85 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
     })();
 
     const recenterBtn = document.querySelector<HTMLButtonElement>("[data-recenter]");
+    const order = data.places.map((p: { id: string }) => p.id) as string[];
+    const listView = document.querySelector<HTMLElement>("[data-panel-list]")!;
+    const detailView = document.querySelector<HTMLElement>("[data-panel-detail]")!;
+    const detailBody = document.querySelector<HTMLElement>("[data-detail-body]")!;
+    const stepCount = document.querySelector<HTMLElement>("[data-step-count]")!;
+    const panel = document.querySelector<HTMLElement>("[data-panel]")!;
     let globeApi: ReturnType<typeof startGlobe> | null = null;
     let selected: string | null = null;
-    const select = (id: string | null) => {
-      selected = id;
+    let opener: HTMLElement | null = null;
+
+    const markSelected = (id: string | null) =>
       document.querySelectorAll<HTMLElement>("[data-open]").forEach((el) => el.classList.toggle("is-selected", el.dataset.open === id));
+
+    /** Leva o mapa até o lugar e mostra os detalhes no painel (no lugar da lista). */
+    const openPlace = (id: string, from?: HTMLElement) => {
+      const tpl = document.querySelector<HTMLTemplateElement>(`template[data-place="${id}"]`);
+      if (!tpl) return;
+      selected = id;
+      if (from && !detailView.contains(from)) opener = from;
+      globeApi?.focusOn(id);
+      markSelected(id);
+      detailBody.replaceChildren(tpl.content.cloneNode(true));
+      stepCount.textContent = `${String(order.indexOf(id) + 1).padStart(2, "0")} / ${String(order.length).padStart(2, "0")}`;
+      listView.hidden = true;
+      detailView.hidden = false;
+      panel.classList.add("is-detail");
+      panel.scrollTop = 0;
+      detailBody.querySelector<HTMLElement>("[data-detail-title]")?.focus({ preventScroll: true });
     };
+
+    /** Volta para a lista e para o quadro com todos os lugares. */
+    const closePlace = () => {
+      if (!selected) return;
+      selected = null;
+      globeApi?.recenter();
+      markSelected(null);
+      detailView.hidden = true;
+      listView.hidden = false;
+      panel.classList.remove("is-detail");
+      (opener && document.contains(opener) && !opener.closest(".pins") ? opener : listView.querySelector<HTMLElement>("[data-open]"))?.focus({ preventScroll: true });
+    };
+
     if (hasWebGL) {
-      const globe = startGlobe({
+      globeApi = startGlobe({
         canvas,
         dragArea: hero,
         sections: { hero, map },
         pins,
         ...data,
         onMapMoved: (moved) => {
-          if (recenterBtn && recenterBtn.hidden === moved) recenterBtn.hidden = !moved;
-          if (!moved && selected) select(null);
+          const show = moved && !selected;
+          if (recenterBtn && recenterBtn.hidden === show) recenterBtn.hidden = !show;
         },
         onReadout: (lat, lng) => {
           if (latEl) latEl.textContent = fmt(lat, "N", "S");
           if (lngEl) lngEl.textContent = fmt(lng, data.compass[0], data.compass[1]);
         },
       });
-      globeApi = globe;
-      recenterBtn?.addEventListener("click", () => {
-        globe.recenter();
-        select(null);
-      });
+      recenterBtn?.addEventListener("click", () => globeApi?.recenter());
     }
 
-    // Diálogo de vidro
-    const dialog = document.querySelector<HTMLDialogElement>("dialog.glass")!;
-    const body = dialog.querySelector<HTMLElement>("[data-glass-body]")!;
-    let opener: HTMLElement | null = null;
     document.addEventListener("click", (e) => {
-      const btn = (e.target as Element).closest<HTMLElement>("[data-open]");
-      if (!btn) return;
-      // Na lista, o 1º clique leva o mapa até o lugar; clicar de novo (ou no pin) abre os detalhes.
-      if (globeApi && btn.closest(".place-list") && selected !== btn.dataset.open) {
-        globeApi.focusOn(btn.dataset.open!);
-        select(btn.dataset.open!);
-        return;
+      const target = e.target as Element;
+      const btn = target.closest<HTMLElement>("[data-open]");
+      if (btn) return openPlace(btn.dataset.open!, btn);
+      if (target.closest("[data-back]")) return closePlace();
+      const step = target.closest<HTMLElement>("[data-step-place]");
+      if (step && selected) {
+        const i = (order.indexOf(selected) + Number(step.dataset.stepPlace) + order.length) % order.length;
+        openPlace(order[i]);
       }
-      const tpl = document.querySelector<HTMLTemplateElement>(`template[data-place="${btn.dataset.open}"]`);
-      if (!tpl) return;
-      opener = btn;
-      body.replaceChildren(tpl.content.cloneNode(true));
-      dialog.showModal();
     });
-    dialog.addEventListener("click", (e) => {
-      // Clique fora do vidro ou no X fecha.
-      if (e.target === dialog || (e.target as Element).closest("[data-close]")) dialog.close();
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && selected && !document.querySelector("dialog[open]")) closePlace();
     });
-    dialog.addEventListener("close", () => opener?.focus());
-    body.addEventListener("pointermove", (e) => {
-      const r = body.getBoundingClientRect();
-      body.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      body.style.setProperty("--my", `${e.clientY - r.top}px`);
+    panel.addEventListener("pointermove", (e) => {
+      const r = panel.getBoundingClientRect();
+      panel.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      panel.style.setProperty("--my", `${e.clientY - r.top}px`);
     });
 
     // Lista ↔ pin: passar o mouse acende os dois.

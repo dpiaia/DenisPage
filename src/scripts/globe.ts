@@ -348,8 +348,8 @@ export function startGlobe(o: GlobeOptions) {
     const map = o.sections.map.getBoundingClientRect();
     // Voo: do topo da página até o mapa encostar no topo da tela (mais um respiro).
     fly = clamp(-hero.top / (hero.height + vh * 0.35));
-    // Saída: quando o fim do mapa passa da metade da tela.
-    leave = clamp((vh * 0.85 - map.bottom) / (vh * 0.75));
+    // Saída: só quando o painel do mapa (preso) começa a sair da tela.
+    leave = clamp((vh - map.bottom) / (vh * 0.7));
   };
   const heroWeight = () => 1 - span(flyS, 0, 0.2);
   const mapActive = () => flyS > 0.85 && leaveS < 0.3;
@@ -433,21 +433,24 @@ export function startGlobe(o: GlobeOptions) {
     const tanH = Math.tan((camera.fov * DEG) / 2);
     const fitW = (halfWidth: number) => halfWidth / (tanH * camera.aspect);
     const heroZ = wide ? 5.4 : Math.max(6.6, fitW(1.25));
-    const diveZ = wide ? 1.75 : Math.max(2.3, fitW(0.55));
+    const diveZ = wide ? 2.1 : Math.max(2.6, fitW(0.55));
     // Afasta o bastante para caberem todos os pins (ângulo do pin mais distante do centro do quadro).
     const fitAll = (share: number) => Math.sin(spread) / (tanH * share) + Math.cos(spread);
     const mapZOpen = wide ? Math.max(3.3, fitAll(0.62)) : Math.max(4.6, fitW(0.95), fitAll(0.5));
     const focusZ = wide ? 2.15 : Math.max(2.9, fitW(0.55));
     const mapZ = lerp(mapZOpen, focusZ, zoomS);
-    const heroX = wide ? 0.95 : 0;
-    const heroY = wide ? 0 : -heroZ * tanH * 0.42;
-    // Meio da área livre à esquerda do painel (~31% da largura). No quadro aberto mira o centro da Terra;
-    // no zoom mira o ponto da superfície de frente para a câmera (1 unidade mais perto, por isso o "- zoomS").
-    const mapX = wide ? -0.38 * (mapZ - zoomS) * tanH * camera.aspect : 0;
-    const mapY = wide ? 0 : (mapZ - zoomS) * tanH * 0.5;
-    const gx = lerp(lerp(heroX, mapX * 0.6, dive), mapX, open);
-    let gy = lerp(lerp(heroY, mapY * 0.6, dive), mapY, open);
     const cz = lerp(lerp(heroZ, diveZ, dive), mapZ, open);
+
+    // Onde o "assunto" aparece na tela (fração da meia-largura/altura, -1 a 1):
+    //  - abertura: a Terra inteira à direita (ou embaixo, no celular);
+    //  - mergulho, mapa e zoom: no meio da área livre à esquerda do painel (ou na metade de cima).
+    // O assunto é o centro da Terra no quadro aberto e o ponto da superfície de frente para a câmera
+    // no mergulho e no zoom; esse ponto está 1 unidade mais perto, por isso a profundidade "d".
+    const sx = wide ? lerp(0.35, -0.38, dive) : 0;
+    const sy = wide ? 0 : lerp(-0.42, 0.5, dive);
+    const d = lerp(lerp(0, 1, dive), zoomS, open);
+    const gx = sx * (cz - d) * tanH * camera.aspect;
+    let gy = sy * (cz - d) * tanH;
 
     // Momento 3: a Terra sobe e sai.
     const out = span(leaveS, 0, 1);

@@ -41,6 +41,8 @@
   "compassW": "W",
   "navLabel": "Main",
   "langLabel": "Language",
-  "seeDetails": "Click again to see the details",
-  "did": "What I did"
+  "did": "What I did",
+  "allPlaces": "All places",
+  "prevPlace": "Previous place",
+  "nextPlace": "Next place"
 }
