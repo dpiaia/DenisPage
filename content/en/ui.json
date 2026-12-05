@@ -43,6 +43,15 @@
   "langLabel": "Language",
   "did": "What I did",
   "allPlaces": "All places",
-  "prevPlace": "Previous place",
-  "nextPlace": "Next place"
+  "prevPlace": "Previous company",
+  "nextPlace": "Next company",
+  "showOnMap": "show on the map",
+  "emailLabel": "Email",
+  "writeEmail": "Write",
+  "networks": "Networks",
+  "caseBack": "All cases",
+  "caseCompany": "Company",
+  "caseContents": "In this case",
+  "caseDraft": "Case in progress: the marked parts are still being written.",
+  "caseRead": "Read the case"
 }

@@ -314,17 +314,37 @@ export function startGlobe(o: GlobeOptions) {
     });
   });
 
-  // Alvo animado do giro do mapa (null = livre) e zoom (0 quadro aberto → 1 perto de um lugar).
-  let aim: { x: number; y: number } | null = null;
+  // Zoom do mapa: 0 quadro aberto → 1 perto de um lugar.
   let zoom = 0;
   let zoomS = 0;
+  /**
+   * Viagem até um lugar, como num app de mapas: afasta, gira e aproxima.
+   * `dip` é quanto a câmera recua no meio do caminho (maior quanto mais longe).
+   */
+  let trip: { fx: number; fy: number; tx: number; ty: number; fz: number; tz: number; dip: number; t: number; dur: number } | null = null;
+  const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  const travel = (tx: number, ty: number, tz: number) => {
+    look.vx = look.vy = 0;
+    const dist = Math.hypot(tx - look.x, ty - look.y);
+    zoom = tz;
+    trip = {
+      fx: look.x,
+      fy: look.y,
+      tx,
+      ty,
+      fz: zoomS,
+      tz,
+      dip: tz > 0 ? clamp(0.25 + dist * 0.9, 0.25, 0.85) : 0,
+      t: 0,
+      dur: reduce ? 0.01 : clamp(1.1 + dist * 0.8, 1.1, 2.2),
+    };
+  };
 
   /** Volta o mapa para o quadro dos pins, com animação. */
   const recenter = () => {
-    look.vx = look.vy = 0;
     look.y -= TAU * Math.round(look.y / TAU);
-    aim = { x: 0, y: 0 };
-    zoom = 0;
+    travel(0, 0, 0);
   };
 
   /** Gira até o lugar ficar no centro da Terra e aproxima. */
@@ -332,9 +352,7 @@ export function startGlobe(o: GlobeOptions) {
     const p = o.places.find((pl) => pl.id === id);
     if (!p) return;
     const r = facing(p.lat, p.lng);
-    look.vx = look.vy = 0;
-    aim = { x: r.x - frameRot.x, y: nearestTurn(r.y - frameRot.y, look.y) };
-    zoom = 1;
+    travel(r.x - frameRot.x, nearestTurn(r.y - frameRot.y, look.y), 1);
   };
 
   // Progresso da rolagem
@@ -346,8 +364,9 @@ export function startGlobe(o: GlobeOptions) {
     const vh = innerHeight;
     const hero = o.sections.hero.getBoundingClientRect();
     const map = o.sections.map.getBoundingClientRect();
-    // Voo: do topo da página até o mapa encostar no topo da tela (mais um respiro).
-    fly = clamp(-hero.top / (hero.height + vh * 0.35));
+    // Voo: termina um pouco antes de o mapa encostar no topo da tela, para que o link
+    // "Por onde passei" (que para exatamente ali) já mostre o quadro aberto e o zoom funcione.
+    fly = clamp(-hero.top / (hero.height * 0.92));
     // Saída: só quando o painel do mapa (preso) começa a sair da tela.
     leave = clamp((vh - map.bottom) / (vh * 0.7));
   };
@@ -407,16 +426,18 @@ export function startGlobe(o: GlobeOptions) {
       const damp = Math.pow(0.12, dt);
       look.vy *= damp;
       look.vx *= damp;
-      if (aim) {
-        const r = 1 - Math.pow(0.02, dt);
-        look.x = lerp(look.x, aim.x, r);
-        look.y = lerp(look.y, aim.y, r);
-        if (Math.abs(look.x - aim.x) + Math.abs(look.y - aim.y) < 0.002) aim = null;
-      }
-    } else {
-      aim = null; // arrastar cancela a animação
     }
-    zoomS = lerp(zoomS, zoom, 1 - Math.pow(0.03, dt));
+    if (spin === look) trip = null; // arrastar cancela a viagem
+    if (trip) {
+      trip.t = Math.min(1, trip.t + dt / trip.dur);
+      const e = easeInOut(trip.t);
+      look.x = lerp(trip.fx, trip.tx, e);
+      look.y = lerp(trip.fy, trip.ty, e);
+      zoomS = clamp(lerp(trip.fz, trip.tz, e) - trip.dip * Math.sin(Math.PI * trip.t), -0.35, 1);
+      if (trip.t >= 1) trip = null;
+    } else {
+      zoomS = lerp(zoomS, zoom, 1 - Math.pow(0.03, dt));
+    }
     o.onMapMoved?.(Math.abs(look.x) + Math.abs(nearestTurn(look.y, 0)) > 0.08 || zoomS > 0.05);
 
     // Momento 2: mergulho em Paulínia (0.15–0.65) e abertura do quadro (0.65–1).
@@ -448,7 +469,7 @@ export function startGlobe(o: GlobeOptions) {
     // no mergulho e no zoom; esse ponto está 1 unidade mais perto, por isso a profundidade "d".
     const sx = wide ? lerp(0.35, -0.38, dive) : 0;
     const sy = wide ? 0 : lerp(-0.42, 0.5, dive);
-    const d = lerp(lerp(0, 1, dive), zoomS, open);
+    const d = lerp(lerp(0, 1, dive), Math.max(0, zoomS), open);
     const gx = sx * (cz - d) * tanH * camera.aspect;
     let gy = sy * (cz - d) * tanH;
 

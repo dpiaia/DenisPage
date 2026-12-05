@@ -51,6 +51,23 @@ const writing = defineCollection({
   }),
 });
 
+/** Cases: content/<lang>/work/<slug>.md (id = "<lang>/work/<slug>"). Cada "## " é um capítulo. */
+const work = defineCollection({
+  loader: freshGlob({ base: "./content", pattern: "*/work/*.md" }),
+  schema: z.object({
+    title: z.string(),
+    /** Frase de abertura, em destaque. */
+    lead: z.string(),
+    description: z.string(),
+    company: z.string().optional(),
+    period: z.string().optional(),
+    role: z.string().optional(),
+    /** Ordem no carrossel e no "próximo case". */
+    order: z.number().default(99),
+    draft: z.boolean().default(false),
+  }),
+});
+
 /** Pins do mapa da home: content/<lang>/lugares.yaml, uma lista por idioma. */
 const places = defineCollection({
   loader: glob({ base: "./content", pattern: "*/lugares.yaml" }),
@@ -79,4 +96,4 @@ const places = defineCollection({
   ),
 });
 
-export const collections = { pages, ui, writing, places };
+export const collections = { pages, ui, writing, places, work };

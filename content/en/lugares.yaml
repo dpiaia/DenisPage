@@ -31,12 +31,12 @@
       role: Head of Product Design
       period: Jan 2017 – Nov 2018
       about: A digital bank for businesses.
-      did: "[__]"
+      did: "I designed PJBank from the start: I was responsible for the bank's first website and first app. I led the team that ran the research, and took part in the strategy and launch of the product, which was born under the name \"Conta de Recebimento\"."
     - company: Superlógica
       role: Designer, then Head of Design
       period: Nov 2009 – Nov 2018
       about: A Campinas-based company that builds management software for condominiums, real estate agencies and subscription businesses.
-      did: "[__]"
+      did: "I looked after the brand and created Superlógica's new visual identity, which the company still uses today. As a manager, I built the front-end, product design and video teams, and took part in the company's strategy and growth."
 
 - id: osasco
   city: Osasco/SP
@@ -51,15 +51,11 @@
       period: Oct 2022 – Aug 2023
       about: Latin America's largest e-commerce platform. Mercado Envios is its logistics operation.
       did: I was the UX technical leader for the Mercado Envios LatAm team. I guided the team on best practices and tools, helped teams become more efficient and contributed to building the design system. I also taught Figma and Design System at the UX Bootcamp.
-    - company: iFood · Consumer
+    - company: iFood
       role: Product Designer
-      period: Sep 2020 – Oct 2022
+      period: Nov 2018 – Oct 2022
       about: Brazil's largest food delivery platform.
-      did: I worked on the Consumer team. I also organized the iFood Design Meetup.
-    - company: iFood · Restaurants
-      role: Product Designer
-      period: Nov 2018 – Jun 2019
-      did: I designed experiences for restaurants during the busiest moment of the delivery operation, using research, sessions with customers and Design Sprints, always connecting the company's other areas.
+      did: I started on the Restaurants team, designing experiences for partners during the busiest moment of the delivery operation, using research, sessions with customers and Design Sprints. Later I worked on the Consumer team and organized the iFood Design Meetup.
 
 - id: jaragua
   city: Jaraguá do Sul/SC

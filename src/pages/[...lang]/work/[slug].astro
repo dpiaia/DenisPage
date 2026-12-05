@@ -1,0 +1,549 @@
+---
+/**
+ * Página de um case: abertura com nome, frase e ficha (empresa, período, papel),
+ * índice preso ao lado e um capítulo por "## " do Markdown. No fim, o próximo case.
+ * Texto em content/<lang>/work/<slug>.md.
+ */
+import Space from "../../../layouts/Space.astro";
+import { defaultLang, langPrefix, langs, type Lang } from "../../../lib/i18n";
+import { renderInline, renderMarkdown, stripMarkers } from "../../../lib/markdown";
+import { getIdentity, getUi, ogPath } from "../../../lib/site";
+import { getCases } from "../../../lib/work";
+
+/** Um case por idioma; o seletor de idioma liga versões com o mesmo nome de arquivo. */
+export async function getStaticPaths() {
+  const perLang = await Promise.all(langs.map(async (l) => ({ lang: l, cases: await getCases(l) })));
+  return perLang.flatMap(({ lang, cases }) =>
+    cases.map((c, i) => ({
+      params: { lang: lang === defaultLang ? undefined : lang, slug: c.slug },
+      props: {
+        lang,
+        entry: c,
+        index: i,
+        total: cases.length,
+        next: cases.length > 1 ? cases[(i + 1) % cases.length] : null,
+        available: perLang.filter((o) => o.cases.some((x) => x.slug === c.slug)).map((o) => o.lang),
+      },
+    })),
+  );
+}
+
+type Case = Awaited<ReturnType<typeof getCases>>[number];
+const { lang, entry, index, total, next, available } = Astro.props as {
+  lang: Lang;
+  entry: Case;
+  index: number;
+  total: number;
+  next: Case | null;
+  available: Lang[];
+};
+const ui = await getUi(lang);
+const { name } = await getIdentity(lang);
+const prefix = langPrefix(lang);
+const pad = (n: number) => String(n).padStart(2, "0");
+const d = entry.data;
+
+// Capítulos: cada "## " do corpo (comentários HTML ficam de fora).
+const body = (entry.body ?? "").replace(/<!--[\s\S]*?-->/g, "");
+const chapters = await Promise.all(
+  body
+    .split(/^##\s+/m)
+    .slice(1)
+    .map(async (block, i) => {
+      const [heading, ...rest] = block.split("\n");
+      return { id: `cap-${i + 1}`, title: stripMarkers(heading.trim()), html: await renderMarkdown(rest.join("\n").trim()) };
+    }),
+);
+const isDraft = /\[__\]/.test(body);
+
+const facts = [
+  [ui.caseCompany, d.company],
+  [ui.period, d.period],
+  [ui.role, d.role],
+].filter(([, v]) => v) as [string, string][];
+
+// Estrelas fixas no fundo (a cena 3D só roda na home). Semente fixa: o build sai sempre igual.
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const stars = Array.from({ length: 140 }, () => ({
+  x: (rand() * 100).toFixed(2),
+  y: (rand() * 100).toFixed(2),
+  s: (rand() < 0.06 ? 2.2 : 0.8 + rand() * 1.1).toFixed(2),
+  o: (0.25 + rand() * 0.6).toFixed(2),
+  t: (2 + rand() * 5).toFixed(2),
+}));
+---
+
+<Space
+  lang={lang}
+  title={[d.title, name].join(" · ")}
+  description={d.description}
+  path={`/work/${entry.slug}`}
+  available={available}
+  ogImage={ogPath(lang, `work/${entry.slug}`)}
+  ogType="article"
+>
+  <div class="sky" aria-hidden="true">
+    {stars.map((s) => <i style={`left:${s.x}%;top:${s.y}%;--s:${s.s}px;--o:${s.o};--t:${s.t}s`} />)}
+  </div>
+
+  <article class="case-page">
+    <header class="case-hero">
+      <a class="case-back mono" href={`${prefix}/#cases`}>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+        {ui.caseBack}
+      </a>
+
+      <div class="orbit" aria-hidden="true">
+        <span class="ring r1"><i></i></span>
+        <span class="ring r2"><i></i></span>
+        <span class="ring r3"><i></i></span>
+        <span class="core"></span>
+      </div>
+
+      <p class="mono kicker-signal case-kicker">{ui.casesKicker} {pad(index + 1)} / {pad(total)} · {ui.caseLabel}</p>
+      <h1 class="case-title" set:html={await renderInline(d.title)} />
+      <p class="case-lead" set:html={await renderInline(d.lead)} />
+
+      {
+        facts.length > 0 && (
+          <dl class="case-facts">
+            {facts.map(([k, v]) => (
+              <div>
+                <dt class="mono">{k}</dt>
+                <dd set:html={v} />
+              </div>
+            ))}
+          </dl>
+        )
+      }
+      {isDraft && ui.caseDraft && <p class="case-draft mono"><span class="live" aria-hidden="true"></span>{ui.caseDraft}</p>}
+    </header>
+
+    <div class="case-body">
+      <nav class="case-toc" aria-label={ui.caseContents}>
+        <p class="mono">{ui.caseContents}</p>
+        <ol>
+          {
+            chapters.map((c, i) => (
+              <li>
+                <a href={`#${c.id}`} data-toc={c.id}>
+                  <span class="mono">{pad(i + 1)}</span>
+                  {c.title}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="toc-progress" aria-hidden="true"><span data-read></span></div>
+      </nav>
+
+      <div class="chapters">
+        {
+          chapters.map((c, i) => (
+            <section class="chapter" id={c.id} aria-labelledby={`${c.id}-t`} data-chapter>
+              <p class="mono chapter-num">{pad(i + 1)}</p>
+              <h2 id={`${c.id}-t`}>{c.title}</h2>
+              <div class="prose" set:html={c.html} />
+            </section>
+          ))
+        }
+      </div>
+    </div>
+
+    {
+      next && (
+        <a class="case-next" href={`${prefix}/work/${next.slug}`}>
+          <span class="mono">{ui.caseNext}</span>
+          <strong set:html={await renderInline(next.data.title)} />
+          <span class="next-lead" set:html={await renderInline(next.data.lead)} />
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+        </a>
+      )
+    }
+  </article>
+
+  <style>
+    .sky {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 80% 60% at 75% 10%, rgb(60 90 160 / 0.16), transparent 70%);
+    }
+
+    .sky i {
+      position: absolute;
+      width: var(--s);
+      height: var(--s);
+      border-radius: 50%;
+      background: #dfe6ff;
+      opacity: var(--o);
+      animation: twinkle var(--t) ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      to { opacity: calc(var(--o) * 0.3); }
+    }
+
+    .case-page {
+      position: relative;
+      z-index: 1;
+      padding: 0 var(--gutter) 6rem;
+    }
+
+    /* Abertura */
+    .case-hero {
+      position: relative;
+      min-height: 88svh;
+      display: grid;
+      align-content: end;
+      padding: 8rem 0 4rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .case-back {
+      position: absolute;
+      top: 6.5rem;
+      left: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+
+    .case-back:hover {
+      color: var(--signal);
+    }
+
+    .case-back svg {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+
+    .case-kicker {
+      margin: 0 0 1.25rem;
+      color: var(--signal);
+    }
+
+    .live {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--signal);
+      animation: blink 1.2s steps(2) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0.2; }
+    }
+
+    .case-title {
+      max-width: 14ch;
+      margin: 0;
+      font-size: clamp(3rem, 9vw, 8rem);
+      font-weight: 800;
+      font-stretch: 125%;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      animation: rise 1s var(--ease-out) both;
+    }
+
+    .case-lead {
+      max-width: 34ch;
+      margin: 1.75rem 0 0;
+      color: var(--ink-2);
+      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+      line-height: 1.3;
+      animation: rise 1s 0.15s var(--ease-out) both;
+    }
+
+    .case-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 3rem;
+      margin: 3rem 0 0;
+      animation: rise 1s 0.3s var(--ease-out) both;
+    }
+
+    .case-facts dt {
+      color: var(--ink-3);
+    }
+
+    .case-facts dd {
+      margin: 0.35rem 0 0;
+      font-size: 1rem;
+    }
+
+    .case-draft {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 2.5rem 0 0;
+      color: var(--ink-3);
+    }
+
+    /* Órbitas decorativas */
+    .orbit {
+      position: absolute;
+      top: 50%;
+      right: 2%;
+      width: min(34rem, 48vw);
+      aspect-ratio: 1;
+      translate: 0 -55%;
+      opacity: 0.85;
+    }
+
+    .ring {
+      position: absolute;
+      inset: var(--in);
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      animation: spin var(--t) linear infinite;
+    }
+
+    .ring i {
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      margin-left: -4px;
+      border-radius: 50%;
+      background: var(--c);
+      box-shadow: 0 0 16px var(--c);
+    }
+
+    .r1 { --in: 0%; --t: 40s; --c: var(--ice); }
+    .r2 { --in: 16%; --t: 26s; --c: var(--signal); animation-direction: reverse; }
+    .r3 { --in: 32%; --t: 16s; --c: var(--ink-2); }
+
+    .core {
+      position: absolute;
+      inset: 44%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff, var(--signal) 45%, transparent 72%);
+      filter: blur(0.5px);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { rotate: 360deg; }
+    }
+
+    @keyframes pulse {
+      50% { scale: 1.15; opacity: 0.8; }
+    }
+
+    /* Corpo: índice preso + capítulos */
+    .case-body {
+      display: grid;
+      grid-template-columns: minmax(12rem, 16rem) minmax(0, 44rem);
+      justify-content: space-between;
+      gap: 3rem;
+      padding-top: 5rem;
+    }
+
+    .case-toc {
+      position: sticky;
+      top: 6rem;
+      align-self: start;
+    }
+
+    .case-toc > p {
+      margin: 0 0 1rem;
+      color: var(--ink-3);
+    }
+
+    .case-toc ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .case-toc a {
+      display: flex;
+      gap: 0.75rem;
+      padding: 0.45rem 0;
+      color: var(--ink-3);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .case-toc a:hover,
+    .case-toc a.is-active {
+      color: var(--ink);
+    }
+
+    .case-toc a.is-active .mono {
+      color: var(--signal);
+    }
+
+    .toc-progress {
+      height: 2px;
+      margin-top: 1.25rem;
+      background: var(--line);
+    }
+
+    .toc-progress span {
+      display: block;
+      height: 100%;
+      background: var(--signal);
+      transform-origin: left;
+      transform: scaleX(var(--p, 0));
+    }
+
+    .chapter {
+      padding: 0 0 4.5rem;
+      scroll-margin-top: 6rem;
+    }
+
+    .chapter-num {
+      margin: 0;
+      color: var(--signal);
+    }
+
+    .chapter h2 {
+      margin: 0.5rem 0 1.25rem;
+      font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+      font-weight: 700;
+      font-stretch: 115%;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .prose :global(p) {
+      margin: 0 0 1.1rem;
+      color: var(--ink-2);
+      font-size: 1.125rem;
+      line-height: 1.65;
+    }
+
+    .prose :global(mark.hl) {
+      padding: 0 0.15em;
+      background: var(--signal-soft);
+      color: var(--ink);
+    }
+
+    .prose :global(del) {
+      color: var(--ink-3);
+    }
+
+    .prose :global(mark.missing) {
+      padding: 0.1em 0.4em;
+      border: 1px dashed var(--ink-3);
+      border-radius: 4px;
+      background: none;
+      color: var(--ink-3);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.875rem;
+    }
+
+    /* Próximo case */
+    .case-next {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem 2rem;
+      margin-top: 2rem;
+      padding: 2.5rem;
+      border: 1px solid var(--line);
+      background: rgb(6 8 12 / 0.6);
+      backdrop-filter: blur(12px);
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color 0.4s, translate 0.4s var(--ease-out);
+    }
+
+    .case-next:hover {
+      border-color: var(--signal);
+      translate: 0 -4px;
+    }
+
+    .case-next .mono {
+      grid-column: 1;
+      color: var(--ink-3);
+    }
+
+    .case-next strong {
+      grid-column: 1;
+      font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+      font-stretch: 120%;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .next-lead {
+      grid-column: 1;
+      color: var(--ink-2);
+    }
+
+    .case-next svg {
+      grid-column: 2;
+      grid-row: 1 / 4;
+      align-self: center;
+      width: 2rem;
+      height: 2rem;
+      color: var(--signal);
+      transition: translate 0.4s var(--ease-out);
+    }
+
+    .case-next:hover svg {
+      translate: 0.4rem 0;
+    }
+
+    @media (max-width: 51.24rem) {
+      .case-hero {
+        min-height: auto;
+        padding-top: 9rem;
+      }
+      .orbit {
+        top: 6rem;
+        right: -20%;
+        width: 70vw;
+        translate: 0 0;
+        opacity: 0.45;
+      }
+      .case-body {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding-top: 3rem;
+      }
+      .case-toc {
+        position: static;
+      }
+      .case-next {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ring,
+      .core,
+      .sky i,
+      .live {
+        animation: none;
+      }
+    }
+  </style>
+
+  <script>
+    // Índice: acende o capítulo que está na tela e mostra quanto já foi lido.
+    const links = new Map([...document.querySelectorAll<HTMLAnchorElement>("[data-toc]")].map((a) => [a.dataset.toc!, a]));
+    const bar = document.querySelector<HTMLElement>("[data-read]");
+    const chapters = [...document.querySelectorAll<HTMLElement>("[data-chapter]")];
+    const update = () => {
+      const mid = innerHeight * 0.35;
+      let current = chapters[0]?.id;
+      for (const c of chapters) if (c.getBoundingClientRect().top < mid) current = c.id;
+      links.forEach((a, id) => a.classList.toggle("is-active", id === current));
+      const first = chapters[0]?.getBoundingClientRect().top ?? 0;
+      const last = chapters.at(-1)?.getBoundingClientRect().bottom ?? 1;
+      const p = Math.min(1, Math.max(0, (mid - first) / (last - first)));
+      bar?.style.setProperty("--p", p.toFixed(3));
+    };
+    addEventListener("scroll", update, { passive: true });
+    update();
+  </script>
+</Space>

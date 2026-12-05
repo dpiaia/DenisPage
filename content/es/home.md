@@ -25,7 +25,7 @@ Acorto distancias: entre quien diseña y quien usa, y entre quien diseña y quie
 <!-- Seção 2 · Mapa -->
 ## Por dónde pasé {#mapa}
 
-De Paulínia a América Latina. Toca un pin para ver la empresa, el cargo y el período.
+De Paulínia a América Latina. Toca una ciudad para ir hasta ella en el mapa, o una empresa para ver el cargo, el período y lo que hice.
 
 ---
 
@@ -60,8 +60,6 @@ Empecé observando restaurantes y terminé friendo hamburguesas y haciendo entre
 
 Cielo · Netshoes · Zattini · UniBR · Athletico Paranaense
 
-*y otras [__] empresas*
-
 ---
 
 <!-- Seção 5 · Sobre -->
@@ -75,7 +73,10 @@ Mi papel es hacer que este sistema funcione para todos: definir los estándares,
 
 ### Fuera del trabajo
 
-[__]
+Lejos de las pantallas, soy papá de una niña, apasionado por la aviación y siempre planeando el próximo viaje. El fútbol y la cultura geek completan la lista.
+
+- Mi playlist: [__]
+- Instagram: [__]
 
 ---
 
@@ -84,4 +85,4 @@ Mi papel es hacer que este sistema funcione para todos: definir los estándares,
 
 Para charlas, clases, comunidad o una buena conversación sobre diseño e IA.
 
-**denis@piaianet.com** · [LinkedIn](https://www.linkedin.com/in/denispiaia)
+**denis@piaianet.com** · [LinkedIn](https://www.linkedin.com/in/denispiaia) · [GitHub](https://github.com/dpiaia)

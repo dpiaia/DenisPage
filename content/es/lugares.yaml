@@ -31,12 +31,12 @@
       role: Head of Product Design
       period: ene 2017 – nov 2018
       about: Banco digital para empresas.
-      did: "[__]"
+      did: "Diseñé PJBank desde el comienzo: fui responsable del primer sitio web y de la primera aplicación del banco. Lideré el equipo que hizo las investigaciones y participé en la estrategia y el lanzamiento del producto, que nació con el nombre \"Conta de Recebimento\"."
     - company: Superlógica
       role: Diseñador, luego Head of Design
       period: nov 2009 – nov 2018
       about: Empresa de Campinas que desarrolla software de gestión para condominios, inmobiliarias y negocios por suscripción.
-      did: "[__]"
+      did: "Cuidé la marca y creé la nueva identidad visual de Superlógica, que la empresa usa hasta hoy. Como gestor, formé los equipos de front-end, diseño de producto y video, y participé en la estrategia y el crecimiento de la empresa."
 
 - id: osasco
   city: Osasco/SP
@@ -51,15 +51,11 @@
       period: oct 2022 – ago 2023
       about: La mayor plataforma de comercio electrónico de América Latina. Mercado Envios es su operación logística.
       did: Fui líder técnico de UX en el equipo de Mercado Envios LatAm. Orienté al equipo en buenas prácticas y herramientas, ayudé a los equipos a ganar eficiencia y colaboré en la creación del design system. También di clases de Figma y Design System en el Bootcamp de UX.
-    - company: iFood · Consumer
+    - company: iFood
       role: Product Designer
-      period: sep 2020 – oct 2022
+      period: nov 2018 – oct 2022
       about: La mayor plataforma de delivery de comida de Brasil.
-      did: Trabajé en el equipo de Consumer. También organicé el iFood Design Meetup.
-    - company: iFood · Restaurantes
-      role: Product Designer
-      period: nov 2018 – jun 2019
-      did: Diseñé experiencias para los restaurantes en el momento de mayor presión de la operación de delivery, con investigación, dinámicas con clientes y Design Sprints, conectando siempre a las demás áreas de la empresa.
+      did: Empecé en el equipo de Restaurantes, diseñando experiencias para los socios en el momento de mayor presión de la operación de delivery, con investigación, dinámicas con clientes y Design Sprints. Después trabajé en el equipo de Consumer y organicé el iFood Design Meetup.
 
 - id: jaragua
   city: Jaraguá do Sul/SC

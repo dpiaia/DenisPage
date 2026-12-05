@@ -31,12 +31,12 @@
       role: Head of Product Design
       period: jan 2017 – nov 2018
       about: Banco digital para empresas.
-      did: "[__]"
+      did: "Desenhei o PJBank desde o começo: fui responsável pelo primeiro site e pelo primeiro aplicativo do banco. Liderei o time que conduziu as pesquisas, participei da estratégia e do lançamento do produto, que nasceu com o nome \"Conta de Recebimento\"."
     - company: Superlógica
       role: Designer, depois Head of Design
       period: nov 2009 – nov 2018
       about: Empresa de Campinas que faz software de gestão para condomínios, imobiliárias e negócios por assinatura.
-      did: "[__]"
+      did: "Cuidei da marca e criei o novo visual da Superlógica, que a empresa usa até hoje. Como gestor, montei os times de front-end, design de produto e vídeo, e participei da estratégia e do crescimento da empresa."
 
 - id: osasco
   city: Osasco/SP
@@ -51,15 +51,11 @@
       period: out 2022 – ago 2023
       about: Maior plataforma de comércio eletrônico da América Latina. O Mercado Envios é a sua operação de logística.
       did: Fui líder técnico de UX no time de Mercado Envios LatAm. Orientei a equipe em boas práticas e ferramentas, ajudei os times a ganhar eficiência e colaborei na criação do design system. Também dei aulas de Figma e Design System no Bootcamp de UX.
-    - company: iFood · Consumer
+    - company: iFood
       role: Product Designer
-      period: set 2020 – out 2022
+      period: nov 2018 – out 2022
       about: Maior plataforma de delivery de comida do Brasil.
-      did: Atuei no time de Consumer. Também organizei o iFood Design Meetup.
-    - company: iFood · Restaurantes
-      role: Product Designer
-      period: nov 2018 – jun 2019
-      did: Criei experiências para os restaurantes no momento mais quente da operação de delivery, com pesquisas, dinâmicas com clientes e Design Sprints, sempre conectando as outras áreas da empresa.
+      did: Comecei no time de Restaurantes, criando experiências para os parceiros no momento mais quente da operação de delivery, com pesquisas, dinâmicas com clientes e Design Sprints. Depois atuei no time de Consumer e organizei o iFood Design Meetup.
 
 - id: jaragua
   city: Jaraguá do Sul/SC

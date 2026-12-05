@@ -58,6 +58,20 @@ const labelOffset: Record<string, [number, number]> = {
   bogota: [-56, -40],
   cdmx: [52, -44],
 };
+// Cada passagem (empresa) vira um item clicável da lista e um cartão de detalhes.
+const inline = async (v?: string) => (v ? await renderInline(v) : "");
+const jobs = await Promise.all(
+  places.flatMap((p) =>
+    p.home
+      ? []
+      : p.stints.map(async (s, j) => ({
+          key: `${p.id}-${j}`,
+          place: p,
+          stint: { company: await inline(s.company), role: await inline(s.role), period: s.period, about: await inline(s.about), did: await inline(s.did) },
+        })),
+  ),
+);
+const jobByKey = new Map(jobs.map((j) => [j.key, j]));
 const fmt = (v: number, pos: string, neg: string) => `${Math.abs(v).toFixed(2)}° ${v >= 0 ? pos : neg}`;
 const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · ${fmt(p.lng, ui.compassE, ui.compassW)}`;
 
@@ -110,12 +124,28 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
         <ul class="place-list" aria-label={ui.placesList}>
           {
             places.map((p, i) => (
-              <li>
-                <button type="button" data-open={p.id}>
+              <li class="place-row">
+                <button type="button" class="city-btn" data-focus={p.id} aria-label={`${p.city}: ${ui.showOnMap}`}>
                   <span class="idx mono">{String(i + 1).padStart(2, "0")}</span>
-                  <span class="who">{p.home ? ui.homeBase : p.label}</span>
-                  <span class="where mono"><Flag code={p.countryCode} /><span class="city-name">{p.city}</span></span>
+                  <span class="where"><Flag code={p.countryCode} /><span class="city-name">{p.city}</span></span>
+                  {p.home && <span class="home-chip mono">{ui.homeBase}</span>}
+                  <svg class="target" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <circle cx="8" cy="8" r="5" /><path d="M8 1v3M8 12v3M1 8h3M12 8h3" />
+                  </svg>
                 </button>
+                {!p.home && (
+                  <ul class="jobs">
+                    {p.stints.map((s, j) => (
+                      <li>
+                        <button type="button" class="job-btn" data-job={`${p.id}-${j}`} data-place={p.id}>
+                          <span class="co" set:html={jobByKey.get(`${p.id}-${j}`)?.stint.company} />
+                          {s.period && <span class="per mono">{s.period}</span>}
+                          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))
           }
@@ -179,7 +209,7 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
             class:list={["pin", { "is-home": p.home }]}
             data-pin={p.id}
             data-side={lx < 0 ? "left" : "right"}
-            data-open={p.id}
+            data-focus={p.id}
             tabindex="-1"
             aria-hidden="true"
             style={`--d:${i * 0.35}s`}
@@ -196,43 +226,36 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
     }
   </div>
 
-  <!-- Conteúdo de cada lugar: um <template> copiado para o painel ao abrir. -->
+  <!-- Conteúdo de cada empresa: um <template> copiado para o painel ao abrir. -->
   {
-    places.map((p) => (
-      <template data-place={p.id}>
+    jobs.map(({ key, place: p, stint: s }) => (
+      <template data-job-tpl={key}>
         <div class="glass-head">
-          <p class="mono country"><Flag code={p.countryCode} />{p.country}</p>
-          <h2 tabindex="-1" data-detail-title>{p.city}</h2>
+          <p class="mono country"><Flag code={p.countryCode} />{p.city} · {p.country}</p>
+          <h2 tabindex="-1" data-detail-title set:html={s.company} />
         </div>
-        <ul class="stints">
-          {p.stints.map(async (s) => (
-            <li class="stint">
-              <h3 set:html={await renderInline(s.company)} />
-              <dl class="mono-dl">
-                <dt class="mono">{ui.role}</dt>
-                <dd set:html={await renderInline(s.role)} />
-                {s.period && (
-                  <>
-                    <dt class="mono">{ui.period}</dt>
-                    <dd set:html={await renderInline(s.period)} />
-                  </>
-                )}
-                {s.about && (
-                  <>
-                    <dt class="mono">{ui.about}</dt>
-                    <dd set:html={await renderInline(s.about)} />
-                  </>
-                )}
-                {s.did && (
-                  <>
-                    <dt class="mono">{ui.did}</dt>
-                    <dd set:html={await renderInline(s.did)} />
-                  </>
-                )}
-              </dl>
-            </li>
-          ))}
-        </ul>
+        <dl class="mono-dl">
+          <dt class="mono">{ui.role}</dt>
+          <dd set:html={s.role} />
+          {s.period && (
+            <>
+              <dt class="mono">{ui.period}</dt>
+              <dd>{s.period}</dd>
+            </>
+          )}
+          {s.about && (
+            <>
+              <dt class="mono">{ui.about}</dt>
+              <dd set:html={s.about} />
+            </>
+          )}
+          {s.did && (
+            <>
+              <dt class="mono">{ui.did}</dt>
+              <dd set:html={s.did} />
+            </>
+          )}
+        </dl>
         <p class="coords mono">{coords(p)}</p>
       </template>
     ))
@@ -277,29 +300,52 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
     })();
 
     const recenterBtn = document.querySelector<HTMLButtonElement>("[data-recenter]");
-    const order = data.places.map((p: { id: string }) => p.id) as string[];
+    const order = [...document.querySelectorAll<HTMLTemplateElement>("template[data-job-tpl]")].map((t) => t.dataset.jobTpl!);
     const listView = document.querySelector<HTMLElement>("[data-panel-list]")!;
     const detailView = document.querySelector<HTMLElement>("[data-panel-detail]")!;
     const detailBody = document.querySelector<HTMLElement>("[data-detail-body]")!;
     const stepCount = document.querySelector<HTMLElement>("[data-step-count]")!;
     const panel = document.querySelector<HTMLElement>("[data-panel]")!;
     let globeApi: ReturnType<typeof startGlobe> | null = null;
-    let selected: string | null = null;
+    let place: string | null = null; // cidade em foco no mapa
+    let job: string | null = null; // empresa aberta no painel
     let opener: HTMLElement | null = null;
 
-    const markSelected = (id: string | null) =>
-      document.querySelectorAll<HTMLElement>("[data-open]").forEach((el) => el.classList.toggle("is-selected", el.dataset.open === id));
+    const placeOf = (key: string) => key.slice(0, key.lastIndexOf("-"));
+    const mark = () => {
+      document.querySelectorAll<HTMLElement>("[data-focus]").forEach((el) => el.classList.toggle("is-selected", el.dataset.focus === place));
+      document.querySelectorAll<HTMLElement>("[data-job]").forEach((el) => el.classList.toggle("is-selected", el.dataset.job === job));
+    };
+    const showRecenter = (v: boolean) => {
+      if (recenterBtn && recenterBtn.hidden === v) recenterBtn.hidden = !v;
+    };
 
-    /** Leva o mapa até o lugar e mostra os detalhes no painel (no lugar da lista). */
-    const openPlace = (id: string, from?: HTMLElement) => {
-      const tpl = document.querySelector<HTMLTemplateElement>(`template[data-place="${id}"]`);
-      if (!tpl) return;
-      selected = id;
-      if (from && !detailView.contains(from)) opener = from;
+    /** Leva o mapa até a cidade (gira, afasta e aproxima). */
+    const focusPlace = (id: string) => {
+      place = id;
       globeApi?.focusOn(id);
-      markSelected(id);
+      mark();
+    };
+
+    /** Mostra a lista de novo, sem mexer no mapa. */
+    const showList = () => {
+      job = null;
+      detailView.hidden = true;
+      listView.hidden = false;
+      panel.classList.remove("is-detail");
+      mark();
+    };
+
+    /** Abre o cartão da empresa no painel e leva o mapa até a cidade dela. */
+    const openJob = (key: string, from?: HTMLElement) => {
+      const tpl = document.querySelector<HTMLTemplateElement>(`template[data-job-tpl="${key}"]`);
+      if (!tpl) return;
+      if (from && !detailView.contains(from)) opener = from;
+      job = key;
+      if (place !== placeOf(key)) focusPlace(placeOf(key));
+      mark();
       detailBody.replaceChildren(tpl.content.cloneNode(true));
-      stepCount.textContent = `${String(order.indexOf(id) + 1).padStart(2, "0")} / ${String(order.length).padStart(2, "0")}`;
+      stepCount.textContent = `${String(order.indexOf(key) + 1).padStart(2, "0")} / ${String(order.length).padStart(2, "0")}`;
       listView.hidden = true;
       detailView.hidden = false;
       panel.classList.add("is-detail");
@@ -308,15 +354,12 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
     };
 
     /** Volta para a lista e para o quadro com todos os lugares. */
-    const closePlace = () => {
-      if (!selected) return;
-      selected = null;
+    const showAll = () => {
+      const wasJob = job;
+      place = null;
+      showList();
       globeApi?.recenter();
-      markSelected(null);
-      detailView.hidden = true;
-      listView.hidden = false;
-      panel.classList.remove("is-detail");
-      (opener && document.contains(opener) && !opener.closest(".pins") ? opener : listView.querySelector<HTMLElement>("[data-open]"))?.focus({ preventScroll: true });
+      if (wasJob) (opener && document.contains(opener) ? opener : listView.querySelector<HTMLElement>("[data-focus]"))?.focus({ preventScroll: true });
     };
 
     if (hasWebGL) {
@@ -326,31 +369,37 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
         sections: { hero, map },
         pins,
         ...data,
-        onMapMoved: (moved) => {
-          const show = moved && !selected;
-          if (recenterBtn && recenterBtn.hidden === show) recenterBtn.hidden = !show;
-        },
+        onMapMoved: (moved) => showRecenter(moved && !job),
         onReadout: (lat, lng) => {
           if (latEl) latEl.textContent = fmt(lat, "N", "S");
           if (lngEl) lngEl.textContent = fmt(lng, data.compass[0], data.compass[1]);
         },
       });
-      recenterBtn?.addEventListener("click", () => globeApi?.recenter());
     }
 
     document.addEventListener("click", (e) => {
       const target = e.target as Element;
-      const btn = target.closest<HTMLElement>("[data-open]");
-      if (btn) return openPlace(btn.dataset.open!, btn);
-      if (target.closest("[data-back]")) return closePlace();
-      const step = target.closest<HTMLElement>("[data-step-place]");
-      if (step && selected) {
-        const i = (order.indexOf(selected) + Number(step.dataset.stepPlace) + order.length) % order.length;
-        openPlace(order[i]);
+      if (target.closest("[data-recenter]")) return showAll();
+      const jobBtn = target.closest<HTMLElement>("[data-job]");
+      if (jobBtn) return openJob(jobBtn.dataset.job!, jobBtn);
+      const cityBtn = target.closest<HTMLElement>("[data-focus]");
+      if (cityBtn) {
+        const id = cityBtn.dataset.focus!;
+        // Pelo pin: volta para a lista e destaca a cidade nela.
+        if (cityBtn.closest(".pins")) {
+          if (job) showList();
+          listView.querySelector<HTMLElement>(`.place-row [data-focus="${id}"]`)?.closest("li")?.scrollIntoView({ block: "nearest" });
+        }
+        return focusPlace(id);
       }
+      if (target.closest("[data-back]")) return showAll();
+      const step = target.closest<HTMLElement>("[data-step-place]");
+      if (step && job) openJob(order[(order.indexOf(job) + Number(step.dataset.stepPlace) + order.length) % order.length]);
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && selected && !document.querySelector("dialog[open]")) closePlace();
+      if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
+      if (job) showAll();
+      else if (place) showAll();
     });
     panel.addEventListener("pointermove", (e) => {
       const r = panel.getBoundingClientRect();
@@ -358,15 +407,16 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
       panel.style.setProperty("--my", `${e.clientY - r.top}px`);
     });
 
-    // Lista ↔ pin: passar o mouse acende os dois.
-    document.querySelectorAll<HTMLElement>(".place-list [data-open]").forEach((btn) => {
-      const pin = pins.get(btn.dataset.open!);
+    // Cidade na lista ↔ pin: passar o mouse acende os dois.
+    document.querySelectorAll<HTMLElement>(".place-row").forEach((row) => {
+      const id = row.querySelector<HTMLElement>("[data-focus]")!.dataset.focus!;
+      const pin = pins.get(id);
       const on = (v: boolean) => {
-        btn.classList.toggle("is-hot", v);
+        row.classList.toggle("is-hot", v);
         pin?.classList.toggle("is-hot", v);
       };
-      btn.addEventListener("pointerenter", () => on(true));
-      btn.addEventListener("pointerleave", () => on(false));
+      row.addEventListener("pointerenter", () => on(true));
+      row.addEventListener("pointerleave", () => on(false));
       pin?.addEventListener("pointerenter", () => on(true));
       pin?.addEventListener("pointerleave", () => on(false));
     });

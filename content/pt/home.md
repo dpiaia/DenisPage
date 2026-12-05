@@ -26,7 +26,7 @@ Diminuo distâncias: entre quem desenha e quem usa, e entre quem desenha e quem 
 <!-- Seção 2 · Mapa -->
 ## Por onde passei {#mapa}
 
-De Paulínia para a América Latina. Toque em um pin para ver empresa, cargo e período.
+De Paulínia para a América Latina. Toque numa cidade para ir até ela no mapa, ou numa empresa para ver cargo, período e o que fiz.
 
 ---
 
@@ -61,8 +61,6 @@ Comecei observando restaurantes e terminei fritando hambúrguer e fazendo entreg
 
 Cielo · Netshoes · Zattini · UniBR · Athletico Paranaense
 
-*e outras [__] empresas*
-
 ---
 
 <!-- Seção 5 · Sobre -->
@@ -76,7 +74,10 @@ Meu papel é fazer esse sistema funcionar para todo mundo: definir os padrões, 
 
 ### Fora do trabalho
 
-[__]
+Fora das telas, sou pai de menina, apaixonado por aviação e estou sempre planejando a próxima viagem. Futebol e cultura geek completam a lista.
+
+- Minha playlist: [__]
+- Instagram: [__]
 
 ---
 
@@ -85,7 +86,7 @@ Meu papel é fazer esse sistema funcionar para todo mundo: definir os padrões, 
 
 Para palestras, aulas, comunidade ou uma boa conversa sobre design e IA.
 
-**denis@piaianet.com** · [LinkedIn](https://www.linkedin.com/in/denispiaia)
+**denis@piaianet.com** · [LinkedIn](https://www.linkedin.com/in/denispiaia) · [GitHub](https://github.com/dpiaia)
 
 ---
 

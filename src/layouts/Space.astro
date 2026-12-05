@@ -18,6 +18,7 @@ const head = Astro.props;
 const lang = head.lang as Lang;
 const ui = await getUi(lang);
 const { name } = await getIdentity(lang);
+const onHome = head.path === "/";
 const nav = [
   ["#mapa", ui.navMap],
   ["#cases", ui.navCases],
@@ -49,7 +50,7 @@ const others = await Promise.all(
       </a>
       <nav aria-label={ui.navLabel}>
         <ul>
-          {nav.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+          {nav.map(([href, label]) => <li><a href={onHome ? href : `${langPrefix(lang)}/${href}`}>{label}</a></li>)}
         </ul>
       </nav>
       {

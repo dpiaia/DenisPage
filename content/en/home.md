@@ -25,7 +25,7 @@ I close gaps: between the people who design and the people who use, and between 
 <!-- Seção 2 · Mapa -->
 ## Where I've been {#mapa}
 
-From Paulínia to Latin America. Tap a pin to see the company, role and period.
+From Paulínia to Latin America. Tap a city to fly to it on the map, or a company to see the role, period and what I did.
 
 ---
 
@@ -60,8 +60,6 @@ I started by observing restaurants and ended up frying burgers and making delive
 
 Cielo · Netshoes · Zattini · UniBR · Athletico Paranaense
 
-*and [__] other companies*
-
 ---
 
 <!-- Seção 5 · Sobre -->
@@ -75,7 +73,10 @@ My job is to make this system work for everyone: setting the standards, training
 
 ### Outside work
 
-[__]
+Away from screens, I'm a girl dad, passionate about aviation and always planning the next trip. Football and geek culture round out the list.
+
+- My playlist: [__]
+- Instagram: [__]
 
 ---
 
@@ -84,4 +85,4 @@ My job is to make this system work for everyone: setting the standards, training
 
 For talks, classes, community or a good conversation about design and AI.
 
-**denis@piaianet.com** · [LinkedIn](https://www.linkedin.com/in/denispiaia)
+**denis@piaianet.com** · [LinkedIn](https://www.linkedin.com/in/denispiaia) · [GitHub](https://github.com/dpiaia)
