@@ -26,7 +26,7 @@ Diminuo distâncias: entre quem desenha e quem usa, e entre quem desenha e quem 
 <!-- Seção 2 · Mapa -->
 ## Por onde passei {#mapa}
 
-De Paulínia para a América Latina. Toque numa cidade para ir até ela no mapa, ou numa empresa para ver cargo, período e o que fiz.
+De Paulínia para a América Latina. Toque numa empresa para ver cargo, período e o que fiz.
 
 ---
 
@@ -76,7 +76,7 @@ Meu papel é fazer esse sistema funcionar para todo mundo: definir os padrões, 
 
 Fora das telas, sou pai de menina, apaixonado por aviação e estou sempre planejando a próxima viagem. Futebol e cultura geek completam a lista.
 
-- Minha playlist: [__]
+- Minha playlist: [YouTube Music](https://music.youtube.com/playlist?list=PLOBZA8JNVpBk)
 - Instagram: [@denispiaia](https://www.instagram.com/denispiaia/)
 
 ---

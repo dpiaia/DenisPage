@@ -25,7 +25,7 @@ Acorto distancias: entre quien diseña y quien usa, y entre quien diseña y quie
 <!-- Seção 2 · Mapa -->
 ## Por dónde pasé {#mapa}
 
-De Paulínia a América Latina. Toca una ciudad para ir hasta ella en el mapa, o una empresa para ver el cargo, el período y lo que hice.
+De Paulínia a América Latina. Toca una empresa para ver el cargo, el período y lo que hice.
 
 ---
 
@@ -75,7 +75,7 @@ Mi papel es hacer que este sistema funcione para todos: definir los estándares,
 
 Lejos de las pantallas, soy papá de una niña, apasionado por la aviación y siempre planeando el próximo viaje. El fútbol y la cultura geek completan la lista.
 
-- Mi playlist: [__]
+- Mi playlist: [YouTube Music](https://music.youtube.com/playlist?list=PLOBZA8JNVpBk)
 - Instagram: [@denispiaia](https://www.instagram.com/denispiaia/)
 
 ---

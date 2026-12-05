@@ -64,11 +64,14 @@ const jobs = await Promise.all(
   places.flatMap((p) =>
     p.home
       ? []
-      : p.stints.map(async (s, j) => ({
-          key: `${p.id}-${j}`,
-          place: p,
-          stint: { company: await inline(s.company), role: await inline(s.role), period: s.period, about: await inline(s.about), did: await inline(s.did) },
-        })),
+      : p.stints
+          .map(async (s, j) => ({
+            key: `${p.id}-${j}`,
+            place: p,
+            stint: { company: await inline(s.company), role: await inline(s.role), period: s.period, about: await inline(s.about), did: await inline(s.did) },
+          }))
+          // O YAML lista da mais recente para a mais antiga; na lista elas aparecem em ordem de chegada.
+          .reverse(),
   ),
 );
 const jobByKey = new Map(jobs.map((j) => [j.key, j]));
@@ -124,28 +127,23 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
         <ul class="place-list" aria-label={ui.placesList}>
           {
             places.map((p, i) => (
-              <li class="place-row">
-                <button type="button" class="city-btn" data-focus={p.id} aria-label={`${p.city}: ${ui.showOnMap}`}>
-                  <span class="idx mono">{String(i + 1).padStart(2, "0")}</span>
-                  <span class="where"><Flag code={p.countryCode} /><span class="city-name">{p.city}</span></span>
-                  {p.home && <span class="home-chip mono">{ui.homeBase}</span>}
-                  <svg class="target" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-                    <circle cx="8" cy="8" r="5" /><path d="M8 1v3M8 12v3M1 8h3M12 8h3" />
-                  </svg>
-                </button>
-                {!p.home && (
-                  <ul class="jobs">
-                    {p.stints.map((s, j) => (
-                      <li>
-                        <button type="button" class="job-btn" data-job={`${p.id}-${j}`} data-place={p.id}>
-                          <span class="co" set:html={jobByKey.get(`${p.id}-${j}`)?.stint.company} />
-                          {s.period && <span class="per mono">{s.period}</span>}
-                          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+              <li class="place-row" data-row={p.id}>
+                <span class="idx mono">{String(i + 1).padStart(2, "0")}</span>
+                <span class="who">
+                  {p.home ? (
+                    <span class="home-label">{ui.homeBase}</span>
+                  ) : (
+                    jobs
+                      .filter((j) => j.place.id === p.id)
+                      .map((j, k) => (
+                        <>
+                          {k > 0 && <span class="sep" aria-hidden="true">·</span>}
+                          <button type="button" class="job-btn" data-job={j.key} set:html={j.stint.company} />
+                        </>
+                      ))
+                  )}
+                </span>
+                <span class="where mono"><Flag code={p.countryCode} /><span class="city-name">{p.city}</span></span>
               </li>
             ))
           }
@@ -314,6 +312,7 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
     const placeOf = (key: string) => key.slice(0, key.lastIndexOf("-"));
     const mark = () => {
       document.querySelectorAll<HTMLElement>("[data-focus]").forEach((el) => el.classList.toggle("is-selected", el.dataset.focus === place));
+      document.querySelectorAll<HTMLElement>("[data-row]").forEach((el) => el.classList.toggle("is-selected", el.dataset.row === place));
       document.querySelectorAll<HTMLElement>("[data-job]").forEach((el) => el.classList.toggle("is-selected", el.dataset.job === job));
     };
     const showRecenter = (v: boolean) => {
@@ -359,7 +358,7 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
       place = null;
       showList();
       globeApi?.recenter();
-      if (wasJob) (opener && document.contains(opener) ? opener : listView.querySelector<HTMLElement>("[data-focus]"))?.focus({ preventScroll: true });
+      if (wasJob) (opener && document.contains(opener) ? opener : listView.querySelector<HTMLElement>("[data-job]"))?.focus({ preventScroll: true });
     };
 
     if (hasWebGL) {
@@ -388,7 +387,7 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
         // Pelo pin: volta para a lista e destaca a cidade nela.
         if (cityBtn.closest(".pins")) {
           if (job) showList();
-          listView.querySelector<HTMLElement>(`.place-row [data-focus="${id}"]`)?.closest("li")?.scrollIntoView({ block: "nearest" });
+          listView.querySelector<HTMLElement>(`[data-row="${id}"]`)?.scrollIntoView({ block: "nearest" });
         }
         return focusPlace(id);
       }
@@ -407,9 +406,9 @@ const coords = (p: { lat: number; lng: number }) => `${fmt(p.lat, "N", "S")} · 
       panel.style.setProperty("--my", `${e.clientY - r.top}px`);
     });
 
-    // Cidade na lista ↔ pin: passar o mouse acende os dois.
-    document.querySelectorAll<HTMLElement>(".place-row").forEach((row) => {
-      const id = row.querySelector<HTMLElement>("[data-focus]")!.dataset.focus!;
+    // Linha da lista ↔ pin: passar o mouse acende os dois.
+    document.querySelectorAll<HTMLElement>("[data-row]").forEach((row) => {
+      const id = row.dataset.row!;
       const pin = pins.get(id);
       const on = (v: boolean) => {
         row.classList.toggle("is-hot", v);

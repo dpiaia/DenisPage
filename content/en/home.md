@@ -25,7 +25,7 @@ I close gaps: between the people who design and the people who use, and between 
 <!-- Seção 2 · Mapa -->
 ## Where I've been {#mapa}
 
-From Paulínia to Latin America. Tap a city to fly to it on the map, or a company to see the role, period and what I did.
+From Paulínia to Latin America. Tap a company to see the role, period and what I did.
 
 ---
 
@@ -75,7 +75,7 @@ My job is to make this system work for everyone: setting the standards, training
 
 Away from screens, I'm a girl dad, passionate about aviation and always planning the next trip. Football and geek culture round out the list.
 
-- My playlist: [__]
+- My playlist: [YouTube Music](https://music.youtube.com/playlist?list=PLOBZA8JNVpBk)
 - Instagram: [@denispiaia](https://www.instagram.com/denispiaia/)
 
 ---

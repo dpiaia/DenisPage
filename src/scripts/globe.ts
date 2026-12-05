@@ -173,6 +173,7 @@ export interface GlobeOptions {
 
 export function startGlobe(o: GlobeOptions) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const narrow = matchMedia("(max-width: 51.24rem)");
 
   const renderer = new THREE.WebGLRenderer({ canvas: o.canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
   renderer.setClearColor(0x000000, 1);
@@ -265,6 +266,8 @@ export function startGlobe(o: GlobeOptions) {
   /** Qual giro a área controla agora (null quando a Terra não está em cena para ela). */
   const spinFor = (area: HTMLElement): Spin | null => {
     if (area === o.dragArea) return heroWeight() >= 0.5 ? free : null;
+    // No celular o mapa é só fundo: ele se mexe quando a pessoa toca numa empresa, não no arrasto.
+    if (narrow.matches) return null;
     return mapActive() ? look : null;
   };
 
