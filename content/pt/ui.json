@@ -63,5 +63,7 @@
   "statusBuilding": "Em construção",
   "statusSoon": "Na prancheta",
   "builderCase": "Ler o case",
+  "builderPrev": "Projeto anterior",
+  "builderNext": "Próximo projeto",
   "builderBack": "Todos os projetos"
 }

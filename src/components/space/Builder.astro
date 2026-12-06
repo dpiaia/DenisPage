@@ -1,6 +1,7 @@
 ---
 /**
- * Seção 11 · Builder — projetos que o Denis construiu com IA, numa grade de "módulos".
+ * Seção 11 · Builder — projetos que o Denis construiu com IA, lado a lado num carrossel
+ * igual ao dos Cases (comportamento em src/scripts/carousel.ts).
  * Cada cartão tem uma tela de mentira (barra de janela com o endereço e um monograma),
  * a luz de status, o nome, a frase, o texto, as ferramentas e o link.
  *
@@ -71,17 +72,29 @@ const projects = blocks.map((block) => {
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
-<section class="builder" id="builder" aria-labelledby="builder-title">
-  <div class="builder-head reveal-up">
+<section class="builder" id="builder" aria-labelledby="builder-title" data-builder>
+  <div class="builder-stage">
+  <div class="builder-head">
     <p class="mono kicker-signal">{ui.builderKicker} · {pad(projects.length)}</p>
     <h2 id="builder-title">{title}</h2>
+    <div class="builder-nav">
+      <button type="button" class="nav-btn" data-step="-1" aria-label={ui.builderPrev}>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3 5 8l5 5" /></svg>
+      </button>
+      <p class="mono counter" aria-hidden="true"><span data-current>01</span> / {pad(projects.length)}</p>
+      <button type="button" class="nav-btn" data-step="1" aria-label={ui.builderNext}>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 5 5-5 5" /></svg>
+      </button>
+    </div>
     {intro && <p class="builder-intro" set:html={await renderInline(intro)} />}
+    <div class="progress" aria-hidden="true"><span data-progress></span></div>
   </div>
 
-  <ul class="modules">
+  <ol class="modules" data-track>
     {
       projects.map(async (p, i) => (
-        <li class:list={["module reveal-up", p.status && `is-${p.status}`]} style={`--d:${i * 0.08}s`}>
+        <li class:list={["slot", p.status && `is-${p.status}`]} data-item>
+          <article class="module" data-tilt>
           <div class="screen" aria-hidden="true">
             <div class="chrome">
               <i /><i /><i />
@@ -136,21 +149,93 @@ const pad = (n: number) => String(n).padStart(2, "0");
             )}
             {!p.link && !p.caseHref && <p class="mono module-tools"><mark class="missing">[__]</mark></p>}
           </div>
+          </article>
         </li>
       ))
     }
-  </ul>
+  </ol>
+  </div>
 </section>
 
 <style>
   .builder {
     position: relative;
     z-index: 2;
-    padding: 6rem var(--gutter) 5rem;
+  }
+
+  .builder-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding: 6rem 0 4rem;
+    overflow: hidden;
+  }
+
+  .builder-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 0.5rem 2rem;
+    padding-inline: var(--gutter);
+  }
+
+  .builder-head .kicker-signal,
+  .builder-intro,
+  .progress {
+    grid-column: 1 / -1;
+  }
+
+  .builder-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .counter {
+    margin: 0;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nav-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.3s, background-color 0.3s;
+  }
+
+  .nav-btn:hover {
+    border-color: var(--signal);
+    background: var(--signal-soft);
+  }
+
+  .nav-btn svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .progress {
+    height: 1px;
+    margin-top: 1rem;
+    background: var(--line);
+  }
+
+  .progress span {
+    display: block;
+    height: 100%;
+    background: var(--signal);
+    transform-origin: left;
+    transform: scaleX(var(--p, 0));
   }
 
   .builder-head h2 {
-    margin: 0.5rem 0 0;
+    margin: 0;
     font-size: clamp(2.5rem, 7vw, 5.5rem);
     font-weight: 800;
     font-stretch: 125%;
@@ -161,42 +246,82 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
   .builder-intro {
     max-width: 38ch;
-    margin: 1.25rem 0 0;
+    margin: 0.75rem 0 0;
     color: var(--ink-2);
     font-size: clamp(1.125rem, 1.8vw, 1.375rem);
     line-height: 1.4;
   }
 
+  /* Faixa dos projetos, igual à dos Cases */
   .modules {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-    margin: 3rem 0 0;
-    padding: 0;
+    display: flex;
+    align-items: stretch;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    margin: 0;
+    padding: 0 var(--gutter);
     list-style: none;
+    perspective: 1600px;
   }
+
+  .slot {
+    --c: var(--ink-3);
+    --ry: 0deg;
+    --tz: 0px;
+    --fade: 1;
+    display: flex;
+    flex: none;
+    width: min(34rem, 82vw);
+  }
+
+  .slot.is-live { --c: #4ade80; }
+  .slot.is-prototype { --c: var(--ice); }
+  .slot.is-building { --c: var(--signal); }
+  .slot.is-soon { --c: #c8a2ff; }
 
   .module {
-    --c: var(--ink-3);
     display: flex;
+    flex: 1;
     flex-direction: column;
     border: 1px solid var(--line);
-    background: rgb(6 8 12 / 0.6);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    transition: border-color 0.4s, translate 0.4s var(--ease-out);
-    transition-delay: var(--d);
+    background: rgb(6 8 12 / 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: rotateY(var(--ry)) translateZ(var(--tz)) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+    opacity: var(--fade);
+    transition: border-color 0.4s;
+    will-change: transform;
   }
-
-  .module.is-live { --c: #4ade80; }
-  .module.is-prototype { --c: var(--ice); }
-  .module.is-building { --c: var(--signal); }
-  .module.is-soon { --c: #c8a2ff; }
 
   .module:hover {
     border-color: color-mix(in srgb, var(--c) 60%, transparent);
-    translate: 0 -4px;
-    transition-delay: 0s;
+  }
+
+  /* Modo preso (tela larga): a seção ganha altura e o palco fica fixo. */
+  .builder.is-pinned .builder-stage {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    align-content: center;
+  }
+
+  .builder.is-pinned .modules {
+    will-change: transform;
+  }
+
+  /* Modo faixa (celular / reduzir movimento) */
+  .builder:not(.is-pinned) .modules {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 1rem;
+  }
+
+  .builder:not(.is-pinned) .modules::-webkit-scrollbar {
+    display: none;
+  }
+
+  .builder:not(.is-pinned) .slot {
+    scroll-snap-align: center;
   }
 
   /* Tela de mentira */
@@ -411,10 +536,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   }
 
   @media (max-width: 51.24rem) {
-    .builder {
-      padding-block: 4rem 3rem;
-    }
-    .modules {
+    .builder-head {
       grid-template-columns: 1fr;
     }
   }
@@ -423,10 +545,14 @@ const pad = (n: number) => String(n).padStart(2, "0");
     .light {
       animation: none !important;
     }
-    .module,
     .monogram,
     .canvas img {
       transition: none;
     }
   }
 </style>
+
+<script>
+  import { initCarousel } from "../../scripts/carousel";
+  initCarousel(document.querySelector<HTMLElement>("[data-builder]"));
+</script>
