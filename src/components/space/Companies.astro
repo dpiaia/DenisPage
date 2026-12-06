@@ -8,6 +8,8 @@
  * Logos: um arquivo em src/assets/logos/<nome-em-minúsculas-com-hífen>.svg (ou .png) entra no
  * lugar do nome, sempre em branco (monocromático). Sem arquivo, aparece o nome.
  */
+import fs from "node:fs";
+import path from "node:path";
 import { renderInline, stripMarkers } from "../../lib/markdown";
 
 interface Props {
@@ -31,7 +33,20 @@ const logoFiles = import.meta.glob<string>("/src/assets/logos/*.{svg,png,webp}",
   import: "default",
 });
 const logoFor = (name: string) =>
-  Object.entries(logoFiles).find(([path]) => path.split("/").pop()!.replace(/\.\w+$/, "") === slug(name))?.[1];
+  Object.entries(logoFiles).find(([file]) => file.split("/").pop()!.replace(/\.\w+$/, "") === slug(name));
+
+// Proporção (largura ÷ altura) do arquivo: SVG pelo viewBox, PNG pelo cabeçalho.
+// Serve para dar a todos os logos a mesma área, e não a mesma altura.
+const ratioOf = (file: string) => {
+  const buf = fs.readFileSync(path.join(process.cwd(), file));
+  if (file.endsWith(".png")) return buf.readUInt32BE(16) / buf.readUInt32BE(20);
+  const tag = buf.toString("utf8").match(/<svg\b[^>]*>/s)?.[0] ?? "";
+  const vb = tag.match(/\sviewBox="([^"]*)"/)?.[1]?.trim().split(/[\s,]+/).map(Number);
+  if (vb?.length === 4 && vb[3]) return vb[2] / vb[3];
+  const w = parseFloat(tag.match(/\swidth="([^"]*)"/)?.[1] ?? "");
+  const h = parseFloat(tag.match(/\sheight="([^"]*)"/)?.[1] ?? "");
+  return w && h ? w / h : 3;
+};
 
 const [workedPart, projectsPart = ""] = markdown.split(/^###\s+/m);
 const workedTitle = stripMarkers(workedPart.match(/^##\s+(.+?)(\s*\{#.+\})?$/m)?.[1] ?? "");
@@ -79,9 +94,19 @@ const rows = [
             <ul class="belt-set" aria-hidden={copy ? "true" : undefined} role={copy ? undefined : "list"}>
               {row.items.map((c) => {
                 const logo = logoFor(c.name);
+                const r = logo ? ratioOf(logo[0]) : 0;
                 return (
                   <li class="tile">
-                    {logo ? <img src={logo} alt={copy ? "" : c.name} loading="lazy" /> : <span class="word">{c.name}</span>}
+                    {logo ? (
+                      <img
+                        src={logo[1]}
+                        alt={copy ? "" : c.name}
+                        loading="lazy"
+                        style={`--r:${r.toFixed(3)};--sr:${Math.sqrt(r).toFixed(3)}`}
+                      />
+                    ) : (
+                      <span class="word">{c.name}</span>
+                    )}
                     {c.period && <span class="mono period">{c.period}</span>}
                   </li>
                 );
@@ -193,9 +218,17 @@ const rows = [
     opacity: 1;
   }
 
+  /* Mesma área para todos: largura = √(área × proporção). Logo largo fica
+     mais baixo, logo alto fica mais estreito, e nenhum passa dos limites. */
+  .tile {
+    --area: 3.9rem;
+    --max-w: 10.5rem;
+    --max-h: 3.6rem;
+  }
+
   .tile img {
-    max-width: 9rem;
-    max-height: 2.75rem;
+    width: min(calc(var(--sr) * var(--area)), calc(var(--r) * var(--max-h)), var(--max-w));
+    height: auto;
     /* Qualquer logo vira branco: monocromático, não compete com o conteúdo. */
     filter: brightness(0) invert(1);
     opacity: 0.86;
@@ -210,6 +243,9 @@ const rows = [
   }
 
   .row[data-dir="-1"] .tile {
+    --area: 3.4rem;
+    --max-w: 9rem;
+    --max-h: 3.4rem;
     height: 6rem;
     min-width: 13rem;
   }

@@ -317,6 +317,55 @@ const pad = (n: number) => String(n).padStart(2, "0");
     will-change: transform;
   }
 
+  /* O palco preso não rola: tudo cabe na altura da tela. Quem cede é a
+     imagem, para o texto e os links do card ficarem sempre à vista. */
+  .builder.is-pinned .builder-stage {
+    height: 100svh;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-content: stretch;
+    gap: clamp(1.25rem, 3svh, 2.5rem);
+    padding: clamp(4.5rem, 11svh, 6rem) 0 clamp(1rem, 4svh, 3rem);
+  }
+
+  .builder.is-pinned .builder-head h2 {
+    font-size: clamp(2.5rem, min(7vw, 9svh), 5.5rem);
+  }
+
+  .builder.is-pinned .modules {
+    min-height: 0;
+    align-items: flex-start;
+  }
+
+  .builder.is-pinned .slot,
+  .builder.is-pinned .module {
+    max-height: 100%;
+    min-height: 0;
+  }
+
+  .builder.is-pinned .screen {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .builder.is-pinned .canvas {
+    flex: 0 1 17rem;
+    min-height: 4.5rem;
+    aspect-ratio: auto;
+  }
+
+  .builder.is-pinned .module-copy {
+    flex: 0 0 auto;
+  }
+
+  .builder.is-pinned .module-text {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+  }
+
   /* Modo faixa (celular / reduzir movimento) */
   .builder:not(.is-pinned) .modules {
     overflow-x: auto;
