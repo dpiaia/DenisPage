@@ -5,6 +5,7 @@
  * Cada cartão tem uma tela de mentira (barra de janela com o endereço e um monograma),
  * a luz de status, o nome, a frase, o texto, as ferramentas e o link.
  *
+ * O que ainda falta ([__]) não aparece no cartão: o campo vazio simplesmente some.
  * Markdown: ## título {#builder}, um parágrafo de abertura e cada projeto como
  *   ### Nome
  *   - status: live | prototype | building | soon
@@ -55,6 +56,7 @@ const projects = blocks.map((block) => {
   const text = body
     .replace(/^-\s*\w[\w ]*:.*$/gm, "")
     .replace(/^\*\*.+\*\*$/m, "")
+    .replace(/[ \t]*\[__\]/g, "")
     .trim();
   const name = nameLine.trim();
   return {
@@ -63,7 +65,7 @@ const projects = blocks.map((block) => {
     link,
     restricted,
     host: link ? new URL(link).host + new URL(link).pathname.replace(/\/$/, "") : null,
-    tools: field("feito com") ?? field("made with") ?? "",
+    tools: (field("feito com") ?? field("made with") ?? "").replace(/\[__\]/g, "").trim(),
     caseHref: field("case")?.startsWith("/") ? field("case") : null,
     lead: body.match(/^\*\*(.+)\*\*$/m)?.[1] ?? "",
     text,
@@ -114,13 +116,11 @@ const pad = (n: number) => String(n).padStart(2, "0");
           <div class="module-copy">
             <p class="mono module-meta">
               <span>{pad(i + 1)}</span>
-              {p.status ? (
+              {p.status && (
                 <span class="status">
                   <span class="light" />
                   {statusLabel[p.status]}
                 </span>
-              ) : (
-                <mark class="missing">[__]</mark>
               )}
             </p>
             <h3 set:html={await renderInline(p.name)} />
@@ -149,16 +149,12 @@ const pad = (n: number) => String(n).padStart(2, "0");
                 )}
               </p>
             )}
-            {!p.link && !p.caseHref && (
+            {!p.link && !p.caseHref && p.restricted && (
               <p class="mono module-tools">
-                {p.restricted ? (
-                  <span class="restricted">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" /></svg>
-                    {ui.builderRestricted}
-                  </span>
-                ) : (
-                  <mark class="missing">[__]</mark>
-                )}
+                <span class="restricted">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" /></svg>
+                  {ui.builderRestricted}
+                </span>
               </p>
             )}
           </div>

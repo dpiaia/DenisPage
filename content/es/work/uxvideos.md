@@ -25,11 +25,11 @@ Versión en español de content/pt/work/uxvideos.md.
 
 ## Contexto
 
-En 2017, kikobr publicó UXVIDEOS: el chiste de un sitio de videos famoso, pero con UX en su lugar. Guardé una copia del proyecto en 2018. [__]
+En 2017, kikobr publicó UXVIDEOS: el chiste de un sitio de videos famoso, pero con UX en su lugar. Guardé una copia del proyecto en 2018.
 
 ## El problema
 
-Los buenos videos de UX están dispersos por YouTube, y las listas que circulan casi siempre traen solo canales estadounidenses. [__]
+Los buenos videos de UX están dispersos por YouTube, y las listas que circulan casi siempre traen solo canales estadounidenses.
 
 ## Lo que hice
 
@@ -65,11 +65,3 @@ La versión 2: una nueva cara, un catálogo de verdad y el mismo chiste.
 :::quote
 El único contenido explícito aquí son wireframes sin lorem ipsum.
 :::
-
-## Qué cambió
-
-[__]
-
-## Qué aprendí
-
-[__]

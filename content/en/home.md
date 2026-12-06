@@ -137,8 +137,9 @@ My job is to make this system work for everyone: setting the standards, training
 
 Away from screens, I'm a girl dad, passionate about aviation and always planning the next trip. Football and geek culture round out the list.
 
-- My playlist: [YouTube Music](https://music.youtube.com/playlist?list=PLOBZA8JNVpBk)
 - Instagram: [@denispiaia](https://www.instagram.com/denispiaia/)
+
+[Listen to my playlist](https://music.youtube.com/playlist?list=PLOBZA8JNVpBk)
 
 ---
 

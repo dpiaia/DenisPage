@@ -25,11 +25,11 @@ English version of content/pt/work/quem-esta-na-foto.md.
 
 ## Context
 
-The Detach! 26 photos were in two Google Drive folders, D1 and D2: 1,384 photos in total. [__]
+The idea came up during Detach! 26, in Fortaleza, Brazil. The event photos were in two Google Drive folders, D1 and D2: 1,384 photos in total.
 
 ## The problem
 
-In a Drive folder, finding your photos means going through all of them, one by one. [__]
+During the event, I noticed people spent a lot of time looking for their own photos. In a Drive folder, finding yours means going through all of them, one by one: it was hard and took time. The idea was to offer an easy interface, where you upload one photo and find all of yours.
 
 ## What I did
 
@@ -72,8 +72,12 @@ The photo never leaves your device.
 
 ## What changed
 
-[__]
+People started using the site, finding their photos and voting for their favorites. Many came to me with ideas for improvements, and several made it into the site along the way.
+
+I believe the event gained from it too: everyone had easy access to the photos, and the next edition will probably come with something like it.
 
 ## What I learned
 
-[__]
+People want convenience; they want things easy and at hand. An interface that delivers that adds much more value to what it sets out to do.
+
+I also learned that you can use AI for things that may look silly to some, but deliver a fantastic result in little time.

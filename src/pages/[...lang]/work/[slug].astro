@@ -91,15 +91,21 @@ async function renderChapter(md: string) {
 }
 
 // Capítulos: cada "## " do corpo (comentários HTML ficam de fora).
-const body = (entry.body ?? "").replace(/<!--[\s\S]*?-->/g, "");
+// Nos projetos do Builder o que ainda falta não aparece: o marcador [__] some do texto
+// e o capítulo que fica sem conteúdo (ex.: "O que mudou" só com [__]) sai da página e do índice.
+// O marcador continua no Markdown, para o Denis saber o que falta escrever.
+let body = (entry.body ?? "").replace(/<!--[\s\S]*?-->/g, "");
+if (isBuilder) body = body.replace(/[ \t]*\[__\]/g, "");
 const chapters = await Promise.all(
   body
     .split(/^##\s+/m)
     .slice(1)
-    .map(async (block, i) => {
+    .map((block) => {
       const [heading, ...rest] = block.split("\n");
-      return { id: `cap-${i + 1}`, title: stripMarkers(heading.trim()), html: await renderChapter(rest.join("\n").trim()) };
-    }),
+      return { title: stripMarkers(heading.trim()), md: rest.join("\n").trim() };
+    })
+    .filter((c) => c.md)
+    .map(async (c, i) => ({ id: `cap-${i + 1}`, title: c.title, html: await renderChapter(c.md) })),
 );
 const isDraft = /\[__\]/.test(body);
 

@@ -104,4 +104,3 @@ Não dá para isolar quanto do crescimento do iFood veio daí, e a empresa ainda
 
 A história foi contada no TDC, em Belo Horizonte e em Recife, em 2019, com o título *Do fogão à interface: como estamos melhorando a experiência dos restaurantes no iFood*.
 
-<!-- [LINK] slides ou vídeo da palestra, se existirem -->

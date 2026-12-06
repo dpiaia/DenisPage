@@ -25,11 +25,11 @@ English version of content/pt/work/uxvideos.md.
 
 ## Context
 
-In 2017, kikobr published UXVIDEOS: a joke on a famous video site, with UX instead. I kept a copy of the project in 2018. [__]
+In 2017, kikobr published UXVIDEOS: a joke on a famous video site, with UX instead. I kept a copy of the project in 2018.
 
 ## The problem
 
-Good UX videos are scattered across YouTube, and the lists that go around almost always feature only American channels. [__]
+Good UX videos are scattered across YouTube, and the lists that go around almost always feature only American channels.
 
 ## What I did
 
@@ -65,11 +65,3 @@ Version 2: a new look, a real catalog and the same joke.
 :::quote
 The only explicit content here is wireframes without lorem ipsum.
 :::
-
-## What changed
-
-[__]
-
-## What I learned
-
-[__]

@@ -146,8 +146,9 @@ Meu papel é fazer esse sistema funcionar para todo mundo: definir os padrões, 
 
 Fora das telas, sou pai de menina, apaixonado por aviação e estou sempre planejando a próxima viagem. Futebol e cultura geek completam a lista.
 
-- Minha playlist: [YouTube Music](https://music.youtube.com/playlist?list=PLOBZA8JNVpBk)
 - Instagram: [@denispiaia](https://www.instagram.com/denispiaia/)
+
+[Ouvir minha playlist](https://music.youtube.com/playlist?list=PLOBZA8JNVpBk)
 
 ---
 

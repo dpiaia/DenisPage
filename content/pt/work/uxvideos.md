@@ -12,7 +12,7 @@ order: 2
 
 <!--
 Página de projeto da seção Builder (group: builder).
-Fonte: README e histórico do repositório dpiaia/UXVIDEOS (fork de kikobr/UXVIDEOS). Onde faltar informação, deixe [__].
+Fonte: README e histórico do repositório dpiaia/UXVIDEOS (fork de kikobr/UXVIDEOS). Onde faltar informação, deixe.
 -->
 
 ## Em resumo
@@ -26,11 +26,11 @@ Fonte: README e histórico do repositório dpiaia/UXVIDEOS (fork de kikobr/UXVID
 
 ## Contexto
 
-Em 2017, o kikobr publicou o UXVIDEOS: a piada de um site de vídeos famoso, só que com UX no lugar. Eu guardei uma cópia do projeto em 2018. [__]
+Em 2017, o kikobr publicou o UXVIDEOS: a piada de um site de vídeos famoso, só que com UX no lugar. Eu guardei uma cópia do projeto em 2018.
 
 ## O problema
 
-Os bons vídeos de UX estão espalhados pelo YouTube, e as listas que circulam quase sempre trazem só canais americanos. [__]
+Os bons vídeos de UX estão espalhados pelo YouTube, e as listas que circulam quase sempre trazem só canais americanos.
 
 ## O que eu fiz
 
@@ -66,11 +66,3 @@ A versão 2: visual novo, um catálogo de verdade e a mesma piada.
 :::quote
 O único conteúdo explícito aqui são wireframes sem lorem ipsum.
 :::
-
-## O que mudou
-
-[__]
-
-## O que aprendi
-
-[__]

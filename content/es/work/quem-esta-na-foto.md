@@ -25,11 +25,11 @@ Versión en español de content/pt/work/quem-esta-na-foto.md.
 
 ## Contexto
 
-Las fotos de Detach! 26 quedaron en dos carpetas de Google Drive, D1 y D2: 1.384 fotos en total. [__]
+La idea surgió durante Detach! 26, en Fortaleza, Brasil. Las fotos del evento quedaron en dos carpetas de Google Drive, D1 y D2: 1.384 fotos en total.
 
 ## El problema
 
-En una carpeta de Drive, encontrar tus fotos significa revisarlas todas, una por una. [__]
+Durante el evento, noté que la gente pasaba mucho tiempo buscando sus propias fotos. En una carpeta de Drive, encontrar las tuyas significa revisarlas todas, una por una: era difícil y llevaba tiempo. La idea fue ofrecer una interfaz fácil, en la que subes una foto y encuentras todas las tuyas.
 
 ## Lo que hice
 
@@ -72,8 +72,12 @@ La foto no sale del dispositivo.
 
 ## Qué cambió
 
-[__]
+La gente empezó a usar el sitio, a encontrar sus fotos y a votar por sus favoritas. Muchos vinieron a hablarme con ideas de mejora, y varias entraron al sitio a lo largo del proyecto.
+
+Creo que el evento también ganó con esto: todos tuvieron acceso fácil a las fotos, y es probable que la próxima edición ya venga con algo así.
 
 ## Qué aprendí
 
-[__]
+La gente quiere comodidad, quiere las cosas fáciles, a mano. Una interfaz que entrega eso agrega mucho más valor a lo que se propone.
+
+También aprendí que se puede usar la IA para cosas que, para algunos, parecen tonterías, pero que entregan un resultado fantástico en poco tiempo.

@@ -100,6 +100,6 @@ The answer was to reinforce the process, not the tool: the AI always starts from
 - **Pick tools the AI understands.** Speed came when our foundation started talking to the models.
 - **A year to clean up, one prompt to mess it up.** A design system with AI only holds if the AI always starts from the real components.
 
-## It also became a series and a talk
+## It also became a talk
 
-The story is being told in a series on LinkedIn, and it is the opening talk of the event *Design e IA na prática* (Design and AI in practice).
+The story is the opening talk of the event *Design e IA na prática* (Design and AI in practice).

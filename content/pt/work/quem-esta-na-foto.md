@@ -26,11 +26,11 @@ Fonte: README e histórico do repositório dpiaia/detach-pics-26. Onde faltar in
 
 ## Contexto
 
-As fotos do Detach! 26 ficaram em duas pastas do Google Drive, a D1 e a D2: 1.384 fotos no total. [__]
+A ideia surgiu durante o Detach! 26, em Fortaleza/CE. As fotos do evento ficaram em duas pastas do Google Drive, a D1 e a D2: 1.384 fotos no total.
 
 ## O problema
 
-Numa pasta do Drive, achar as suas fotos significa passar por todas elas, uma por uma. [__]
+Durante o evento, percebi que as pessoas passavam muito tempo procurando as próprias fotos. Numa pasta do Drive, achar as suas significa passar por todas, uma por uma: era difícil e tomava tempo. A ideia foi trazer uma interface fácil, em que a pessoa envia uma foto e já acha todas as suas.
 
 ## O que eu fiz
 
@@ -73,8 +73,12 @@ A foto não sai do aparelho.
 
 ## O que mudou
 
-[__]
+As pessoas começaram a usar o site, a encontrar as suas fotos e a votar nas preferidas. Muita gente veio falar comigo com ideias de melhoria, e várias entraram no site ao longo do projeto.
+
+Acredito que o evento também ganhou com isso: todo mundo teve acesso fácil às fotos, e é provável que a próxima edição já venha com algo desse tipo.
 
 ## O que aprendi
 
-[__]
+As pessoas querem comodidade, querem as coisas fáceis, na mão. Uma interface que entrega isso agrega muito mais valor ao que ela se propõe.
+
+Aprendi também que dá para usar a IA em coisas que, para alguns, parecem bobinhas, mas que entregam um resultado fantástico em pouco tempo.

@@ -114,8 +114,6 @@ A resposta foi reforçar o processo, e não a ferramenta: a IA sempre parte dos 
 - **Escolha ferramentas que a IA entende.** A velocidade veio quando a base passou a conversar com os modelos.
 - **Um ano para limpar, um prompt para sujar.** Design system com IA só se mantém se a IA partir sempre dos componentes reais.
 
-## Também virou série e palestra
+## Também virou palestra
 
-A história está sendo contada em uma série no LinkedIn e é a palestra de abertura do evento *Design e IA na prática*.
-
-<!-- [LINK] posts da série no LinkedIn -->
+A história é a palestra de abertura do evento *Design e IA na prática*.
