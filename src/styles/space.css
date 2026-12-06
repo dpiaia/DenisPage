@@ -1000,8 +1000,10 @@ main {
 }
 
 @media (max-width: 51.24rem) {
+  /* No celular o dedo cai em cima do cartão: a rolagem passa para a página em vez de ficar presa nele */
   .panel-card {
     max-height: 52svh;
+    overscroll-behavior: auto;
   }
   /* Detalhe no celular: mais alto que a lista, com o mapa ainda aparecendo em cima */
   .panel-card.is-detail {
