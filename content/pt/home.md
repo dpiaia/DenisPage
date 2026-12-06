@@ -71,6 +71,7 @@ Coisas que eu mesmo construí com IA, do problema até a tela funcionando.
 ### UXVIDEOS
 - status: live
 - link: https://dpiaia.github.io/UXVIDEOS/
+- case: /work/uxvideos
 - feito com: Claude Code, HTML, CSS e JavaScript, sem etapa de build
 - imagem: /cases/uxvideos/home.webp
 
@@ -94,6 +95,15 @@ Nasceu para atender uma demanda da Netshoes. Você cola os links das imagens, en
 
 **O app do condomínio.**
 Controle de encomendas, áreas comuns e o dia a dia dos moradores, num app que se instala no celular, com painéis para a administração e para a portaria. Antes de chegar aqui, a ideia passou por Figma Make, Lovable e Google AI Studio.
+
+### FlyDiary
+- status: live
+- link: https://aviation-chi.vercel.app
+- feito com: Google AI Studio, Gemini, React, Firebase e Leaflet
+- imagem: /cases/aviation/inicio.webp
+
+**Um diário de bordo para quem é apaixonado por avião.**
+Você importa os voos do my.Flightradar24 ou de uma planilha, ou registra à mão, e ganha um mapa dos trajetos, estatísticas, cartões de embarque, um álbum de figurinhas de aeronaves e um painel de decolagens ao vivo.
 
 ### Futebol em dados
 - status: soon
