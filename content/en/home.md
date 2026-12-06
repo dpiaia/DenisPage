@@ -62,27 +62,29 @@ Things I built myself with AI, from the problem to a working screen.
 ### UXVIDEOS
 - status: live
 - link: https://dpiaia.github.io/UXVIDEOS/
-- feito com: [__]
+- feito com: Claude Code, HTML, CSS and JavaScript, no build step
 - imagem: /cases/uxvideos/home.webp
 
 **A parody of a video site, with only real UX videos.**
-A curated collection of UX and design videos, with Brazilian and Spanish-speaking channels alongside the American ones, and a category just for AI. In 7 languages.
+A curated collection of 146 UX and design videos, with Brazilian and Spanish-speaking channels alongside the American ones, and a category just for AI. In 7 languages. It is version 2 of a 2017 idea by kikobr.
 
 ### PDP Maker
-- status: [__]
-- link: [__]
-- feito com: [__]
+- status: live
+- link: restrito
+- imagem: /cases/pdp-maker/inicio.webp
+- feito com: Claude Code, Node.js, Express and SheetJS
 
 **A tool for building product pages.**
-It was born to meet a request from Netshoes. [__]
+It was born to meet a request from Netshoes. You paste the image links, upload a spreadsheet or point to a Google Sheet, and get a ZIP with one product page HTML per image.
 
 ### Eco Vila Santa Margarida app
-- status: [__]
-- link: [__]
-- feito com: [__]
+- status: live
+- link: restrito
+- imagem: /cases/eco-vila/telas.webp
+- feito com: Claude Code, Next.js, Prisma and Turso
 
 **The condominium app.**
-Package tracking, common areas and the residents' day to day. [__]
+Package tracking, common areas and the residents' day to day, in an app you install on your phone, with dashboards for the management and the front desk. Before getting here, the idea went through Figma Make, Lovable and Google AI Studio.
 
 ### Football in data
 - status: soon

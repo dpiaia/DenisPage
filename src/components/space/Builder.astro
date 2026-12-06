@@ -8,7 +8,7 @@
  * Markdown: ## título {#builder}, um parágrafo de abertura e cada projeto como
  *   ### Nome
  *   - status: live | prototype | building | soon
- *   - link: https://…  (ou [__])
+ *   - link: https://…, "restrito" (acesso com login ou código) ou [__]
  *   - feito com: ferramentas
  *   - imagem: /cases/…/print.webp  (opcional; sem ela, a tela mostra o monograma)
  *   **frase**
@@ -51,6 +51,7 @@ const projects = blocks.map((block) => {
   const status = (STATUS as readonly string[]).includes(statusRaw) ? (statusRaw as Status) : null;
   const linkRaw = field("link") ?? "";
   const link = /^https?:\/\//.test(linkRaw) ? linkRaw : null;
+  const restricted = /^(restrito|restricted|restringido)$/i.test(linkRaw);
   const text = body
     .replace(/^-\s*\w[\w ]*:.*$/gm, "")
     .replace(/^\*\*.+\*\*$/m, "")
@@ -60,6 +61,7 @@ const projects = blocks.map((block) => {
     name,
     status,
     link,
+    restricted,
     host: link ? new URL(link).host + new URL(link).pathname.replace(/\/$/, "") : null,
     tools: field("feito com") ?? field("made with") ?? "",
     caseHref: field("case")?.startsWith("/") ? field("case") : null,
@@ -147,7 +149,18 @@ const pad = (n: number) => String(n).padStart(2, "0");
                 )}
               </p>
             )}
-            {!p.link && !p.caseHref && <p class="mono module-tools"><mark class="missing">[__]</mark></p>}
+            {!p.link && !p.caseHref && (
+              <p class="mono module-tools">
+                {p.restricted ? (
+                  <span class="restricted">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" /></svg>
+                    {ui.builderRestricted}
+                  </span>
+                ) : (
+                  <mark class="missing">[__]</mark>
+                )}
+              </p>
+            )}
           </div>
           </article>
         </li>
@@ -524,6 +537,18 @@ const pad = (n: number) => String(n).padStart(2, "0");
     color: var(--ink-3);
     font-family: var(--mono);
     font-size: 0.75rem;
+  }
+
+  .restricted {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--ink-3);
+  }
+
+  .restricted svg {
+    width: 0.875rem;
+    height: 0.875rem;
   }
 
   .visually-hidden {

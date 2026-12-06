@@ -49,7 +49,7 @@ Comecei observando restaurantes e terminei fritando hambúrguer e fazendo entreg
 <!--
 Projetos que o Denis construiu com IA. Cada projeto é um "### Nome", seguido de:
   - status: live (no ar), prototype (protótipo), building (em construção) ou soon (na prancheta)
-  - link: endereço completo, ou [__] se não houver
+  - link: endereço completo, "restrito" quando o acesso pede login ou código, ou [__] se não houver
   - feito com: ferramentas usadas
   - imagem: /cases/<projeto>/print.webp (opcional; sem ela, aparece o monograma)
 depois **uma frase** e um parágrafo curto. Onde faltar informação, deixe [__].
@@ -71,27 +71,29 @@ Coisas que eu mesmo construí com IA, do problema até a tela funcionando.
 ### UXVIDEOS
 - status: live
 - link: https://dpiaia.github.io/UXVIDEOS/
-- feito com: [__]
+- feito com: Claude Code, HTML, CSS e JavaScript, sem etapa de build
 - imagem: /cases/uxvideos/home.webp
 
 **Uma paródia de site de vídeos, só com vídeos reais de UX.**
-Curadoria de vídeos sobre UX e design, com canais brasileiros e hispânicos além dos americanos, e uma categoria só de IA. Em 7 idiomas.
+Curadoria de 146 vídeos sobre UX e design, com canais brasileiros e hispânicos além dos americanos, e uma categoria só de IA. Em 7 idiomas. É a versão 2 de uma ideia de 2017 do kikobr.
 
 ### PDP Maker
-- status: [__]
-- link: [__]
-- feito com: [__]
+- status: live
+- link: restrito
+- imagem: /cases/pdp-maker/inicio.webp
+- feito com: Claude Code, Node.js, Express e SheetJS
 
 **Uma ferramenta para montar páginas de produto.**
-Nasceu para atender uma demanda da Netshoes. [__]
+Nasceu para atender uma demanda da Netshoes. Você cola os links das imagens, envia uma planilha ou aponta um Google Sheets, e recebe um ZIP com um HTML de página de produto por imagem.
 
 ### App Eco Vila Santa Margarida
-- status: [__]
-- link: [__]
-- feito com: [__]
+- status: live
+- link: restrito
+- imagem: /cases/eco-vila/telas.webp
+- feito com: Claude Code, Next.js, Prisma e Turso
 
 **O app do condomínio.**
-Controle de encomendas, áreas comuns e o dia a dia dos moradores. [__]
+Controle de encomendas, áreas comuns e o dia a dia dos moradores, num app que se instala no celular, com painéis para a administração e para a portaria. Antes de chegar aqui, a ideia passou por Figma Make, Lovable e Google AI Studio.
 
 ### Futebol em dados
 - status: soon

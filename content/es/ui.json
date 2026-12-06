@@ -65,5 +65,6 @@
   "builderCase": "Leer el caso",
   "builderPrev": "Proyecto anterior",
   "builderNext": "Siguiente proyecto",
+  "builderRestricted": "Acceso restringido",
   "builderBack": "Todos los proyectos"
 }

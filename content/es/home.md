@@ -62,27 +62,29 @@ Cosas que construí yo mismo con IA, del problema a la pantalla funcionando.
 ### UXVIDEOS
 - status: live
 - link: https://dpiaia.github.io/UXVIDEOS/
-- feito com: [__]
+- feito com: Claude Code, HTML, CSS y JavaScript, sin paso de build
 - imagem: /cases/uxvideos/home.webp
 
 **Una parodia de sitio de videos, solo con videos reales de UX.**
-Curaduría de videos sobre UX y diseño, con canales brasileños e hispanos además de los estadounidenses, y una categoría solo de IA. En 7 idiomas.
+Curaduría de 146 videos sobre UX y diseño, con canales brasileños e hispanos además de los estadounidenses, y una categoría solo de IA. En 7 idiomas. Es la versión 2 de una idea de 2017 de kikobr.
 
 ### PDP Maker
-- status: [__]
-- link: [__]
-- feito com: [__]
+- status: live
+- link: restrito
+- imagem: /cases/pdp-maker/inicio.webp
+- feito com: Claude Code, Node.js, Express y SheetJS
 
 **Una herramienta para armar páginas de producto.**
-Nació para atender una demanda de Netshoes. [__]
+Nació para atender una demanda de Netshoes. Pegas los links de las imágenes, subes una planilla o apuntas a un Google Sheets, y recibes un ZIP con un HTML de página de producto por imagen.
 
 ### App Eco Vila Santa Margarida
-- status: [__]
-- link: [__]
-- feito com: [__]
+- status: live
+- link: restrito
+- imagem: /cases/eco-vila/telas.webp
+- feito com: Claude Code, Next.js, Prisma y Turso
 
 **La app del condominio.**
-Control de paquetes, áreas comunes y el día a día de los vecinos. [__]
+Control de paquetes, áreas comunes y el día a día de los vecinos, en una app que se instala en el celular, con paneles para la administración y la portería. Antes de llegar aquí, la idea pasó por Figma Make, Lovable y Google AI Studio.
 
 ### Fútbol en datos
 - status: soon
